@@ -14,6 +14,24 @@ P01, Flutter projesinin Android kurulumunu, Firebase bağlantısını ve ekranla
 
 Kullanıcılar şifrelerini sıfırlayabilir ve doğrulama e-postasını yeniden isteyebilir. P01’de tanımlanan 17 rotanın erişim kuralları [yönlendirme testleriyle](test/widget_test.dart) kontrol edilir.
 
+## P02 · Firebase ve veri modeli
+
+DüğünPlan, [15 Firestore koleksiyonundaki](docs/04-database-design.md) kayıtları Dart modellerine dönüştürür. Belge kimliği kayıt yolundan alınır. Eksik veya fazladan alanlar, hatalı veri türleri ve geçersiz belge kimlikleri reddedilir. Para tutarları tam sayı kuruş olarak saklanır.
+
+Örneğin bir ödeme düzenlendiğinde oluşturma zamanı korunur. Uygulama yalnızca değişen alanları gönderir ve güncelleme zamanını Firestore belirler.
+
+**Yerel kural testi** için Java ve Node.js kurulu bir ortamda proje kökünden aşağıdaki komutları çalıştırın.
+
+```sh
+cd rules-tests
+npm ci
+npm test
+```
+
+Testler `demo-dugunplan` emülatöründe çalışır. Bu aşamadaki `firestore.rules` dosyası tüm istemci erişimini engeller. **Bu kuralları canlı projeye yayımlamayın.**
+
+[P02 kabul kriterleri](prompts/02-database-implementation.md) · [Test sonuçları](docs/execution-log.md)
+
 ## Planlanan özellikler
 
 | Kullanıcı | Yapabilecekleri |

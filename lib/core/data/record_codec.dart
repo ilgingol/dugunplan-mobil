@@ -10,7 +10,8 @@ abstract interface class RecordCodec<T> {
 class RecordReader {
   final Fields fields;
   RecordReader(String id, this.fields, Set<String> keys) {
-    if (id.isEmpty ||
+    // P-2.4
+    if (id.trim().isEmpty ||
         id.contains('/') ||
         fields.length != keys.length ||
         !keys.containsAll(fields.keys)) {

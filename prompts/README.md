@@ -9,3 +9,4 @@ P15 yerel sürümü ve önceki arşivler kaynak olarak kullanılır. Eski sürü
 | Aşama | Kaynak | Doğrulama |
 |---|---|---|
 | [P01](01-project-setup.md) | [Başlangıç](../lib/main.dart) · [Gezinme](../lib/app/router.dart) | [Sonuçlar](../docs/execution-log.md) |
+| [P02](02-database-implementation.md) | [15 koleksiyon](../lib/core/data/collections.dart) · [Dönüşüm](../lib/core/data/record_codec.dart) | [Kabul kriterleri ve testler](../docs/traceability.md) |

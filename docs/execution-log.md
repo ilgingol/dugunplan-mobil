@@ -15,3 +15,16 @@ Yerel P15 yedeği 266 dosya ile karşılaştırıldı. P-1.7 ve P-1.8 uygulamada
 | NOT RUN | Firestore emülatörü | Bu aşamada kurallar değiştirilmedi. Canlı işlem veya dağıtım yapılmadı. |
 
 Sonraki kontrol tam APK derlemesi ve cihaz açılışıdır. P02 ve P16 başlatılmadı.
+
+## P02 • 20.12.2026
+
+P02 arşivinden model, depo arayüzü, dönüşüm ve test dosyaları alındı. P01 hesap modeli korundu. P-2.4 ve P-2.5 koddan önce kaydedildi. Kimlik doğrulamasına yalnız boşluktan oluşan değerler, erişim testlerine liste sorguları eklendi.
+
+| Durum | Kontrol | Sonuç |
+|---|---|---|
+| PASS | `flutter analyze --no-pub` | Sorun bulunmadı. |
+| PASS | `flutter test --no-pub -r expanded` | 76/76 geçti. P01 testleri dahil. |
+| PASS | `firebase emulators:exec --config firebase.test.json --project demo-dugunplan --only firestore "node --experimental-loader ../work/p08-resolve.mjs --test rules-tests/deny.test.mjs"` | 32/32 geçti. 16 yol × 2 oturum × 5 işlem. |
+| NOT RUN | APK, fiziksel cihaz ve canlı Firebase | Cihaz doğrulaması açık. Dağıtım yapılmadı. |
+
+Flutter araçları yerel SDK üzerinden aynı bağımlılık çözümüyle çalıştırıldı. Node testleri için mevcut kurulu bağımlılıkları bulan yerel yükleyici kullanıldı. Temiz npm kurulumu ayrıca sınanmadı.
