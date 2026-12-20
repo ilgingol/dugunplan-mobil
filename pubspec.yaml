@@ -1,0 +1,33 @@
+name: dugunplan
+description: DüğünPlan Android
+publish_to: none
+version: 1.0.0+1
+environment:
+  sdk: ^3.13.0
+dependencies:
+  flutter:
+    sdk: flutter
+  firebase_core: ^4.0.0
+  firebase_auth: ^6.0.0
+  cloud_firestore: ^6.0.0
+  flutter_riverpod: ^2.6.1
+  go_router: ^14.8.1
+  intl: ^0.20.3
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  integration_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/sunset.png
+    - assets/story.png
+    - assets/OFL.txt
+  fonts:
+    - family: Libre
+      fonts:
+        - asset: assets/LibreBaskerville.ttf
+        - asset: assets/LibreBaskerville-Italic.ttf
+          style: italic

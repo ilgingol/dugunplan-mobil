@@ -1,0 +1,8 @@
+* text=auto
+*.dart text eol=lf
+*.md text eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.ttf binary
+*.jar binary
