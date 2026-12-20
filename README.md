@@ -1,39 +1,63 @@
 # DüğünPlan
 
-Flutter ve Firebase ile geliştirilen düğün planlama uygulaması. Çiftlerin bütçe, davetli ve görevlerini takip etmesi, organizatör ve tedarikçilerle çalışması hedefleniyor.
+DüğünPlan, çiftlerin düğün hazırlıklarını tek bir yerden yönetebilmesi için geliştirilen bir Android uygulamasıdır. Çiftlerin bütçeyi, davetlileri ve görevleri takip etmesi, organizatörlerle plan yapması ve tedarikçilerden teklif alması hedefleniyor.
 
-## P01 · Yeniden geliştirme
+## P01 · Proje kurulumu ve oturum yönetimi
 
-Bu depo, daha önce yerel olarak geliştirilen P15 sürümünün aşamalı yeniden değerlendirmesidir. P01 arşivindeki Android başlangıç yapısı ve 17 rota, P15’in hesap bileşenleri, Firebase bağlantısı ve görsel tasarımıyla birleştirildi. Önceki aşamaların GitHub'a anlık gönderildiği varsayılmamalıdır.
+P01, Flutter projesinin Android kurulumunu, Firebase bağlantısını ve ekranlar arasındaki geçişleri kapsar. Uygulama açıldığında oturum durumunu kontrol eder. Bağlantı kurulamazsa kullanıcı **Tekrar dene** düğmesiyle kontrolü yenileyebilir.
 
-Bu aşamada oturum hatasından sonra yeniden bağlanma ve rota sınırları ele alındı. Oturumu kapalı kullanıcı giriş veya kayda, doğrulanmamış kullanıcı doğrulamaya, doğrulanmış kullanıcı profil başlangıcına yönlendirilir. Diğer modüller bu kopyada henüz açılmadı.
-
-| Hedef rol | Planlanan kapsam |
+| Oturum durumu | Erişilebilen ekranlar |
 |---|---|
-| Çift | Düğün planı, bütçe, davetliler ve rezervasyonlar |
-| Organizatör | Atandığı düğünlerin koordinasyonu |
-| Tedarikçi | Hizmetler ve teklifler |
-| Yönetici | Hesaplar ve yorumların görünürlüğü |
+| Giriş yapılmamış | Giriş ve kayıt |
+| E-posta doğrulanmamış | E-posta doğrulama |
+| E-posta doğrulanmış | Profil başlangıç ekranı |
 
-## PDD belgeleri
+Kullanıcılar şifrelerini sıfırlayabilir ve doğrulama e-postasını yeniden isteyebilir. P01’de tanımlanan 17 rotanın erişim kuralları [yönlendirme testleriyle](test/widget_test.dart) kontrol edilir.
 
-- [Ders gereksinimleri](docs/00-hoca-duyurusu.md) · [İster kontrol listesi](docs/07-requirements-checklist.md)
-- [Mimari](docs/03-technical-architecture.md) · [Tasarım](docs/05-ui-ux-guidelines.md) · [Rol kuralları](docs/06-authentication-authorization.md)
-- [Promptlar](prompts/README.md) · [P01 modülü](docs/modules/01-project-setup.md) · [Kabul kriterleri](docs/traceability.md) · [Test kayıtları](docs/execution-log.md)
+## Planlanan özellikler
 
-## Android geliştirme ortamı
+| Kullanıcı | Yapabilecekleri |
+|---|---|
+| Çift | Bütçe ve giderleri takip etme, davetlileri ve masa düzenini yönetme, teklif alma ve rezervasyon yapma |
+| Organizatör | Kendisine atanan düğünlerde görevleri ve hazırlıkları koordine etme |
+| Tedarikçi | Mekân ve hizmetlerini listeleme, fiyat teklifi verme ve rezervasyon takibi |
+| Yönetici | Kullanıcı rollerini, hesap durumlarını ve yorumların görünürlüğünü yönetme |
 
-Flutter 3.47.6, Dart 3.13.5 ve Android SDK kullanıldı. Yetkili geliştirici, Firebase Android istemci dosyasını `android/app/google-services.json` yoluna koymalıdır. Bu dosya Git dışında tutulur. Varsayılan bağlantı canlı projeyedir. Testler gerçek kullanıcı oluşturmaz.
+## Teknolojiler
+
+Uygulama Flutter ve Dart ile geliştiriliyor. Riverpod uygulama durumunu, GoRouter ekran geçişlerini yönetiyor. Kimlik doğrulama için Firebase Authentication, veri saklama için Cloud Firestore kullanılıyor.
+
+## Android'de çalıştırma
+
+Geliştirme ortamında Flutter 3.47.6, Dart 3.13.5 ve Android SDK kullanılıyor.
+
+1. Firebase projesine erişiminiz varsa Android istemci yapılandırmasını indirip `android/app/google-services.json` konumuna yerleştirin. Bu dosya Git dışında tutulur.
+2. Bir Android emülatörü başlatın veya USB hata ayıklaması açık bir Android cihaz bağlayın.
+3. Proje kökünde aşağıdaki komutları çalıştırın.
 
 ```powershell
 flutter pub get
-flutter analyze
-flutter test
 flutter run
 ```
 
-## Kaynak düzeni
+Uygulama varsayılan olarak canlı Firebase projesine bağlanır.
 
-[Uygulama ve yönlendirme](lib/app/) · [Tasarım ve ortak bileşenler](lib/core/) · [Hesap işlemleri](lib/features/auth/) · [Testler](test/)
+## Testler
+
+```powershell
+flutter analyze
+flutter test
+```
+
+[Testler](test/) oturum değişikliklerini, yönlendirme kurallarını ve giriş ile kayıt formlarının farklı ekran boyutlarındaki davranışını kapsar.
+
+## Proje belgeleri
+
+Mobil Yazılım Geliştirme dersi kapsamında Prompt Driven Development (PDD) yaklaşımı kullanılıyor.
+
+- [Gereksinimler](docs/02-functional-requirements.md) ve [kontrol listesi](docs/07-requirements-checklist.md)
+- [Teknik mimari](docs/03-technical-architecture.md) ve [veri modeli](docs/04-database-design.md)
+- [Arayüz tasarımı](docs/05-ui-ux-guidelines.md) ve [yetkilendirme](docs/06-authentication-authorization.md)
+- [Promptlar](docs/prompts/), [modül belgeleri](docs/modules/) ve [test kayıtları](docs/execution-log.md)
 
 Başlıklarda kullanılan Libre Baskerville yazı tipinin [lisansı](assets/OFL.txt) uygulamayla birlikte gelir.
