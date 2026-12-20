@@ -36,3 +36,12 @@ Flutter araçları yerel SDK üzerinden aynı bağımlılık çözümüyle çal�
 - PASS — 20.12.2026 tarihinde USB bağlantısı doğrulandı. Kurulu APK yedeği ile cihazdaki dosyanın SHA-256 değerleri eşleşti.
 - PASS — `flutter build bundle --debug --no-pub --target-platform android-arm64` çıktısındaki 15 dosya test APK’sında doğrulandı. Android ikili dosyaları ve imza sertifikası mevcut sürümle aynı. Bu paket tam Gradle derlemesiyle üretilmedi.
 - NOT RUN — Telefon görüşmesi sırasında kurulum ve ekran testi beklemeye alındı.
+
+### P02 · Samsung A32 cihaz testi · 20.12.2026
+
+- PASS — Flutter testleri 76/76 ve yerel Firestore testleri 32/32 aynı komutlarla tekrar geçti.
+- PASS — `adb install -r -t` sonrası kurulu APK ile P02 paketinin SHA-256 değerleri eşleşti.
+- FAIL — `adb shell am start -W -n com.ilgingol.dugunplan/.MainActivity` zaman aşımı bildirdi. Android olay günlüğünde açılış 11.257 ms sürdü. Tek ölçüm debug paketine aittir.
+- PASS — Ekran görüntüsünde mevcut oturumla Profil başlığı, geliştirme aşaması açıklaması ve Çıkış yap düğmesi görünür. Taşma görülmedi. İncelenen işlem günlüklerinde çökme veya Flutter hata kaydı bulunmadı.
+- PASS — Uygulama kaldırılmadan yedek APK geri yüklendi. Kurulu paketin SHA-256 değeri test öncesiyle aynı.
+- NOT RUN — Cihazda yeni hesap açma, oturum kapatma ve canlı Firestore kayıt işlemleri denenmedi.
