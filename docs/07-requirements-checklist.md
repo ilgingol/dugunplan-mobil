@@ -8,3 +8,7 @@
 - P16 • Başlatılmadı.
 
 [İşlevsel gereksinimler](02-functional-requirements.md) hedef kapsamı tanımlar. [Doğrulama kayıtları](execution-log.md) bu çalışma klasörüne aittir.
+
+## PDD belgeleri
+
+P01–P04 için [modül dizini](../prompts/README.md) ve [27 alt promptun eşleştirmesi](traceability.md) denetlendi. Açık cihaz kontrolleri ve arşive özgü kriterler tabloda ayrıca gösterilir.

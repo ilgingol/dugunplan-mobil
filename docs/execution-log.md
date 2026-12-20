@@ -77,3 +77,11 @@ FR02 ve FR14 kapsamında P04 arşivinden liste, düzenleyici, model ve erişim k
 | NOT RUN | Tam Gradle derlemesi, canlı yazma ve gerçek organizatör oturumu | Canlı veriler korunur. Atama ve değiştirme emülatörde, organizatör ekranı widget testinde sınandı. |
 | PASS | Samsung A32, Android 13 | Soğuk açılış 6,806 saniye. Profil → Düğünlerim → Yeni düğün ekranları açıldı. Mevcut liste ve form görselleri incelendi. Kayıt gönderilmedi. Test öncesi APK geri yüklendi ve SHA-256 eşleşti. |
 | PASS | P-4.6 görsel kontrolü | Cihaz incelemesinden sonra üst hizalama, tarih etiketi ve simgeler düzeltildi. Son hâli Flutter widget önizlemelerinde test verisi ve Roboto ile incelendi. Geçici önizleme aracı ve cihaz görselleri depoya eklenmedi. Bu son görünüm telefona tekrar kurulmadı. |
+
+## P01–P04 · Belge denetimi
+
+Hocanın örneğindeki amaç, bağlam, promptlar, kabul kriterleri, kapsam dışı işlemler ve çıktılar korundu. Teknik gereksinimler, iş kuralları ve senaryo tabloları uygulama sonrasında eklendi. P01’in ilk renk şartı ve arşiv karşılaştırması tarihsel kapsamlarıyla işaretlendi.
+
+- PASS — 27 alt prompt metni 0b480e5 sürümüyle karşılaştırıldı. Kod blokları aynı kaldı. Her numaranın bir kabul kriteri, senaryo satırı ve izlenebilirlik kaydı var.
+- PASS — Yerel Markdown bağlantılarının dosya ve başlık hedefleri denetlendi. Özgün aşama arşivi, kaynak kod ve test dosyalarında değişiklik yok.
+- NOT RUN — Bu değişiklik yalnızca belgelere ait. Flutter, cihaz ve emülatör sonuçları ilgili aşamaların kayıtlarıdır.
