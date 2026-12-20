@@ -1,4 +1,6 @@
-# Yeniden geliştirme günlüğü
+# DüğünPlan · Uygulama ve test günlüğü
+
+20.12.2026 tarihinde P01 ve P02 için sonradan düzenlenen eşleştirmeler özgün promptlardan ayrı tutuldu. P01’de P-1.7 ve P-1.8, P02’de P-2.4 ve P-2.5 uygulamadan önce yazıldı.
 
 ## P01 • 20.12.2026
 
@@ -28,3 +30,9 @@ P02 arşivinden model, depo arayüzü, dönüşüm ve test dosyaları alındı. 
 | NOT RUN | APK, fiziksel cihaz ve canlı Firebase | Cihaz doğrulaması açık. Dağıtım yapılmadı. |
 
 Flutter araçları yerel SDK üzerinden aynı bağımlılık çözümüyle çalıştırıldı. Node testleri için mevcut kurulu bağımlılıkları bulan yerel yükleyici kullanıldı. Temiz npm kurulumu ayrıca sınanmadı.
+
+### P02 · Samsung A32 hazırlığı
+
+- PASS — 20.12.2026 tarihinde USB bağlantısı doğrulandı. Kurulu APK yedeği ile cihazdaki dosyanın SHA-256 değerleri eşleşti.
+- PASS — `flutter build bundle --debug --no-pub --target-platform android-arm64` çıktısındaki 15 dosya test APK’sında doğrulandı. Android ikili dosyaları ve imza sertifikası mevcut sürümle aynı. Bu paket tam Gradle derlemesiyle üretilmedi.
+- NOT RUN — Telefon görüşmesi sırasında kurulum ve ekran testi beklemeye alındı.

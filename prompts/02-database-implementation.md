@@ -1,6 +1,8 @@
 # 02 — Firebase ve veri modeli
 
-> 20.12.2026 • Sonradan düzenlenen eşleştirme. [Özgün P02](../docs/prompts/02-database-implementation.md) · [Uygulama kaydı](../docs/modules/02-database-implementation.md)
+Bu modül 15 Firestore koleksiyonunun veri modellerini, kayıt doğrulamasını ve yerel erişim testlerini kapsar.
+
+[Modül promptu](../docs/prompts/02-database-implementation.md) · [Uygulama kaydı](../docs/modules/02-database-implementation.md)
 
 ## Amaç
 

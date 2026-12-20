@@ -1,10 +1,12 @@
-# Yeniden geliştirme • PDD
+# DüğünPlan · PDD rehberi
 
-P15 yerel sürümü ve önceki arşivler kaynak olarak kullanılır. Eski sürümden taşınan yorumlar önceki kimlikleri gösterebilir. Buradaki çalışmaların Git geçmişi yeniden geliştirmeyle başlar.
+Her modülün promptları, kabul kriterleri ve ilgili kaynak dosyaları aşağıdaki tabloda yer alır. Test sonuçları [uygulama günlüğünde](../docs/execution-log.md) kayıtlıdır.
 
 ## Ortak bağlam
 
-Önce gereksinim ve kabul kriteri, ardından uygulama, test, sonuç kaydı ve commit. [Ana sözleşme](../docs/prompts/00-master-contract.md) ve [çalışma kuralları](../AGENTS.md) geçerlidir. Sonraki modüle geçirilmeden önce ilgili özgün prompt ve önceki eşleştirmeler yedekten alınır.
+Her değişiklik için önce gereksinimleri ve kabul kriterlerini yaz. Ardından kodu geliştir, testleri çalıştır ve sonuçları kaydet. Commit öncesinde [izlenebilirlik tablosunu](../docs/traceability.md) güncelle.
+
+[Ana sözleşme](../docs/prompts/00-master-contract.md) · [Çalışma kuralları](../AGENTS.md)
 
 | Aşama | Kaynak | Doğrulama |
 |---|---|---|

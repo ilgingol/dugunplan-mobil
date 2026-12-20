@@ -1,4 +1,4 @@
-# Yeniden geliştirme • İzlenebilirlik
+# DüğünPlan · İzlenebilirlik
 
 | Prompt | Kaynak | Kabul | Kanıt |
 |---|---|---|---|

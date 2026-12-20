@@ -1,8 +1,8 @@
 # 01 — Mimari ve kurulum
 
-> 20.12.2026 • Sonradan düzenlenen eşleştirme. [Özgün P01](../docs/prompts/01-project-setup.md) · [Uygulama kaydı](../docs/modules/01-project-setup.md)
+Bu modül Android uygulamasının açılışını, ortak temayı ve oturum durumuna göre ekran yönlendirmelerini kapsar.
 
-> Yeniden geliştirme P-1.7 ve P-1.8 ile başlar. Önceki kayıtlar P15 arşivinden taşındı.
+[Modül promptu](../docs/prompts/01-project-setup.md) · [Uygulama kaydı](../docs/modules/01-project-setup.md)
 
 ## Amaç
 
