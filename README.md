@@ -2,7 +2,9 @@
 
 DüğünPlan, çiftlerin düğün hazırlıklarını tek bir yerden yönetebilmesi için geliştirilen bir Android uygulamasıdır. Çiftlerin bütçeyi, davetlileri ve görevleri takip etmesi, organizatörlerle plan yapması ve tedarikçilerden teklif alması hedefleniyor.
 
-## P01 · Proje kurulumu ve oturum yönetimi
+[DüğünPlan · PDD Rehberi](prompts/README.md)
+
+## [P01 — Mimari ve Kurulum](prompts/01-project-setup.md)
 
 P01, Flutter projesinin Android kurulumunu, Firebase bağlantısını ve ekranlar arasındaki geçişleri kapsar. Uygulama açıldığında oturum durumunu kontrol eder. Bağlantı kurulamazsa kullanıcı **Tekrar dene** düğmesiyle kontrolü yenileyebilir.
 
@@ -14,7 +16,7 @@ P01, Flutter projesinin Android kurulumunu, Firebase bağlantısını ve ekranla
 
 Kullanıcılar şifrelerini sıfırlayabilir ve doğrulama e-postasını yeniden isteyebilir. P01’de tanımlanan 17 rotanın erişim kuralları [yönlendirme testleriyle](test/widget_test.dart) kontrol edilir.
 
-## P02 · Firebase ve veri modeli
+## [P02 — Firebase ve Veri Modeli](prompts/02-database-implementation.md)
 
 DüğünPlan, [15 Firestore koleksiyonundaki](docs/04-database-design.md) kayıtları Dart modellerine dönüştürür. Belge kimliği kayıt yolundan alınır. Eksik veya fazladan alanlar, hatalı veri türleri ve geçersiz belge kimlikleri reddedilir. Para tutarları tam sayı kuruş olarak saklanır.
 

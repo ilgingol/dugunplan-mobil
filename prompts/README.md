@@ -1,4 +1,4 @@
-# DüğünPlan · PDD rehberi
+# DüğünPlan · PDD Rehberi
 
 Her modülün promptları, kabul kriterleri ve ilgili kaynak dosyaları aşağıdaki tabloda yer alır. Test sonuçları [uygulama günlüğünde](../docs/execution-log.md) kayıtlıdır.
 
@@ -10,5 +10,5 @@ Her değişiklik için önce gereksinimleri ve kabul kriterlerini yaz. Ardından
 
 | Aşama | Kaynak | Doğrulama |
 |---|---|---|
-| [P01](01-project-setup.md) | [Başlangıç](../lib/main.dart) · [Gezinme](../lib/app/router.dart) | [Sonuçlar](../docs/execution-log.md) |
-| [P02](02-database-implementation.md) | [15 koleksiyon](../lib/core/data/collections.dart) · [Dönüşüm](../lib/core/data/record_codec.dart) | [Kabul kriterleri ve testler](../docs/traceability.md) |
+| [P01 — Mimari ve Kurulum](01-project-setup.md) | [Başlangıç](../lib/main.dart) · [Gezinme](../lib/app/router.dart) | [Sonuçlar](../docs/execution-log.md) |
+| [P02 — Firebase ve Veri Modeli](02-database-implementation.md) | [15 koleksiyon](../lib/core/data/collections.dart) · [Dönüşüm](../lib/core/data/record_codec.dart) | [Kabul kriterleri ve testler](../docs/traceability.md) |

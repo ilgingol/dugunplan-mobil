@@ -1,4 +1,4 @@
-# 02 — Firebase ve veri modeli
+# 02 — Firebase ve Veri Modeli
 
 Bu modül 15 Firestore koleksiyonunun veri modellerini, kayıt doğrulamasını ve yerel erişim testlerini kapsar.
 

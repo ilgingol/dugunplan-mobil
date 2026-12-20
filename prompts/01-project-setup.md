@@ -1,4 +1,4 @@
-# 01 — Mimari ve kurulum
+# 01 — Mimari ve Kurulum
 
 Bu modül Android uygulamasının açılışını, ortak temayı ve oturum durumuna göre ekran yönlendirmelerini kapsar.
 
