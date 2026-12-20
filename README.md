@@ -12,7 +12,7 @@ P01, Flutter projesinin Android kurulumunu, Firebase bağlantısını ve ekranla
 |---|---|
 | Giriş yapılmamış | Giriş ve kayıt |
 | E-posta doğrulanmamış | E-posta doğrulama |
-| E-posta doğrulanmış | Profil başlangıç ekranı |
+| E-posta doğrulanmış | Profilim veya eksik profili tamamlama |
 
 Kullanıcılar şifrelerini sıfırlayabilir ve doğrulama e-postasını yeniden isteyebilir. P01’de tanımlanan 17 rotanın erişim kuralları [yönlendirme testleriyle](test/widget_test.dart) kontrol edilir.
 
@@ -30,9 +30,17 @@ npm ci
 npm test
 ```
 
-Testler `demo-dugunplan` emülatöründe çalışır. Bu aşamadaki `firestore.rules` dosyası tüm istemci erişimini engeller. **Bu kuralları canlı projeye yayımlamayın.**
+Testler `demo-dugunplan` emülatöründe çalışır. P03 yerel kuralları yalnızca kişinin kendi profilindeki izinli işlemleri açar. Diğer koleksiyonlar kapalıdır. **Bu kuralları canlı projeye yayımlamayın.**
 
 [P02 kabul kriterleri](prompts/02-database-implementation.md) · [Test sonuçları](docs/execution-log.md)
+
+## [P03 — Kimlik Doğrulama ve Profil](prompts/03-authentication.md)
+
+Kullanıcı e-posta adresini doğruladığında **Profilim** ekranında adını, e-posta adresini ve etkin rolünü görür. Profil kaydı eksikse aynı ekranda tamamlayabilir. Ad değişiklikleri sunucu onayından sonra ekrana yansır.
+
+Yeni hesaplar **Çift** rolüyle açılır. Organizatör ve tedarikçi seçimleri yönetici onayı gerektiren taleplerdir. Kayıt ekranından yönetici rolü seçilemez.
+
+[Profil akışı ve yetkiler](docs/modules/03-authentication.md) · [Doğrulama kayıtları](docs/execution-log.md)
 
 ## Planlanan özellikler
 

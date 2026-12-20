@@ -12,3 +12,4 @@ Her değişiklik için önce gereksinimleri ve kabul kriterlerini yaz. Ardından
 |---|---|---|
 | [P01 — Mimari ve Kurulum](01-project-setup.md) | [Başlangıç](../lib/main.dart) · [Gezinme](../lib/app/router.dart) | [Sonuçlar](../docs/execution-log.md) |
 | [P02 — Firebase ve Veri Modeli](02-database-implementation.md) | [15 koleksiyon](../lib/core/data/collections.dart) · [Dönüşüm](../lib/core/data/record_codec.dart) | [Kabul kriterleri ve testler](../docs/traceability.md) |
+| [P03 — Kimlik Doğrulama ve Profil](03-authentication.md) | [Hesap](../lib/features/auth/presentation/account_page.dart) · [Profil](../lib/features/profile/presentation/profile_page.dart) · [users](../firestore.rules) | [Kabul kriterleri ve testler](../docs/traceability.md) |

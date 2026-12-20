@@ -1,6 +1,34 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    match /users/{uid} {
+      function self() {
+        return request.auth != null && request.auth.uid == uid;
+      }
+      function verified() {
+        return self() && request.auth.token.email_verified == true;
+      }
+      function validName(name) {
+        return name is string && name.size() <= 120 && name.matches('.*[^\\s].*');
+      }
+      function validNewProfile(d) {
+        let fields = ['displayName','email','role','desiredRole','active','createdAt','updatedAt'];
+        return d.keys().hasAll(fields) && d.keys().hasOnly(fields)
+          && validName(d.displayName)
+          && d.email is string && d.email.size() > 0 && d.email.size() <= 120
+          && d.email == request.auth.token.email
+          && d.role == 'couple' && d.active == true
+          && d.desiredRole in ['couple','organizer','vendor']
+          && d.createdAt == request.time && d.updatedAt == request.time;
+      }
+      allow create: if self() && validNewProfile(request.resource.data);
+      allow get: if verified() && (resource == null || resource.data.active == true);
+      allow update: if verified() && resource.data.active == true
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['displayName','updatedAt'])
+          && validName(request.resource.data.displayName)
+          && request.resource.data.updatedAt == request.time;
+      allow list, delete: if false;
+    }
     match /{document=**} {
       allow read, write: if false;
     }

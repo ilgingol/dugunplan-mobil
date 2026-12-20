@@ -45,3 +45,20 @@ Flutter araçları yerel SDK üzerinden aynı bağımlılık çözümüyle çal�
 - PASS — Ekran görüntüsünde mevcut oturumla Profil başlığı, geliştirme aşaması açıklaması ve Çıkış yap düğmesi görünür. Taşma görülmedi. İncelenen işlem günlüklerinde çökme veya Flutter hata kaydı bulunmadı.
 - PASS — Uygulama kaldırılmadan yedek APK geri yüklendi. Kurulu paketin SHA-256 değeri test öncesiyle aynı.
 - NOT RUN — Cihazda yeni hesap açma, oturum kapatma ve canlı Firestore kayıt işlemleri denenmedi.
+
+## P03 • 20.12.2026
+
+FR01 kapsamında S01, S02, S16 ve S17 değerlendirildi. P-3.1–7 mevcut eşleştirmelerden alındı. P-3.8 uygulamadan önce kaydedildi. P03 arşivindeki profil kuralları ve testleri uyarlandı. Profil ekranı mevcut hesap akışına bağlandı. Pasif veya farklı UID’ye ait kayıtların baş harfleri dahil tüm profil alanları gizlendi.
+
+| Durum | Kontrol | Sonuç |
+|---|---|---|
+| PASS | `dart format` | Yönlendirme, profil ve test dosyaları biçimlendirildi. |
+| PASS | `flutter analyze --no-pub` | Sorun yok. |
+| PASS | `flutter test --no-pub -r expanded` | 90/90. Dört rol, yetki kaybı, eksik profil, ad değişikliği, çıkış, 360×800 ve 412×915 boyutlarında 1,6 metin ölçeği ve klavye dahil. |
+| PASS | `firebase emulators:exec --config firebase.test.json --project demo-dugunplan --only firestore "node --experimental-loader ../work/p08-resolve.mjs --test rules-tests/deny.test.mjs"` | 40/40. P02 ile aynı yerel bağımlılık yükleyicisi kullanıldı. |
+| PASS | `flutter build bundle --debug --no-pub --target-platform android-arm64` | Flutter dosyaları mevcut Android paketine eklendi. Test APK’sının imza sertifikası ve kurulum sonrası dosya özeti doğrulandı. |
+| PASS | `adb shell am start -W` | Samsung A32 soğuk açılış süresi 10,327 saniye. |
+| FAIL | İlk oturum okuması | Oturum bilgilerine ulaşılamadı. Nedeni kesinleşmedi. |
+| PASS | Tekrar dene | Aynı oturumda profil, baş harf, Çift rolü, ad alanı, kaydet ve çıkış eylemleri görüntülendi. Ekran görüntüsünde taşma yok. Kişisel veri içeren görsel depoya eklenmedi. |
+| NOT RUN | Gerçek cihazda yazma, çıkış, hesap değiştirme, tam Gradle derlemesi | Mevcut hesap değiştirilmedi. Organizatör, tedarikçi ve yönetici gösterimi widget testleriyle kontrol edildi. Canlı kurallar yayımlanmadı. |
+| PASS | Geri yükleme | A32’deki önceki APK uygulama kaldırılmadan geri yüklendi ve SHA-256 değeri ilk yedekle eşleşti. |

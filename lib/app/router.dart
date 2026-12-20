@@ -6,6 +6,7 @@ import '../core/theme/theme.dart';
 import '../core/widgets/shared.dart';
 import '../features/auth/domain/account.dart';
 import '../features/auth/presentation/account_page.dart';
+import '../features/profile/presentation/profile_page.dart';
 import 'session.dart';
 
 const routes = {
@@ -45,32 +46,9 @@ final routerProvider = Provider<GoRouter>((ref) {
             if ({'/login', '/register', '/verify-email'}.contains(item.key)) {
               return AccountPage(item.key, key: ValueKey(item.key));
             }
-            return DPScaffold(
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    item.value,
-                    style: Theme.of(context).textTheme.titleLarge,
-                  ),
-                  const SizedBox(height: 16),
-                  const Text('Bu ekran geliştirme aşamasında.'),
-                  const SizedBox(height: 16),
-                  Consumer(
-                    builder: (_, r, child) => DPButton('Çıkış yap', () async {
-                      final ok = await r
-                          .read(actionProvider.notifier)
-                          .run((a) => a.logout());
-                      if (!ok && context.mounted) {
-                        ScaffoldMessenger.of(context).showSnackBar(
-                          const SnackBar(content: Text('Çıkış yapılamadı.')),
-                        );
-                      }
-                    }, busy: r.watch(actionProvider).isLoading),
-                  ),
-                ],
-              ),
-            );
+            // P-3.8 — guard yalnız doğrulanmış oturumu profile alır.
+            if (item.key == '/profile') return const ProfilePage();
+            return const SizedBox.shrink();
           },
         ),
     ],
