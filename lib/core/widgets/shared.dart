@@ -6,12 +6,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 class DPScaffold extends StatelessWidget {
-  const DPScaffold(this.child, {super.key});
+  // P-4.6
+  const DPScaffold(this.child, {super.key, this.alignment = Alignment.center});
+  final Alignment alignment;
   final Widget child;
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
-      child: Center(
+      child: Align(
+        alignment: alignment,
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(16),
           child: ConstrainedBox(
@@ -45,11 +48,13 @@ class DPTextField extends StatefulWidget {
     super.key,
     this.secret = false,
     this.email = false,
+    this.icon,
   });
   final String label;
   final TextEditingController controller;
   final String? Function(String?) validate;
   final bool secret, email;
+  final IconData? icon;
   @override
   State<DPTextField> createState() => _FieldState();
 }
@@ -85,7 +90,7 @@ class _FieldState extends State<DPTextField> {
             ? Icons.lock_outline
             : widget.email
             ? Icons.mail_outline
-            : Icons.person_outline,
+            : widget.icon ?? Icons.person_outline,
         size: 21,
       ),
     ),

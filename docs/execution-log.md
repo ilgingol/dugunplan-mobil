@@ -62,3 +62,18 @@ FR01 kapsamında S01, S02, S16 ve S17 değerlendirildi. P-3.1–7 mevcut eşleş
 | PASS | Tekrar dene | Aynı oturumda profil, baş harf, Çift rolü, ad alanı, kaydet ve çıkış eylemleri görüntülendi. Ekran görüntüsünde taşma yok. Kişisel veri içeren görsel depoya eklenmedi. |
 | NOT RUN | Gerçek cihazda yazma, çıkış, hesap değiştirme, tam Gradle derlemesi | Mevcut hesap değiştirilmedi. Organizatör, tedarikçi ve yönetici gösterimi widget testleriyle kontrol edildi. Canlı kurallar yayımlanmadı. |
 | PASS | Geri yükleme | A32’deki önceki APK uygulama kaldırılmadan geri yüklendi ve SHA-256 değeri ilk yedekle eşleşti. |
+
+## P04 • 20.12.2026
+
+FR02 ve FR14 kapsamında P04 arşivinden liste, düzenleyici, model ve erişim kuralları uyarlandı. P-4.1–3 sonradan yapılan eşleştirmelerdir. P-4.4 ve P-4.5 uygulamadan önce kaydedildi. Mevcut oturum dinleyicisi ve P02 indeksleri kullanıldı. Yeni paket ve canlı dağıtım yok.
+
+| Durum | Kontrol | Sonuç |
+|---|---|---|
+| PASS | `dart format --output=none --set-exit-if-changed lib test` | 55 dosya, değişiklik gerekmedi. |
+| PASS | `flutter analyze --no-pub` | Sorun bulunmadı. |
+| PASS | `flutter test --no-pub -r expanded` | 101/101. Geçersiz tarih ve UID, arşiv onayı, rol kaybı, çakışma, çift gönderim ve iki ekran boyutunda 1,5 yazı ölçeğiyle klavye kontrolü dahil. |
+| PASS | `firebase emulators:exec --config firebase.test.json --project demo-dugunplan --only firestore "node --experimental-loader ../work/p08-resolve.mjs --test rules-tests/deny.test.mjs"` | Mevcut yerel bağımlılıkları kullanan 45/45 test geçti. Beş P04 senaryosu sahiplik, atama, yasak işlemler, sorgu sınırları ve takvim doğrulamasını kapsıyor. |
+| PASS | `flutter build bundle --debug --no-pub --target-platform android-arm64` | P04 Flutter çıktısı kurulu Android paketinin yedeği kullanılarak paketlendi. İmzalar eşleşti. |
+| NOT RUN | Tam Gradle derlemesi, canlı yazma ve gerçek organizatör oturumu | Canlı veriler korunur. Atama ve değiştirme emülatörde, organizatör ekranı widget testinde sınandı. |
+| PASS | Samsung A32, Android 13 | Soğuk açılış 6,806 saniye. Profil → Düğünlerim → Yeni düğün ekranları açıldı. Mevcut liste ve form görselleri incelendi. Kayıt gönderilmedi. Test öncesi APK geri yüklendi ve SHA-256 eşleşti. |
+| PASS | P-4.6 görsel kontrolü | Cihaz incelemesinden sonra üst hizalama, tarih etiketi ve simgeler düzeltildi. Son hâli Flutter widget önizlemelerinde test verisi ve Roboto ile incelendi. Geçici önizleme aracı ve cihaz görselleri depoya eklenmedi. Bu son görünüm telefona tekrar kurulmadı. |

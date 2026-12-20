@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'app/bootstrap.dart';
 import 'app/session.dart';
+import 'features/events/presentation/event_model.dart';
 import 'app/router.dart';
 import 'core/theme/theme.dart';
 import 'core/widgets/shared.dart';
@@ -10,10 +11,11 @@ import 'core/widgets/shared.dart';
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   try {
-    final (account, profiles) = await bootstrap();
+    final (account, profiles, events) = await bootstrap();
     runApp(
       ProviderScope(
         overrides: [
+          eventsProvider.overrideWithValue(events),
           accountProvider.overrideWithValue(account),
           profilesProvider.overrideWithValue(profiles),
         ],

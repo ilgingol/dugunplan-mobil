@@ -5,6 +5,7 @@ import '../../../core/theme/theme.dart';
 // P-3.2, P-3.3 — İzlenebilirlik eşleştirmesi (20.12.2026).
 
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../app/session.dart';
@@ -79,6 +80,22 @@ class ProfilePage extends ConsumerWidget {
                 state.value?.displayName,
               )),
             ),
+          // P-4.4
+          if (allowed &&
+              (profile.role == 'couple' || profile.role == 'organizer')) ...[
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              onPressed: busy
+                  ? null
+                  : () => context.push(
+                      profile.role == 'couple' ? '/home' : '/organizer',
+                    ),
+              icon: const Icon(Icons.calendar_month_outlined),
+              label: Text(
+                profile.role == 'couple' ? 'Düğünlerim' : 'Atanan düğünler',
+              ),
+            ),
+          ],
           const SizedBox(height: 12),
           TextButton(
             onPressed: busy

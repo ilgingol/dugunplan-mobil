@@ -4,11 +4,14 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 
 import '../features/auth/data/firebase_account.dart';
 import '../features/auth/domain/account.dart';
-
 import '../features/auth/data/firebase_profiles.dart';
 import '../features/auth/domain/users.dart';
 
-Future<(Account, UserProfileRepository)> bootstrap() async {
+import '../features/events/domain/events.dart';
+import '../features/events/data/firebase_events.dart';
+
+Future<(Account, UserProfileRepository, WeddingEventRepository)>
+bootstrap() async {
   final app = await Firebase.initializeApp();
   if (app.options.projectId != 'ssaa-54bd4') {
     throw StateError('Firebase proje kimliği uyuşmuyor.');
@@ -25,5 +28,9 @@ Future<(Account, UserProfileRepository)> bootstrap() async {
     db.useFirestoreEmulator(host, 8080);
   }
   await auth.setLanguageCode('tr');
-  return (FirebaseAccount(auth), FirebaseProfiles(db));
+  return (
+    FirebaseAccount(auth),
+    FirebaseProfiles(db),
+    FirebaseEvents(db, auth),
+  );
 }

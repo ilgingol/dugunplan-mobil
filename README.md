@@ -30,7 +30,7 @@ npm ci
 npm test
 ```
 
-Testler `demo-dugunplan` emülatöründe çalışır. P03 yerel kuralları yalnızca kişinin kendi profilindeki izinli işlemleri açar. Diğer koleksiyonlar kapalıdır. **Bu kuralları canlı projeye yayımlamayın.**
+Testler `demo-dugunplan` emülatöründe çalışır. P04 yerel kuralları profil ve düğün işlemlerini oturuma ve role göre sınırlar. Diğer koleksiyonlar kapalıdır. **Bu kuralları canlı projeye yayımlamayın.**
 
 [P02 kabul kriterleri](prompts/02-database-implementation.md) · [Test sonuçları](docs/execution-log.md)
 
@@ -41,6 +41,16 @@ Kullanıcı e-posta adresini doğruladığında **Profilim** ekranında adını,
 Yeni hesaplar **Çift** rolüyle açılır. Organizatör ve tedarikçi seçimleri yönetici onayı gerektiren taleplerdir. Kayıt ekranından yönetici rolü seçilemez.
 
 [Profil akışı ve yetkiler](docs/modules/03-authentication.md) · [Doğrulama kayıtları](docs/execution-log.md)
+
+## [P04 — Düğün Yönetimi](prompts/04-event-management.md)
+
+**Çift** hesabıyla Profilim → Düğünlerim → Düğün oluştur yolunu izleyin. Başlığı, tarihi ve şehri girin. Organizatör atamak isterseniz organizatörün paylaştığı kimliği kullanın.
+
+**Organizatör** hesabıyla Profilim → Atanan düğünler ekranında kimliğinizi seçip kopyalayabilirsiniz. Yalnızca size atanan düğünleri görüntüleyebilirsiniz.
+
+Düğün tarihi ilk kayıttan sonra sabit kalır. Çift başlığı, şehri ve organizatör atamasını güncelleyebilir. Arşivlenen düğün listede kalır. Arşivleme geri alınamaz.
+
+[Veri akışı ve erişim sınırları](docs/modules/04-event-management.md) · [Test kayıtları](docs/execution-log.md)
 
 ## Planlanan özellikler
 

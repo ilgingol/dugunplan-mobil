@@ -18,5 +18,10 @@
 | [P-3.6](../prompts/03-authentication.md) | [Şifre görünürlüğü](../lib/core/widgets/shared.dart) | AC-3.6 • PASS (Flutter) | [Test](../test/widget_test.dart) |
 | [P-3.7](../prompts/03-authentication.md) | [Rol talebi](../lib/features/auth/presentation/account_page.dart) | AC-3.7 • PASS (Flutter) | [Test](../test/auth_test.dart) |
 | [P-3.8](../prompts/03-authentication.md) | [Profil gizliliği ve klavye](../lib/features/profile/presentation/profile_page.dart) | AC-3.8 • PASS (Flutter) | [Test](../test/auth_test.dart) |
-
 | [P-3.2 ve P-3.8](../prompts/03-authentication.md) | [users](../firestore.rules) | PASS (emülatör) | [Kural testleri](../rules-tests/deny.test.mjs) |
+| [P-4.1](../prompts/04-event-management.md) | [Tarih](../lib/features/events/domain/events.dart) | AC-4.1 • PASS | [Flutter](../test/events_test.dart) · [Emülatör](../rules-tests/deny.test.mjs) |
+| [P-4.2](../prompts/04-event-management.md) | [Kayıt ve arşiv](../lib/features/events/data/firebase_events.dart) | AC-4.2 • PASS | [Flutter](../test/events_test.dart) · [Emülatör](../rules-tests/deny.test.mjs) |
+| [P-4.3](../prompts/04-event-management.md) | [Atamalar](../lib/features/events/presentation/event_pages.dart) | AC-4.3 • PASS | [Flutter](../test/events_test.dart) · [Emülatör](../rules-tests/deny.test.mjs) |
+| [P-4.4](../prompts/04-event-management.md) | [Rotalar](../lib/app/router.dart) | AC-4.4 • PASS | [Flutter](../test/events_test.dart) · [Emülatör](../rules-tests/deny.test.mjs) |
+| [P-4.5](../prompts/04-event-management.md) | [İşlem kilidi](../lib/features/events/presentation/event_model.dart) | AC-4.5 • PASS | [Flutter](../test/events_test.dart) · [Emülatör](../rules-tests/deny.test.mjs) |
+| [P-4.6](../prompts/04-event-management.md) | [Form simgeleri ve hizalama](../lib/core/widgets/shared.dart) | AC-4.6 • PASS | [Form testi](../test/events_test.dart) |

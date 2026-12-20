@@ -5,3 +5,9 @@ List: AppBar, filter/search, cards, FAB if writable. Form: labels, inline valida
 
 ## Onaylı üç ekran — P-1.5, P-3.6–7, P-5.5, P-6.5, P-7.5, P-9.5
 DP monogramı, kıyı / çift / alyans görselleri, üst köşeleri yuvarlatılmış fildişi yüzey, çizgilerle ayrılan bütçe ve kompakt göstergeler. Ana sayfada Keşfet önceki Tedarikçiler hedefidir. Çift düzenleme ve seçim menüsü, organizatör yalnız seçim. Girişte şifre görünürlüğü, kayıtta rol kartları. Büyük metinde alt alta geç. Yetki, tutar hassasiyeti, tarih ve durum bilgisi korunur.
+
+## P-4.4 · Düğün yönetimi
+
+Liste ve formda mevcut gün batımı görseli temsili kapaktır. Başlıklar Libre Baskerville, işlemler bordo, tarih sabitlendikten sonra salt okunur. Arşiv onay ister. Organizatör için kimlik seçilebilir ve düğünler salt okunur.
+
+P-4.6 · Liste ve form üstten hizalanır. Başlık, tarih, şehir ve kimlik simgeleri etiketleri destekler. Tarih biçimi GG.AA.YYYY olarak etikette görünür.
