@@ -254,3 +254,18 @@ Bu maddeler için prompt veya kod değiştirilmedi. Düzeltme gerekirse yeni num
 ### Kapsam dışı kalanlar
 
 Kör kopyada APK derlemesi, Gradle eşitlemesi, imza parmak izi denetimi, telefon kurulumu ve çevrimdışı açılış çalıştırılmadı. Ajanın ilk emülatör çalıştırmasında indirme yapılıp yapılmadığı bilinmiyor; jar önbellekte duruyordu.
+
+## 22.12.2026 · P-2.16 ve P-2.17 sonuçları
+
+Planlar c1c3ebc (P-2.16) ve c29534c (P-2.17) ile koddan önce kaydedildi. P-2.17, P-2.16 uygulanmadan önce ilan kimliği biçiminin yalnız Booking slotId'sinde denetlendiği görülünce eklendi. Kod kaydı: aşağıdaki sonuçlardan önceki feat(P02) kaydı.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| firebase/node_modules bulunan geçici kopyada `flutter analyze --no-pub` | Sorun yok (önceden 6 hata) |
+| `flutter test --no-pub` | 420/420 geçti (yeni: 4 ilan kimliği testi) |
+| `npm test` (firebase/) | 53/53 geçti |
+| android_signing_test, Gradle dosyasında anahtar yolu değiştirilince | Başarısız (çıkış 1), beklenen |
+| android_signing_test, asıl Gradle dosyası | 2/2 geçti |
+| Yeni android_signing_test, kör denemedeki ajanın Gradle dosyası | 2/2 geçti |
+
+docs/04 "Bütünlük kontrolleri" bölümüne kimlik, metin kırpma, isteğe bağlı alan, not uzunluğu, telefon ve teklif fiyatı kuralları eklendi; değerler Values, MapReader ve firestore.rules ile karşılaştırıldı. APK derlemesi ve telefon kontrolü bu değişiklik için çalıştırılmadı; değişiklik Android kaynaklarına ve imzaya dokunmaz.
