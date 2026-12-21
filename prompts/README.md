@@ -18,7 +18,7 @@
 | [P-1.11](01-kurulum.md#p-111) | Ekran sınırları | [Açılış](../lib/app/app.dart) | Yok | AC-1.11 | [Yerleşim](../test/visual_test.dart) | 5/5 geçti |
 | [P-1.12](01-kurulum.md#p-112) | Simge karşılaştırması | [Simge](../android/app/src/main/res/drawable/dugunplan.xml) | Yok | AC-1.12 | [Simge](../test/launcher_test.dart) | Referans eşleşti, renk farkı yakalandı |
 | [P-1.13](01-kurulum.md#p-113) | Temiz kurulum | [Akış](../docs/02-functional-requirements.md), [veri](../docs/04-database-design.md) | Yok | AC-1.13 | [Kayıt](../docs/calisma-kaydi.md) | Analiz temiz, 18/18, APK başarılı |
-| [P-1.14](01-kurulum.md#p-114) | Kör yeniden üretim | Geçici kopya | Yok | AC-1.14 | Asıl 18 test kopyada | Planlandı |
+| [P-1.14](01-kurulum.md#p-114) | Kör yeniden üretim | Geçici kopya | Yok | AC-1.14 | [Sonuç](../docs/calisma-kaydi.md#p-114-sonuc) | Asıl 18/18 geçti, referanslar birebir |
 
 ## Yöntem
 

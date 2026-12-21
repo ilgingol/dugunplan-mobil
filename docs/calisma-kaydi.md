@@ -75,3 +75,44 @@ Plan 3a1fc78, gereksinim düzeltmeleri e74b11e, uygulama 6d99f05 ve testler e52a
 - e52a29b yerel Git paketinden boş bir dizine açıldı. Flutter 3.47.6, Dart 3.13.5, JDK 21 ve Android SDK 36 kullanıldı. `flutter pub get --offline --enforce-lockfile` geçti. `flutter analyze --no-pub` sorun bildirmedi. `flutter test --no-pub -r expanded` 18/18 geçti. Dört temel test, on iki görsel ve kaynak testi, bir simge testi ve bir ağ testi çalıştı. Bu turda telefon testi tekrarlanmadı.
 - İlk standart derleme denemesi tanılama için otomatik onay denetiminde durdu. Yeniden onay alındı. Temiz Git kopyasında standart Flutter komutu `flutter build apk --debug --no-pub` özel Gradle başlatma betiği olmadan 208,4 saniyede başarılı oldu. Flutter komutlarında sürüm kontrolü kapatıldı. Yerel Flutter SDK, Dart paket önbelleği ve Gradle 9.3.1 dağıtım önbelleği kullanıldı. Sıfır önbellekli bir makine denenmedi.
 - aapt dump badging sonucu paket com.ilgingol.yeni.dugunplan, sürüm 1.0.0+1, etkinlik MainActivity. APK depoya eklenmedi. 84 yerel Markdown bağlantısı ve bölüm hedefi doğrulandı.
+
+<a id="p-114-sonuc"></a>
+
+## 22.12.2026 · P-1.14 kör yeniden üretim
+
+Plan a66ec5a kaydında koddan önce kaydedildi. Asıl uygulama kodu, testler ve önceki kayıtlar değişmedi. GitHub gönderimi yapılmadı. Telefon ve APK adımları bu görevde çalıştırılmadı.
+
+### Yöntem
+
+Türkçe karakter içermeyen boş bir geçici dizine yalnız AGENTS.md, docs/01–06 (altı dosya), prompts/README.md ve prompts/01-kurulum.md kopyalandı. lib, test, android, docs/ekranlar, README.md, docs/calisma-kaydi.md, pubspec dosyaları ve Git geçmişi kopyalanmadı. Bu konuşmayı ve mevcut kodu görmemiş, boş bağlamla başlatılan yeni bir yapay zekâ ajanı (Claude) P-1.1–P-1.13 kapsamını yalnız bu belgelerden uyguladı. Dizin dışını okumama kuralı talimatla verildi, teknik olarak engellenmedi. Ajan aynı model ailesindendir. Bu deneme insan geliştiricinin bağımsız denemesi yerine geçmez.
+
+### Sonuçlar
+
+| Kontrol | Sonuç |
+|---|---|
+| Ajanın kendi `flutter analyze --no-pub` sonucu | Sorun yok |
+| Ajanın kendi `flutter test --no-pub` sonucu | 32/32 geçti |
+| Asıl 18 test ajanın kodunda, referanslar güncellenmeden | 18/18 geçti |
+| Asıl testlerle `flutter analyze --no-pub` | Sorun yok |
+| Ajanın ürettiği coast.png ve launcher.png ile asıl referanslar | Bayt düzeyinde aynı |
+
+Ajanın tek başına ürettiği kıyı çizimi ve simge referansları asıl dosyalarla birebir eşleşti. Ekran yerleşimi, metin sınırları, semantik, Android kaynakları ve ağ engeli testleri de geçti. Flutter 3.47.6, Dart 3.13.5 ve yerel paket önbelleği kullanıldı.
+
+### Ajanın yorumladığı belge maddeleri
+
+Testler geçse de aşağıdaki noktalar belgelerde açık değildir. Ajan bunları kendisi yorumladı.
+
+- Çizim adım 4: her çizgide üç rastgele değerin okunma sırası (y, x, uzunluk) yazılmamış. Sıra değişirse bütün yansımalar değişir.
+- Çizgi kalınlıklarının genişlik/260 ile ölçeklenip ölçeklenmeyeceği belirtilmemiş.
+- Servi gövdesinin rengi, gövdenin taçtan önce çizilmesi ve yıldız eğrilerindeki kontrol noktası yorumla belirlendi.
+- “Büyük yazı” (P-1.11) için oran verilmemiş. Ajan 2,0 kullandı.
+- “Ekran yüksekliği” SafeArea yerine tam ekran yüksekliği olarak okundu.
+- Simge çizgi uçları ve NormalTheme arka planı tanımlı değil.
+- P-1.10.1 için izin verilen içe aktarma listesi ve P-1.9 için kontrast formülü (WCAG) belirtilmemiş.
+- P-1.2 kök README dosyasını korumayı söylüyor ancak kör denemede README verilmedi. Şablondaki mipmap simgeleri ajan tarafından silindi. Asıl projede bu dosyalar Git kaydında duruyor.
+
+Bu maddeler P01’in çalışmasını etkilemedi. Netleştirmeleri gerekirse yeni numaralı bir görevle yapılmalıdır. Bu kayıtta prompt değiştirilmedi.
+
+### Kapsam dışı kalanlar
+
+Kör kopyada APK derlemesi, aapt kontrolü, cihaz kurulumu, çevrimdışı telefon testi, `flutter doctor -v` ve `flutter devices` çalıştırılmadı. Kopyadaki kod asıl projeye aktarılmadı.
