@@ -1,0 +1,93 @@
+rules_version = '2';
+
+// DüğünPlan Firestore güvenlik kuralları.
+// P02: yalnız users koleksiyonu açılır (P-2.7, P-2.10). Açıkça izin verilmeyen
+// her yol kapalıdır. Diğer 14 koleksiyonun kuralları kendi modülünde eklenir.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function verified() {
+      return signedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isSelf(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function userPath(uid) {
+      return /databases/$(database)/documents/users/$(uid);
+    }
+
+    // Yönetici: doğrulanmış, profili etkin ve rolü admin. İlk yönetici yalnız
+    // Firebase konsolundan elle atanır.
+    function isAdmin() {
+      return verified()
+        && exists(userPath(request.auth.uid))
+        && get(userPath(request.auth.uid)).data.role == 'admin'
+        && get(userPath(request.auth.uid)).data.active == true;
+    }
+
+    // Dart modeliyle aynı: kırpılmış, 2–60 karakter metin.
+    function validName(name) {
+      return name is string
+        && name == name.trim()
+        && name.size() >= 2
+        && name.size() <= 60;
+    }
+
+    function changedKeys() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    match /users/{userId} {
+      // Doğrulanmış kişi kendi belgesini, etkin olmasa da okur. Belge yoksa
+      // okuma izinlidir ve belge yok sonucu döner (P-2.10).
+      allow get: if (isSelf(userId) && verified()) || isAdmin();
+      allow list: if isAdmin();
+
+      // Kayıtta yalnız kendi profilini varsayılan çift rolüyle oluşturur.
+      // E-posta doğrulaması gerekmez.
+      allow create: if isSelf(userId)
+        && request.resource.data.keys().hasAll(['displayName', 'role', 'active'])
+        && request.resource.data.keys().hasOnly(['displayName', 'role', 'active', 'requestedRole'])
+        && validName(request.resource.data.displayName)
+        && request.resource.data.role == 'couple'
+        && request.resource.data.active == true
+        && (!('requestedRole' in request.resource.data)
+          || request.resource.data.requestedRole in ['organizer', 'vendor']);
+
+      allow update: if ownNameUpdate(userId) || adminUpdate(userId);
+      allow delete: if false;
+    }
+
+    // Sahibi doğrulanmış ve etkinse yalnız adını değiştirir.
+    function ownNameUpdate(userId) {
+      return isSelf(userId)
+        && verified()
+        && resource.data.active == true
+        && changedKeys().hasOnly(['displayName'])
+        && validName(request.resource.data.displayName);
+    }
+
+    // Yönetici, yönetici olmayan profilde rolü ve etkinliği değiştirir,
+    // rol talebini silebilir ama yeni değer yazamaz. Kimse admin veremez.
+    function adminUpdate(userId) {
+      return isAdmin()
+        && resource.data.role != 'admin'
+        && changedKeys().hasOnly(['role', 'active', 'requestedRole'])
+        && request.resource.data.role in ['couple', 'organizer', 'vendor']
+        && request.resource.data.active is bool
+        && (!('requestedRole' in changedKeys())
+          || !('requestedRole' in request.resource.data));
+    }
+
+    // Diğer her yol kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

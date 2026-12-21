@@ -1,0 +1,14 @@
+{
+  "name": "dugunplan-firestore-rules",
+  "private": true,
+  "description": "DüğünPlan Firestore güvenlik kurallarının emülatör testleri",
+  "type": "module",
+  "scripts": {
+    "test": "npx firebase emulators:exec --only firestore --project demo-dugunplan \"node --test --test-concurrency=1 tests/*.test.mjs\""
+  },
+  "devDependencies": {
+    "@firebase/rules-unit-testing": "^5.0.2",
+    "firebase": "^12.19.0",
+    "firebase-tools": "^15.40.0"
+  }
+}
