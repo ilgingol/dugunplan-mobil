@@ -217,3 +217,17 @@ Prompt rehberinde P-2.3, P-2.4, P-2.8 ve P-2.9 satırlarının AC sütununu krit
 ```
 
 **AC-2.14** — firebase/package.json firebase-tools ^15 ve tests/*.test.mjs içerir. npm test 53 kural testini çalıştırır; sıfır test geçti sayılmaz. Rehberdeki AC sütunu kriter tablosuyla aynıdır. docs/calisma-kaydi.md değişikliği yalnız ekleme içerir. Telefon bağlı değilse sonraki APK kurulumu yapılmadı olarak yazılır.
+
+## P02 kör yeniden üretim
+
+<a id="p-215"></a>
+
+### P-2.15 — Yalnız belgelerden P02 kör yeniden üretimi
+
+```text
+Boş ve Türkçe karakter içermeyen bir dizine P01'in bitmiş hâlini (464132e kaydındaki lib, test, android, pubspec dosyaları) ve güncel AGENTS.md, docs/01–06, prompts klasörü ile .gitignore dosyasını kopyala. P02 kodu (lib/app/bootstrap.dart, lib/core, lib/features, firebase/, test/models, test/bootstrap_test.dart, test/android_signing_test.dart), README.md, docs/calisma-kaydi.md, docs/ekranlar, paket kilitleri dışındaki P02 değişiklikleri, google-services.json, android/keystore ve Git geçmişi kopyalanmaz.
+Bu konuşmayı ve P02 kodunu görmemiş yeni bir yapay zekâ ajanı yalnız bu dizini okuyarak P-2.2–P-2.14 kapsamını uygulasın. Firebase konsol adımları, google-services.json, APK derlemesi ve telefon adımları bu denemede yoktur; ajan bunları yapılmadı olarak yazar. Ajan dizin dışındaki proje dosyalarını okumaz, canlı Firebase projesine bağlanmaz ve yalnız demo-dugunplan emülatörünü kullanır. Kendi dart format, flutter analyze, flutter test ve npm test sonuçlarını raporlar.
+Ajan bitirdikten sonra karşılaştırma yapılır: asıl 53 kural testi ajanın firestore.rules dosyasına karşı çalıştırılır; asıl Dart testleri kopyaya eklenip referans değiştirilmeden flutter analyze ve flutter test çalıştırılır. Derlenmeyen veya başarısız testler, eksik ya da belirsiz prompt maddeleri ve ajanın yorumladığı noktalar çalışma kaydına yazılır. Kopyadaki kod asıl projeye aktarılmaz. GitHub gönderimi yapılmaz.
+```
+
+**AC-2.15** — Ajanın gördüğü dosya listesi kayıtlıdır. Ajanın kendi sonuçları, asıl kural testlerinin ajanın kurallarına karşı sonucu ve asıl Dart testlerinin kopyadaki sonucu ayrı raporlanır. Her başarısız veya derlenmeyen test için ilgili prompt maddesi belirtilir. Asıl uygulama kodu değişmez. Prompt düzeltmesi gerekirse yeni numarayla ayrıca planlanır.
