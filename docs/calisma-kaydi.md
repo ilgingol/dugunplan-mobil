@@ -188,3 +188,21 @@ Telefondaki P01 uygulaması farklı bir hata ayıklama anahtarıyla imzalandığ
 ### Çalıştırılmayanlar
 
 Güvenlik kuralları canlı projeye dağıtılmadı ve canlı Firestore'a veri yazılmadı; testler yalnız demo-dugunplan emülatör projesini kullandı. Analiz, test, kural testi ve APK derlemesi OneDrive proje yolunda çalıştırılmadı. Release imzası kapsam dışıdır.
+
+## 22.12.2026 · P02 kayıt düzeltmesi (P-2.14)
+
+[P-2.14](../prompts/02-firebase-veri.md#p-214) planı f08c782 ile kaydedildi. P02 sonuçları kabul kriterleriyle yeniden karşılaştırıldı. Önceki bölümler değiştirilmedi; düzeltmeler burada.
+
+- Önceki bölümdeki "kapalı koleksiyonlar 15 koleksiyonu döngüyle dener" ifadesi yanlıştır. closed.test.mjs 15 test içerir: "14 koleksiyon tanımlıdır" sayım testi ve 14 koleksiyonun her biri için bir ret testi. users.test.mjs 38 test içerir. Toplam 53.
+- Prompt rehberindeki AC sütunu P02 planında görev numarasıyla aynı yazılmıştı. Kriter tablosuna göre düzeltildi: P-2.3 → AC-2.4, P-2.4 → AC-2.3, P-2.8 → AC-2.5/2.6/2.7, P-2.9 → AC-2.8/2.9. Testlerdeki AC etiketleri zaten doğruydu. P-2.9 satırında çevrimdışı açılışın kullanıcı gözlemi olduğu belirtildi.
+- P-2.1'deki Java 11 ifadesi ve P-2.8'deki `node --test tests/` komutu uygulamanın gerisinde kalmıştı. P-2.14 firebase-tools ^15 sabitlemesini, Java 21 gereksinimini, `tests/*.test.mjs` desenini ve port ayarını prompta yazdı. firebase/package.json zaten bu hâldeydi; kod değişmedi.
+
+| Kontrol | Sonuç |
+| --- | --- |
+| `npm test` (firebase/, geçici kopya) | 53/53 geçti |
+| Anahtarsız temiz kopyada `flutter analyze --no-pub` | Sorun yok |
+| Anahtarsız temiz kopyada `flutter test --no-pub` | 416/416 geçti |
+| Ayrı kopyada derlenen sonraki APK | Sertifika SHA-256 1024ffc0…2083; dosya önceki APK'dan farklı |
+| Sonraki APK'nın Samsung A32'ye `adb install -r` ile kurulması | Başarılı, kaldırma gerekmedi (ilk kurulum 01:17:24, güncelleme 01:32:15, telefon saati) |
+
+AC-2.13'ün "anahtarsız kopyada analiz ve test" ve "sonraki APK kaldırmadan kurulur" maddeleri bu kayıtla tamamlandı. P02 için kör yeniden üretim yapılmadı.
