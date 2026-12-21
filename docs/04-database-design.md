@@ -13,7 +13,7 @@ Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 | tables | id, eventId, label, capacity (int), guestIds (metin listesi) | Düğün içindeki benzersiz koltuk atamaları. S12 |
 | tasks | id, eventId, title, dueDate?, done (bool) | Düğün başına görev listesi. S07, S13 |
 | vendors | uid, businessName, city, active (bool) | Tedarikçi hesabına bağlı işletme. S15, S16 |
-| venues | id, vendorUid, name, city, capacity (int), active (bool) | İşletmenin mekânları. S14–S16 |
+| venues | id, vendorUid, name, city, capacity (int), priceKurus?, active (bool) | İşletmenin mekânları. S14–S16 |
 | vendor_services | id, vendorUid, name, category, city, priceKurus?, active (bool) | İşletmenin verdiği hizmetler. S14–S16 |
 | quotes | id, eventId, vendorUid, itemType, itemId, status, priceKurus? | Bir mekân veya hizmet için istek. S17 |
 | bookings | slotId, quoteId, eventId, vendorUid, dateKey, status, priceKurus | Tekliften alınan sabit bedel ve gün. S18 |
@@ -21,6 +21,8 @@ Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 | reviews | bookingId, vendorUid, eventId, rating (int), text, visible (bool) | Rezervasyon başına tek yorum. S20, S22 |
 
 ## Bütünlük kontrolleri
+
+- S15 için venues ve vendor_services belgelerinde priceKurus isteğe bağlıdır. Varsa pozitif tam sayı kuruştur. Yoksa fiyat teklif yoluyla belirlenir. Rezervasyonda kabul edilen teklif bedeli esas alınır.
 
 - Kullanıcılar kendi rollerini belirleyemez. Bir organizatör yalnız etkinse ve rolü uygunsa atanır. Düğün sahibi ve gün değişmez. Arşivde planlama yazmaları kapanır.
 - Gider pozitif olmalı. Bütçe özeti yalnız giderleri toplar. Ödeme kaydını ikinci kez gider sayma.

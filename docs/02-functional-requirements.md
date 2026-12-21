@@ -18,7 +18,7 @@ Her satır bir tam sayfayı tanımlar. Açılış görseli, açılır pencereler
 | S12 | P08 Masa düzeni | Katılacak kişiyi boş bir yere ata. Dolu masayı seçtirme. |
 | S13 | P09 Görevler | Tarihe göre listele, tamamla, düzenle veya onayla sil. |
 | S14 | P10 Keşfet | Şehir ve kategoriyle aktif mekân ve hizmetleri filtrele. |
-| S15 | P10 İlan detayı | Tedarikçiyi ve fiyatı göster. Çift seçili düğün için teklif ister. |
+| S15 | P10 İlan detayı | Tedarikçiyi ve varsa ilan fiyatını göster. Fiyat yoksa “Fiyat için teklif iste” yaz, sıfır gösterme. Çift seçili düğün için her iki durumda da teklif isteyebilir. |
 | S16 | P10 Tedarikçi paneli | Kendi ilanlarını ve gelen talepleri yönet. |
 | S17 | P11 Teklifler | Tedarikçi fiyat verir veya reddeder. Çift yanıtı değerlendirir. |
 | S18 | P12 Rezervasyonlar | Kabulden oluşan kaydı aç. Çift iptal eder, tedarikçi tamamlar. |
@@ -29,7 +29,7 @@ Her satır bir tam sayfayı tanımlar. Açılış görseli, açılır pencereler
 
 ## Geçişler
 
-Oturumsuz kullanıcı S01 veya S02’ye gider. Doğrulanmamış hesap S03’e yönlenir. Etkin hesap için çift S05, organizatör S21, tedarikçi S16 ve yönetici S22 ile başlar. Profil tüm oturumlarda erişilebilir, doğrulanmamış kullanıcı yalnız doğrulama ve çıkış işlemlerine erişir. Etkin olmayan hesapta yalnız durum açıklaması ve çıkış görünür.
+Oturumsuz kullanıcı S01 veya S02’ye gider. Doğrulanmamış hesap S03’e yönlenir. Etkin hesap için çift S05, organizatör S21, tedarikçi S16 ve yönetici S22 ile başlar. S04 yalnız e-posta adresi doğrulanmış, etkin hesaplara açıktır. Doğrulanmamış kullanıcı yalnız S03 ve çıkış işlemlerine erişir. Hesabın etkin olmadığı biliniyorsa bu kısıt önceliklidir ve yalnız durum açıklaması ile çıkış görünür.
 
 S05 veya S21 → S07 → S08, S10, S12, S13. Çift için S14 → S15 → S17 → S18 → S19 veya S20. Organizatör teklif, rezervasyon ve ödeme durumlarını yalnız okuyabilir. Erişim değişirse seçili düğünü ve görünür özel verileri temizle.
 

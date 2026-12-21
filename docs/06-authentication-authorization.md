@@ -2,6 +2,10 @@
 
 Firebase Authentication e-posta ve şifre oturumunu yönetir. Firestore’a şifre kaydedilmez. Başlangıçta kimlik okunana kadar özel içerik gösterilmez. Profil yoksa kişi yalnız kendi uid değeriyle varsayılan çift profili oluşturabilir. Talep edilen rol yetki sağlamaz. Yönetici yetkisi uygulama içinden verilemez.
 
+## Profil erişimi
+
+S04 profil okuma ve ad güncelleme için doğrulanmış ve etkin hesap gerekir. İlk kayıt sırasında yalnız kendi profilini varsayılan çift rolüyle oluşturma ayrı bir işlemdir ve profil okuma izni vermez. Doğrulanmamış hesap S03 veya çıkışa, etkin olmadığı bilinen hesap yalnız durum ve çıkışa erişir.
+
 ## İşlem matrisi
 
 Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı olduğunu gösterir. Yetkiler doğrulanmış, etkin hesap gerektirir. Çift için kendi düğünü, organizatör için atanmış düğün, tedarikçi için kendi işi esas alınır.
