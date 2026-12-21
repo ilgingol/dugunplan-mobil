@@ -9,3 +9,8 @@
 **/.dart_tool/
 **/.gradle/
 **/build/
+.idea/
+*.iml
+.flutter-plugins-dependencies
+android/.kotlin/
+android/.cxx/
