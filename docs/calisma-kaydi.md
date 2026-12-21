@@ -206,3 +206,51 @@ Güvenlik kuralları canlı projeye dağıtılmadı ve canlı Firestore'a veri y
 | Sonraki APK'nın Samsung A32'ye `adb install -r` ile kurulması | Başarılı, kaldırma gerekmedi (ilk kurulum 01:17:24, güncelleme 01:32:15, telefon saati) |
 
 AC-2.13'ün "anahtarsız kopyada analiz ve test" ve "sonraki APK kaldırmadan kurulur" maddeleri bu kayıtla tamamlandı. P02 için kör yeniden üretim yapılmadı.
+
+<a id="p-215-sonuc"></a>
+
+## 22.12.2026 · P-2.15 P02 kör yeniden üretimi
+
+Plan 14b4859 ile koddan önce kaydedildi. Asıl uygulama kodu, testler ve önceki kayıtlar değişmedi. Kopyadaki kod asıl projeye aktarılmadı. GitHub gönderimi yapılmadı.
+
+### Yöntem
+
+Türkçe karakter içermeyen boş bir geçici dizine 464132e kaydından P01'in lib, test, android, pubspec.yaml, pubspec.lock, analysis_options.yaml ve .metadata dosyaları; güncel kayıttan AGENTS.md, docs/01–06, prompts/README.md, prompts/01-kurulum.md, prompts/02-firebase-veri.md ve .gitignore kopyalandı (44 dosya). P02 kodu, firebase/, README.md, docs/calisma-kaydi.md, docs/ekranlar, google-services.json, android/keystore ve Git geçmişi kopyalanmadı. Bu konuşmayı görmemiş, boş bağlamla başlatılan yeni bir yapay zekâ ajanı (Claude, aynı model ailesi) P-2.2–P-2.14 kapsamını yalnız bu dizinden uyguladı. Dizin dışını okumama kuralı talimatla verildi, teknik olarak engellenmedi. Ajan dizin dışında yalnız Flutter SDK, pub önbelleği, Firebase emülatör önbelleği ve Google Maven sürüm bilgisini okuduğunu bildirdi. Bu deneme insan geliştiricinin bağımsız denemesi yerine geçmez.
+
+Ajan kendi anahtarını oluşturdu (parmak izi farklı, beklenen). Firebase konsolu, google-services.json, APK derlemesi ve telefon adımları bu denemede yoktu.
+
+### Sonuçlar
+
+| Kontrol | Sonuç |
+| --- | --- |
+| Ajanın `dart format lib test` sonucu | 34 dosya, değişiklik yok |
+| Ajanın `flutter analyze` sonucu | Sorun yok (firebase/node_modules analizden çıkarıldıktan sonra) |
+| Ajanın `flutter test` sonucu | 409/409 geçti; P01'in 18 testi ve offline_test değişmeden geçti |
+| Ajanın `npm test` sonucu | 53/53 geçti, port 8085 (8080 dolu) |
+| Asıl 53 kural testi, ajanın firestore.rules dosyasına karşı | 52/53; başarısız: "ad 2–60 karakter ve kırpılmış olmalı" |
+| Ajanın 53 kural testi, asıl firestore.rules dosyasına karşı | 53/53 geçti |
+| Asıl Dart testleri ajanın kodunda `flutter analyze` | 33 derleme hatası: values_test 16, models_test 13, bootstrap_test 4 |
+| Asıl android_signing_test ajanın kodunda | 1/2; Gradle metin denetimi ajanın farklı yazımını tanımadı |
+| Asıl proje, firebase/node_modules varken `flutter analyze` | 6 hata (firebase-tools şablonundaki server.dart) |
+
+Kural davranışı iki yönde neredeyse aynı çıktı. Tek fark, kaydedilen adın kırpılmış olma zorunluluğudur: asıl kurallar `displayName == displayName.trim()` ister, ajan yalnız kırpılmış uzunluğu denetledi.
+
+Asıl Dart testlerinin derlenmemesinin nedeni davranış değil, adlardır: Values (ajanda DateKey, Kurus, ModelText, Phone ayrı sınıflar), FirebaseBootstrap (ajanda initializeFirebase işlevi ve firebaseStatus), ItemType (ajanda QuoteItemType), Booking.slotId yardımcısı, enums.dart dosya yolu ve Review kimlik alanının adı (ajanda bookingId). P-2.3, P-2.5 ve P-2.6 bu adları vermez.
+
+### Bulunan eksikler
+
+1. **Asıl projede gerçek hata:** P-2.9 firebase/ içinde `npm ci` ister; bu yapıldıktan sonra proje kökündeki `flutter analyze` node_modules içindeki Dart şablonunu tarar ve 6 hata verir. P02 sonuç kaydındaki temiz analiz node_modules olmayan kopyada alındı; bu durum denenmemişti. Düzeltme kod değişikliği gerektirir (analysis_options.yaml).
+2. **Ad kırpma (P-2.7):** Kuralın kaydedilen adı kırpılmış istemesi promptta açık yazılmamış.
+3. **Port (P-2.4 ve P-2.14):** P-2.4 8080 der, P-2.14 "doluysa değiştir, bu projede 8085" der. Düzeltme bölümü geçerli olsa da iki ifade okuru duraksatır.
+4. **AC-2.14'teki 53 sayısı:** Sabit sayı asıl uygulamadan gelir; sıfırdan yapan biri farklı sayıda testle aynı senaryoları kapsayabilir. Ajan 52 testten 53'e kendi kararıyla çıktı.
+5. **Adlandırma (P-2.3, P-2.5, P-2.6):** Sınıf, enum, işlev ve dosya adları verilmemiş. Bu, asıl testlerin başka bir uygulamada derlenmemesine yol açar.
+6. **Kimlik biçimi (docs/04):** "Sabit biçimli ilan kimliği" ve genel kimlik sınırı tanımsız. Asıl: 1–128 karakter, ilan kimliğinde yalnız harf ve rakam. Ajan: en çok 1500 karakter, ilan kimliğinde alt çizgiye izin.
+7. **İsteğe bağlı alan ayrıntıları:** Not alanının en kısa uzunluğu (asıl 1, ajan 0), isteğe bağlı alanda null değerin anlamı, telefon için sekme ve satır sonunun silinmesi ve metin uzunluğu birimi belgede yok.
+8. **Teklif fiyatı:** requested, rejected ve declined durumlarında fiyatın isteğe bağlı olduğu yalnız çalışma kaydında yazılı; docs/04 veya promptta yok. Ajan aynı kararı kendisi verdi.
+9. **İmza testi:** android_signing_test kod metnini birebir arar; aynı davranışı farklı yazan uygulamayı tanımaz.
+
+Bu maddeler için prompt veya kod değiştirilmedi. Düzeltme gerekirse yeni numarayla ayrıca planlanır.
+
+### Kapsam dışı kalanlar
+
+Kör kopyada APK derlemesi, Gradle eşitlemesi, imza parmak izi denetimi, telefon kurulumu ve çevrimdışı açılış çalıştırılmadı. Ajanın ilk emülatör çalıştırmasında indirme yapılıp yapılmadığı bilinmiyor; jar önbellekte duruyordu.
