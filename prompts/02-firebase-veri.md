@@ -255,3 +255,15 @@ Adlandırma kararı: model sınıf adları ve klasörleri P-2.6 tablosunda veril
 ```
 
 **AC-2.16** — firebase/node_modules bulunan kopyada flutter analyze sorun bulmaz. docs/04 madde 1–4'teki kuralları içerir ve değerler koddaki Values, MapReader ve firestore.rules ile aynıdır. android_signing_test geçer; Gradle dosyasından keystore yolu kaldırılırsa başarısız olur. flutter test ve npm test tümüyle geçer. docs/calisma-kaydi.md değişikliği yalnız ekleme içerir.
+
+<a id="p-217"></a>
+
+### P-2.17 — İlan kimliği biçiminin modellerde denetlenmesi
+
+P-2.16 uygulanmadan önce, madde 1'deki ilan kimliği biçiminin P02 kodunda yalnız Booking slotId'sinde denetlendiği görüldü. Venue, VendorService ve Quote alt çizgili kimliği kabul ediyordu; böyle bir ilan için rezervasyon kimliği üretilemezdi.
+
+```text
+lib/core/model/values.dart içine ilan kimliği denetimi ekle: Values.id kurallarına ek olarak yalnız harf ve rakam ([A-Za-z0-9]+). Venue ve VendorService belge kimliğini, Quote.itemId alanını ve Booking.slotId yardımcısının itemId girdisini bu denetimden geçir. Booking.fromMap'teki slotId deseni aynı kalır. Model testlerine alt çizgili, tireli ve Türkçe harfli ilan kimliğinin reddini, harf ve rakamlı kimliğin kabulünü ekle.
+```
+
+**AC-2.17** — venues ve vendor_services için "Mekan_01", "Mekan-01" ve "Mekân01" kimlikleri ModelException verir, "Mekan01" kabul edilir. Quote.itemId için aynı sonuçlar alınır. Önceki model testleri geçmeye devam eder.
