@@ -1,0 +1,149 @@
+# P02 — Firebase altyapısı ve veri modeli
+
+## Amaç
+
+Uygulamayı yeni bir Firebase projesine bağla. [Veri modelindeki](../docs/04-database-design.md) 15 koleksiyonu değişmez Dart modelleri olarak tanımla. Varsayılanı kapalı güvenlik kurallarını ve kural testlerini Firebase emülatöründe kur. Bu aşamada kullanıcıya yeni bir ekran gösterilmez.
+
+## Bağlam ve bağımlılıklar
+
+P01 tamamlandı. Açılış ekranı ağsız açılır ve 18 test geçer. Önce [çalışma kurallarını](../AGENTS.md), [mimariyi](../docs/03-technical-architecture.md), [veri modelini](../docs/04-database-design.md) ve [yetki tablosunu](../docs/06-authentication-authorization.md) oku. Hedef yalnız Android. Eski Firebase projesi, ayarları ve verileri kullanılmaz.
+
+Firebase projesini kullanıcı Firebase konsolunda açar (ücretsiz Spark planı). Firestore, Avrupa bölgesinde üretim modunda oluşturulur. Authentication'da e-posta/şifre sağlayıcısı etkinleştirilir. Android uygulaması `com.ilgingol.yeni.dugunplan` paketiyle kaydedilir. Kullanıcı `google-services.json` dosyasını indirip `android/app/` altına koyar. Asistan Firebase projesi açmaz, oturum açmaz ve canlı projeye yazmaz.
+
+## Promptlar
+
+<a id="p-21"></a>
+
+### P-2.1 — Ortam denetimi
+
+```text
+Node, npm, Java, Flutter ve Dart sürümlerini kontrol et. Firestore emülatörü için Java 11 veya üstü gerekir. Firebase CLI genel olarak kurulmayacak, firebase/ klasöründeki geliştirme bağımlılığından npx ile çalıştırılacak. Kullanıcının yaptığı konsol adımlarını sor: proje açıldı mı, Firestore bölgesi ne, e-posta/şifre etkin mi, google-services.json android/app altında mı. Dosyanın içeriğini, proje kimliğini veya anahtarları günlüğe ve çalışma kaydına yazma. Eksik adımı tamamlandı sayma.
+```
+
+<a id="p-22"></a>
+
+### P-2.2 — Paketler
+
+```text
+pubspec.yaml dosyasına yalnız firebase_core ve cloud_firestore ekle. firebase_auth, flutter_riverpod ve go_router P03'te kendi promptuyla eklenecek. Sürümleri flutter pub add ile bu ortamda çöz, pubspec.lock dosyasını kaydet. Android tarafında Google Services Gradle eklentisini android/settings.gradle.kts ve android/app/build.gradle.kts dosyalarına ekle. Firebase'in gerektirdiği en düşük Android sürümünü kontrol et ve gerekiyorsa minSdk değerini gerekçesiyle yükselt. Her paketin gerekçesini çalışma kaydına yaz.
+```
+
+<a id="p-23"></a>
+
+### P-2.3 — Firebase başlatma
+
+```text
+FlutterFire CLI ve firebase_options.dart kullanma. Android, google-services.json dosyasını Gradle eklentisiyle okur. Dart tarafında Firebase.initializeApp() seçeneksiz çağrılır. Böylece Git'teki Dart kodu gizli ayar olmadan derlenir ve test edilir. Yalnız Android APK derlemesi google-services.json ister.
+lib/app/bootstrap.dart içinde FirebaseStatus (starting, ready, failed) ve başlatma işlevini tanımla. main() WidgetsFlutterBinding.ensureInitialized() çağırsın, açılış ekranını hemen göstersin ve Firebase başlatmasını arka planda yapsın. Açılış ekranı Firebase sonucunu beklemesin. Hata durumu FirebaseStatus.failed olarak tutulsun, hata türü dışında ayrıntı günlüğe yazılmasın. Test ortamında başlatma işlevi dışarıdan verilebilsin. Firestore'a okuma veya yazma yapma.
+```
+
+<a id="p-24"></a>
+
+### P-2.4 — Klasör yapısı
+
+```text
+docs/03-technical-architecture.md belgesindeki ağaca göre lib/core ve lib/features klasörlerini oluştur. Bu aşamada yalnız modellerin ve ortak yardımcıların bulunduğu klasörleri aç. Boş presentation veya data klasörü ekleme. Kökte firebase/ klasörü oluştur: firebase.json (yalnız Firestore emülatörü, sabit port 8080, kullanıcı arayüzü kapalı), firestore.rules, firestore.indexes.json (boş indeks listesi), package.json, package-lock.json ve tests/. .firebaserc ve emülatör günlüklerini .gitignore ile dışarıda tut.
+```
+
+<a id="p-25"></a>
+
+### P-2.5 — Ortak değer kuralları
+
+```text
+lib/core/model/ altında saf Dart yardımcıları yaz. Flutter veya Firebase içe aktarma.
+- ModelException(collection, field, reason): mesajı koleksiyon ve alan adını içeren hata. Arayüz metni değildir, kullanıcıya doğrudan gösterilmez.
+- DateKey: YYYY-MM-DD biçiminde ve takvimde gerçek bir gün. 2027-02-29 reddedilir, 2028-02-29 kabul edilir.
+- Kurus: tam sayı ve pozitif. 0, negatif ve ondalıklı değer reddedilir.
+- Metin: baştaki ve sondaki boşluk kırpılır, sonra uzunluk sınırı uygulanır.
+- Telefon: isteğe bağlı. Boşluklar silinir. İsteğe bağlı + ile başlayan 10–15 rakam.
+- Map okuyucu: zorunlu alan yoksa, tür yanlışsa veya beklenmeyen alan varsa ModelException fırlat.
+lib/core/firebase/collections.dart içinde 15 koleksiyon adını sabit olarak tanımla.
+```
+
+<a id="p-26"></a>
+
+### P-2.6 — 15 model
+
+```text
+Aşağıdaki tablodaki her koleksiyon için değişmez bir Dart sınıfı yaz: final alanlar, const kurucu, fromMap(String id, Map<String, Object?> data), toMap(), ==, hashCode ve copyWith. Belge kimliği toMap çıktısına yazılmaz, fromMap'e ayrı verilir. fromMap P-2.5 kurallarını uygular. Modeller Firebase türü içe aktarmaz. Durumlar ve kategoriler Dart enum olarak tutulur, Firestore'a aşağıdaki küçük harfli değerlerle yazılır. Bilinmeyen değer ModelException fırlatır.
+```
+
+| Koleksiyon | Sınıf ve klasör | Belge kimliği | Alan kuralları |
+|---|---|---|---|
+| users | AppUser · features/account/domain | Auth uid | displayName 2–60, role: couple, organizer, vendor, admin. requestedRole?: organizer, vendor. active bool |
+| events | WeddingEvent · features/events/domain | Otomatik | ownerUid, organizerUid?, title 2–80, dateKey, city 2–40, archived bool. organizerUid ownerUid ile aynı olamaz |
+| budgets | Budget · features/budget/domain | eventId | targetKurus kuruş |
+| expenses | Expense · features/budget/domain | Otomatik | eventId, category, amountKurus kuruş, note? en çok 200 |
+| guests | Guest · features/guests/domain | Otomatik | eventId, name 1–80, phone?, tableId? |
+| rsvps | Rsvp · features/guests/domain | guestId | eventId, status: pending, attending, declined |
+| tables | SeatingTable · features/seating/domain | Otomatik | eventId, label 1–30, capacity 1–30, guestIds: tekrarsız, uzunluğu capacity değerini aşmaz |
+| tasks | PlanTask · features/tasks/domain | Otomatik | eventId, title 2–80, dueDate? dateKey, done bool |
+| vendors | Vendor · features/catalog/domain | Tedarikçi uid | businessName 2–80, city 2–40, active bool |
+| venues | Venue · features/catalog/domain | Otomatik | vendorUid, name 2–80, city 2–40, capacity 1–5000, priceKurus? kuruş, active bool |
+| vendor_services | VendorService · features/catalog/domain | Otomatik | vendorUid, name 2–80, category, city 2–40, priceKurus? kuruş, active bool |
+| quotes | Quote · features/quotes/domain | Otomatik | eventId, vendorUid, itemType: venue, service. itemId, status: requested, priced, accepted, rejected, declined. priceKurus? kuruş, priced ve accepted durumunda zorunlu |
+| bookings | Booking · features/bookings/domain | slotId | quoteId, eventId, vendorUid, dateKey, status: confirmed, cancelled, completed. priceKurus kuruş. slotId = itemType_itemId_dateKey ve kendi alanlarıyla uyumlu |
+| payments | Payment · features/payments/domain | Otomatik | bookingId, eventId, amountKurus kuruş, paidOn dateKey |
+| reviews | Review · features/payments/domain | bookingId | vendorUid, eventId, rating 1–5 tam sayı, text 1–1000, visible bool |
+
+Gider ve hizmet kategorileri: venue, catering, photo, music, attire, flowers, invitation, other. Arayüzdeki Türkçe karşılıkları ilgili modülde tanımlanır.
+
+<a id="p-27"></a>
+
+### P-2.7 — Temel güvenlik kuralları
+
+```text
+firebase/firestore.rules içinde rules_version = '2' kullan. Açıkça izin verilmeyen her yol kapalı kalsın. Bu aşamada yalnız users koleksiyonuna izin yaz. Diğer 14 koleksiyonun kuralları kendi modülünde eklenecek.
+- Oluşturma: oturumlu kişi yalnız kendi uid belgesini oluşturur. Alanlar tam olarak displayName, role, active ve isteğe bağlı requestedRole. role == 'couple', active == true, displayName 2–60 karakter metin, requestedRole yalnız organizer veya vendor.
+- Okuma: kendi belgesi, e-postası doğrulanmış ve belgesi etkinse. Etkin ve doğrulanmış yönetici her profili okur.
+- Güncelleme: sahibi doğrulanmış ve etkinse yalnız displayName değiştirir. Etkin ve doğrulanmış yönetici, yönetici olmayan bir profilde yalnız role (couple, organizer, vendor) ve active alanlarını değiştirir. Uygulama içinden kimse admin rolü veremez.
+- Silme: herkese kapalı.
+Yönetici, users/{auth.uid} belgesindeki role == 'admin' ve active == true ile tanınır. İlk yönetici yalnız Firebase konsolundan elle atanır. Kuralları canlı projeye yükleme.
+```
+
+<a id="p-28"></a>
+
+### P-2.8 — Testler
+
+```text
+Dart birim testleri (test/models/): her model için geçerli örnekte fromMap → toMap gidiş-dönüşü aynı Map'i verir. Her zorunlu alanın eksikliği, yanlış tür, beklenmeyen alan, bilinmeyen enum değeri ve tablodaki her sınır için en az bir ret testi yaz. DateKey, Kurus ve telefon sınır değerlerini test et. Test adlarına AC kodunu yaz.
+Kural testleri (firebase/tests/): Node yerleşik test çalıştırıcısı (node:test) ile @firebase/rules-unit-testing ve firebase paketlerini kullan. Proje kimliği demo-dugunplan olsun. demo- önekli kimlik canlı projeye bağlanmaz. firebase-tools geliştirme bağımlılığı olsun. Komut: firebase klasöründe npm test, bu da npx firebase emulators:exec --only firestore --project demo-dugunplan "node --test tests/" çalıştırır. P-2.7 maddelerinin her biri için bir izin ve bir ret testi yaz. Diğer 14 koleksiyonda oturumlu ve oturumsuz okuma ile yazmanın reddedildiğini doğrula. Testler arasında emülatör verisini temizle.
+```
+
+<a id="p-29"></a>
+
+### P-2.9 — Doğrulama ve kayıt
+
+```text
+dart format lib test, flutter analyze ve flutter test çalıştır. Proje yolu Türkçe karakter içerdiği için analiz aracı çökerse Git kopyasını Türkçe karakter içermeyen geçici bir dizine al ve komutları orada çalıştır, bunu kayda yaz. firebase klasöründe npm ci ve npm test çalıştır. google-services.json varken flutter build apk --debug çalıştır, yoksa derlemenin yapılmadığını yaz. Kullanıcı izin verirse APK'yı telefona kur. İnternet açıkken ve kapalıyken açılış ekranının göründüğünü kontrol et. Sonuçları, sürümleri, paket gerekçelerini ve açık kalanları çalışma kaydına, durumu rehbere işle.
+```
+
+## Teknik gereksinimler ve iş kuralları
+
+- Modeller saf Dart'tır. Firestore'a özgü dönüşüm, depo ve sorgular ilgili modülün data katmanında yazılır. P02 yalnız Map dönüşümünü sağlar.
+- Kuruş tutarları int, günler YYYY-MM-DD metnidir. İşlem zamanı alanı bu aşamada eklenmez. İlk ihtiyaç duyan modül alanı önce [veri modeline](../docs/04-database-design.md) ekler.
+- Kurallarda doğrulanmış e-posta request.auth.token.email_verified ile kontrol edilir. Kural testleri bu alanı sahte kimlikle verir.
+- P01'deki 18 test korunur. Firebase başlatması gerçek main akışını değiştirdiği için test/offline_test.dart değişirse nedeni çalışma kaydına yazılır. Açılış ekranı ve sıfır Dart ağ girişimi kriteri gevşetilmez.
+- Test verisi yalnız emülatöre yazılır. Canlı Firestore'a kural yüklemek, veri yazmak veya veri silmek bu görevde yoktur.
+
+## Kabul kriterleri ve test senaryoları
+
+| Kriter | İşlem | Beklenen sonuç |
+|---|---|---|
+| AC-2.1 | Ortamı ve konsol adımlarını kontrol et | Sürümler kayıtlıdır. Eksik konsol adımı varsa açıkça yazılır. Gizli değer kayıtta yoktur. |
+| AC-2.2 | pubspec ve Gradle dosyalarını incele | Yalnız firebase_core ve cloud_firestore eklenmiştir. Kilit dosyası günceldir. Gerekçeler kayıtlıdır. |
+| AC-2.3 | Temiz Git kopyasında analiz ve test çalıştır | google-services.json ve firebase_options.dart olmadan analiz temizdir, testler geçer. Git'te gizli Firebase dosyası yoktur. |
+| AC-2.4 | Açılışı test et | Açılış ekranı Firebase sonucunu beklemeden görünür. Başlatma hatası uygulamayı kapatmaz ve failed durumu olarak okunur. |
+| AC-2.5 | Ortak değer testlerini çalıştır | DateKey, Kurus, metin ve telefon sınırları beklendiği gibi kabul veya ret verir. |
+| AC-2.6 | 15 model testini çalıştır | Her model gidiş-dönüşte aynı Map'i verir. Eksik alan, yanlış tür, beklenmeyen alan, bilinmeyen enum ve sınır dışı değer ModelException verir. |
+| AC-2.7 | Kural testlerini emülatörde çalıştır | users için her izin ve ret senaryosu beklendiği gibidir. Kendine admin rolü yazma, active değiştirme ve başkasının profilini okuma reddedilir. Diğer 14 koleksiyonda her işlem reddedilir. |
+| AC-2.8 | Telefon ve ağsız açılış | APK derlenir ve açılır. İnternet kapalıyken açılış ekranı görünür. Yapılmayan her adım ayrıca belirtilir. |
+| AC-2.9 | Belgeleri karşılaştır | Rehber, çalışma kaydı ve mimari belgesi gerçek durumla uyumludur. P01 kayıtları değişmemiştir. |
+
+## Kapsam dışı
+
+Giriş, kayıt ve profil ekranları ile firebase_auth (P03). Düğün ve diğer modüllerin ekranları, depoları ve kuralları (P04 ve sonrası). Kuralları veya indeksleri canlı projeye yükleme, canlı veriye yazma. iOS ve web yapılandırması. Ücretli Firebase planı.
+
+## Çıktılar
+
+Planlanan yollar: pubspec.yaml, pubspec.lock, android/settings.gradle.kts, android/app/build.gradle.kts, lib/main.dart, lib/app/bootstrap.dart, lib/core/model/, lib/core/firebase/collections.dart, lib/features/*/domain/, firebase/firebase.json, firebase/firestore.rules, firebase/firestore.indexes.json, firebase/package.json, firebase/package-lock.json, firebase/tests/, test/models/ ve gerekirse test/offline_test.dart. Oluşturulduklarında [rehberde](README.md) bağlantılarını ekle.

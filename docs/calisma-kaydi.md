@@ -116,3 +116,11 @@ Bu maddeler P01’in çalışmasını etkilemedi. Netleştirmeleri gerekirse yen
 ### Kapsam dışı kalanlar
 
 Kör kopyada APK derlemesi, aapt kontrolü, cihaz kurulumu, çevrimdışı telefon testi, `flutter doctor -v` ve `flutter devices` çalıştırılmadı. Kopyadaki kod asıl projeye aktarılmadı.
+
+## 22.12.2026 · P02 planı
+
+[P02 promptları ve kabul kriterleri](../prompts/02-firebase-veri.md) koddan önce yazıldı. [Mimari belgesine](03-technical-architecture.md#klasör-yapısı) klasör ağacı, ders örneğiyle eşleme ve Firebase yapılandırma kararı eklendi. .gitignore dosyasına .firebaserc, Firebase emülatör günlükleri ve node_modules eklendi. Uygulama kodu, paketler ve Android dosyaları değişmedi. Firebase projesi oluşturulmadı. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+Ortam ön kontrolünde Node 22.15.0, npm 10.9.2 ve Java 21.0.1 bulundu. Firebase CLI ve FlutterFire CLI kurulu değil. Plan, Firebase CLI'ı firebase/ klasöründe geliştirme bağımlılığı olarak kullanır ve FlutterFire CLI gerektirmez. P-2.1'den önce kullanıcının Firebase konsolu adımlarını tamamlaması gerekir.
+
+Karar: Profil okuma, [yetki belgesine](06-authentication-authorization.md) uygun olarak doğrulanmış ve etkin hesapla sınırlıdır. Etkin olmayan hesabın durumunu ekranda nasıl göstereceği P03 planında ele alınacak.

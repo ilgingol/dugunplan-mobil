@@ -19,6 +19,15 @@
 | [P-1.12](01-kurulum.md#p-112) | Simge karşılaştırması | [Simge](../android/app/src/main/res/drawable/dugunplan.xml) | Yok | AC-1.12 | [Simge](../test/launcher_test.dart) | Referans eşleşti, renk farkı yakalandı |
 | [P-1.13](01-kurulum.md#p-113) | Temiz kurulum | [Akış](../docs/02-functional-requirements.md), [veri](../docs/04-database-design.md) | Yok | AC-1.13 | [Kayıt](../docs/calisma-kaydi.md) | Analiz temiz, 18/18, APK başarılı |
 | [P-1.14](01-kurulum.md#p-114) | Kör yeniden üretim | Geçici kopya | Yok | AC-1.14 | [Sonuç](../docs/calisma-kaydi.md#p-114-sonuc) | Asıl 18/18 geçti, referanslar birebir |
+| [P-2.1](02-firebase-veri.md#p-21) | Ortam ve konsol adımları | Çalışma kaydı | Yok | AC-2.1 | Araç ve konsol denetimi | Planlandı |
+| [P-2.2](02-firebase-veri.md#p-22) | Firebase paketleri | pubspec.yaml, Gradle | Yok | AC-2.2 | Paket ve kilit kontrolü | Planlandı |
+| [P-2.3](02-firebase-veri.md#p-23) | Firebase başlatma | lib/app/bootstrap.dart | Yok | AC-2.3 | Açılış testleri | Planlandı |
+| [P-2.4](02-firebase-veri.md#p-24) | Klasör yapısı | lib/core, lib/features, firebase/ | Yok | AC-2.4 | Temiz kopya | Planlandı |
+| [P-2.5](02-firebase-veri.md#p-25) | Ortak değer kuralları | lib/core/model/ | Tümü | AC-2.5 | test/models/ | Planlandı |
+| [P-2.6](02-firebase-veri.md#p-26) | 15 model | lib/features/*/domain/ | 15 koleksiyon | AC-2.6 | test/models/ | Planlandı |
+| [P-2.7](02-firebase-veri.md#p-27) | Temel güvenlik kuralları | firebase/firestore.rules | users, diğerleri kapalı | AC-2.7 | firebase/tests/ | Planlandı |
+| [P-2.8](02-firebase-veri.md#p-28) | Model ve kural testleri | test/models/, firebase/tests/ | 15 koleksiyon | AC-2.8 | Dart ve emülatör | Planlandı |
+| [P-2.9](02-firebase-veri.md#p-29) | Doğrulama ve kayıt | Çalışma kaydı | Yok | AC-2.9 | Analiz, test, APK, cihaz | Planlandı |
 
 ## Yöntem
 

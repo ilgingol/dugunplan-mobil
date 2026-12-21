@@ -14,3 +14,8 @@
 .flutter-plugins-dependencies
 android/.kotlin/
 android/.cxx/
+.firebaserc
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+**/node_modules/
