@@ -4,7 +4,7 @@ Firebase Authentication e-posta ve şifre oturumunu yönetir. Firestore’a şif
 
 ## Profil erişimi
 
-S04 profil okuma ve ad güncelleme için doğrulanmış ve etkin hesap gerekir. İlk kayıt sırasında yalnız kendi profilini varsayılan çift rolüyle oluşturma ayrı bir işlemdir ve profil okuma izni vermez. Doğrulanmamış hesap S03 veya çıkışa, etkin olmadığı bilinen hesap yalnız durum ve çıkışa erişir.
+S04 profil okuma ve ad güncelleme için doğrulanmış ve etkin hesap gerekir. İlk kayıt sırasında yalnız kendi profilini varsayılan çift rolüyle oluşturma ayrı bir işlemdir ve profil okuma izni vermez. Doğrulanmamış hesap S03 veya çıkışa, etkin olmadığı bilinen hesap yalnız durum ve çıkışa erişir. E-postası doğrulanmış kişi, etkin olmasa da yalnız kendi profil belgesini okuyabilir. Bu okuma profilin yokluğunu veya hesabın etkin olmadığını göstermek içindir, S04 ekranını açmaz.
 
 ## İşlem matrisi
 
@@ -12,7 +12,7 @@ Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı 
 
 | Veri | Çift | Organizatör | Tedarikçi | Yönetici |
 |---|---|---|---|---|
-| Profil | Kendi R, ad U | Kendi R, ad U | Kendi R, ad U | R, yönetici olmayanlarda rol ve etkinlik U |
+| Profil | Kendi R, ad U | Kendi R, ad U | Kendi R, ad U | R, yönetici olmayanlarda rol ve etkinlik U, rol talebini silme |
 | Düğün | CRU, arşivle | R | — | — |
 | Bütçe | CRU | CRU | — | — |
 | Gider, davetli, yanıt, masa, görev | CRUD | CRUD | — | — |

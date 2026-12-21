@@ -1,6 +1,6 @@
 # 04 — Firestore veri modeli
 
-Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış anahtarlar metin, tutarlar tam sayı kuruş, tarihler yerel takvim günü (YYYY-MM-DD, Türkiye), işlem zamanları sunucu Timestamp değeridir. Soru işareti isteğe bağlı alanı gösterir. Kimlikler ve durumlar istemciden geldiğinde kurallar tarafından doğrulanır.
+Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış anahtarlar metin, tutarlar tam sayı kuruş (1 ile 10.000.000.000 arası), tarihler yerel takvim günü (YYYY-MM-DD, Türkiye), işlem zamanları sunucu Timestamp değeridir. Soru işareti isteğe bağlı alanı gösterir. Kimlikler ve durumlar istemciden geldiğinde kurallar tarafından doğrulanır.
 
 | Koleksiyon | Kimlik ve temel alanlar | İlişki ve kullanım |
 |---|---|---|

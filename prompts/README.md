@@ -28,6 +28,9 @@
 | [P-2.7](02-firebase-veri.md#p-27) | Temel güvenlik kuralları | firebase/firestore.rules | users, diğerleri kapalı | AC-2.7 | firebase/tests/ | Planlandı |
 | [P-2.8](02-firebase-veri.md#p-28) | Model ve kural testleri | test/models/, firebase/tests/ | 15 koleksiyon | AC-2.8 | Dart ve emülatör | Planlandı |
 | [P-2.9](02-firebase-veri.md#p-29) | Doğrulama ve kayıt | Çalışma kaydı | Yok | AC-2.9 | Analiz, test, APK, cihaz | Planlandı |
+| [P-2.10](02-firebase-veri.md#p-210) | Kendi profili ve rol talebi | firebase/firestore.rules | users | AC-2.10 | firebase/tests/ | Planlandı |
+| [P-2.11](02-firebase-veri.md#p-211) | Tutar sınırı ve bekleyen yazma | lib/core/model/, docs/03 | Tutarlı koleksiyonlar | AC-2.11 | test/models/ | Planlandı |
+| [P-2.12](02-firebase-veri.md#p-212) | Ek ortam ve kural testleri | firebase/tests/, test/models/ | users | AC-2.12 | Dart ve emülatör | Planlandı |
 
 ## Yöntem
 

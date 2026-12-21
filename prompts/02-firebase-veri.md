@@ -147,3 +147,39 @@ Giriş, kayıt ve profil ekranları ile firebase_auth (P03). Düğün ve diğer 
 ## Çıktılar
 
 Planlanan yollar: pubspec.yaml, pubspec.lock, android/settings.gradle.kts, android/app/build.gradle.kts, lib/main.dart, lib/app/bootstrap.dart, lib/core/model/, lib/core/firebase/collections.dart, lib/features/*/domain/, firebase/firebase.json, firebase/firestore.rules, firebase/firestore.indexes.json, firebase/package.json, firebase/package-lock.json, firebase/tests/, test/models/ ve gerekirse test/offline_test.dart. Oluşturulduklarında [rehberde](README.md) bağlantılarını ekle.
+
+## P02 plan düzeltmesi
+
+Plan dcce69f kaydından sonra, kod yazılmadan önce incelendi. Aşağıdaki maddeler yukarıdaki promptlarla birlikte uygulanır. Çelişki olursa bu bölüm geçerlidir. Önceki metin değiştirilmedi.
+
+<a id="p-210"></a>
+
+### P-2.10 — Kendi profilini okuma ve rol talebi
+
+```text
+P-2.7 okuma kuralını şöyle uygula: e-postası doğrulanmış kişi, active değeri ne olursa olsun yalnız kendi users belgesini okur. Belge yoksa okuma izinli olur ve belge yok sonucu döner. Böylece uygulama profilin olmadığını veya hesabın etkin olmadığını ayırt eder. Bu okuma yalnız durum açıklaması içindir. Ad güncelleme ve S04 ekranı yine doğrulanmış ve etkin hesap ister. E-postası doğrulanmamış kişi kendi profilini oluşturabilir ama okuyamaz.
+Yönetici, yönetici olmayan bir profilde role ve active alanlarına ek olarak requestedRole alanını silebilir. requestedRole alanına yeni değer yazamaz. Kullanıcı kendi requestedRole alanını oluşturma sonrasında değiştiremez.
+```
+
+<a id="p-211"></a>
+
+### P-2.11 — Tutar sınırı ve bekleyen yazmalar
+
+```text
+Kurus için üst sınır 10.000.000.000 kuruştur (100 milyon TL). Bu değer kabul edilir, bir fazlası reddedilir. Aynı sınırı ilgili koleksiyonların kurallarında da uygula.
+Firestore çevrimdışı önbelleği Android varsayılanında açık kalır. Önbellekte bekleyen yazma sunucu onayı sayılmaz. Sonraki modüllerde ekranlar, bir kaydı ancak yazma işlemi sunucu tarafından onaylandığında kaydedildi diye gösterir. Bekleyen veya başarısız yazma toplamlara ve sayaçlara eklenmez. P02'de bu karar lib/app/bootstrap.dart içinde açıklama satırıyla ve docs/03 belgesinde yazılıdır, ekran davranışı ilgili modülde test edilir.
+```
+
+<a id="p-212"></a>
+
+### P-2.12 — Ek ortam ve kural testleri
+
+```text
+P-2.1'de Firestore emülatörünün ilk çalıştırmada internetten indirildiğini belirt. İndirme yapılmadıysa kural testlerinin çalıştırılmadığını kaydet. P-2.8 kural testlerine şunları ekle: doğrulanmamış kişinin kendi profilini oluşturabilmesi ve okuyamaması, etkin olmayan doğrulanmış kişinin kendi belgesini okuyabilmesi ama adını güncelleyememesi, belge yokken kendi uid okumasının izinli olması, başkasının uid okumasının reddi, yöneticinin requestedRole silebilmesi ama yeni değer yazamaması, kullanıcının kendi requestedRole alanını değiştirememesi. Dart testlerine Kurus üst sınırının kabul ve ret durumlarını ekle.
+```
+
+| Kriter | İşlem | Beklenen sonuç |
+|---|---|---|
+| AC-2.10 | Profil kural testlerini emülatörde çalıştır | P-2.10 ve P-2.12'deki her izin ve ret senaryosu beklendiği gibidir. |
+| AC-2.11 | Kurus testlerini çalıştır, belgeleri incele | 10.000.000.000 kabul, 10.000.000.001 ret edilir. Bekleyen yazma kararı docs/03 ve bootstrap açıklamasında yazılıdır. |
+| AC-2.12 | Emülatör indirme durumunu kayda bak | İndirme ve kural testi sonucu ayrı yazılır. Çalışmayan test geçti sayılmaz. |

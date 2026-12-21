@@ -15,7 +15,7 @@ Firebase Core başlatma, Firebase Auth oturum, Cloud Firestore çevrimiçi veri 
 
 ## İşlem akışı
 
-Form → ViewModel → depo arayüzü → Firebase uygulaması → güvenlik kuralları. Çift dokunmayı işlem boyunca engelle. Yetki reddinde veriyi kaldır. Geçici bağlantı hatasında girdiyi koru. Birden çok belgeye bağlı güncellemelerde işlem kullan. Sunucu onayı bekleyen kaydı kesinleşmiş gösterme.
+Form → ViewModel → depo arayüzü → Firebase uygulaması → güvenlik kuralları. Çift dokunmayı işlem boyunca engelle. Yetki reddinde veriyi kaldır. Geçici bağlantı hatasında girdiyi koru. Birden çok belgeye bağlı güncellemelerde işlem kullan. Sunucu onayı bekleyen kaydı kesinleşmiş gösterme. Firestore çevrimdışı önbelleği Android varsayılanında açık kalır. Önbellekteki bekleyen yazma onay sayılmaz ve toplamlara eklenmez.
 
 ## Test sınırları
 

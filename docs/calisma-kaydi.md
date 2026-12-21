@@ -124,3 +124,9 @@ Kör kopyada APK derlemesi, aapt kontrolü, cihaz kurulumu, çevrimdışı telef
 Ortam ön kontrolünde Node 22.15.0, npm 10.9.2 ve Java 21.0.1 bulundu. Firebase CLI ve FlutterFire CLI kurulu değil. Plan, Firebase CLI'ı firebase/ klasöründe geliştirme bağımlılığı olarak kullanır ve FlutterFire CLI gerektirmez. P-2.1'den önce kullanıcının Firebase konsolu adımlarını tamamlaması gerekir.
 
 Karar: Profil okuma, [yetki belgesine](06-authentication-authorization.md) uygun olarak doğrulanmış ve etkin hesapla sınırlıdır. Etkin olmayan hesabın durumunu ekranda nasıl göstereceği P03 planında ele alınacak.
+
+## 22.12.2026 · P02 plan düzeltmesi
+
+dcce69f planı kod yazılmadan önce incelendi. Önceki metin korunarak [P-2.10–P-2.12](../prompts/02-firebase-veri.md#p-210) eklendi. Bulunan eksikler: etkin olmayan veya profili olmayan kullanıcının durumunu ayırt edememesi, yöneticinin onaylanan rol talebini temizleyememesi, çevrimdışı önbellekte bekleyen yazmanın onaylı gösterilme riski, tutar üst sınırının olmaması, emülatörün ilk indirmesinin belirtilmemesi ve doğrulanmamış hesap için eksik kural testi.
+
+docs/03 bekleyen yazma kararıyla, docs/04 tutar aralığıyla, docs/06 kendi profilini okuma ve rol talebini silme kuralıyla güncellendi. Uygulama kodu, paketler ve Android dosyaları değişmedi. Firebase projesi oluşturulmadı. Analiz, test ve cihaz kontrolü bu kayıtta çalıştırılmadı.
