@@ -130,3 +130,61 @@ Karar: Profil okuma, [yetki belgesine](06-authentication-authorization.md) uygun
 dcce69f planı kod yazılmadan önce incelendi. Önceki metin korunarak [P-2.10–P-2.12](../prompts/02-firebase-veri.md#p-210) eklendi. Bulunan eksikler: etkin olmayan veya profili olmayan kullanıcının durumunu ayırt edememesi, yöneticinin onaylanan rol talebini temizleyememesi, çevrimdışı önbellekte bekleyen yazmanın onaylı gösterilme riski, tutar üst sınırının olmaması, emülatörün ilk indirmesinin belirtilmemesi ve doğrulanmamış hesap için eksik kural testi.
 
 docs/03 bekleyen yazma kararıyla, docs/04 tutar aralığıyla, docs/06 kendi profilini okuma ve rol talebini silme kuralıyla güncellendi. Uygulama kodu, paketler ve Android dosyaları değişmedi. Firebase projesi oluşturulmadı. Analiz, test ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p02-sonuc"></a>
+
+## 22.12.2026 · P02 uygulama sonuçları
+
+Kod kayıtları: 8454e3c (P-2.1–P-2.12) ve 458903a (P-2.13). P-2.13 planı 4596a4f ile koddan önce kaydedildi. Hiçbir kayıt uzak depoya gönderilmedi.
+
+### Ortam ve konsol
+
+Flutter 3.47.6, Dart 3.13.5, JDK 21.0.1, Android SDK 36, Node 22.15.0, npm 10.9.2. Firebase projesi dugunplan-mobil (Spark planı) kullanıcı tarafından konsolda oluşturuldu. Firestore (default) veritabanı Standard sürüm, Native kip ve europe-west3 konumunda. Firebase konsolundaki konum listesi boş geldiği için veritabanı Google Cloud konsolundan oluşturuldu. E-posta/şifre girişi açıldı. Android uygulaması com.ilgingol.yeni.dugunplan paket adıyla, SHA-1 olmadan eklendi. google-services.json yalnız android/app/ altında, Git dışında duruyor; içeriği hiçbir kayda yazılmadı. Proje oluşturulurken Google Analytics açılmıştı; kapatılıp kapatılmadığı bu kayıtta doğrulanmadı.
+
+### Bağımlılıklar ve gerekçeleri
+
+| Paket | Sürüm | Gerekçe |
+| --- | --- | --- |
+| firebase_core | 5.3.0 | Firebase uygulamasını başlatır |
+| cloud_firestore | 7.3.0 | 15 koleksiyonun veri katmanı |
+| com.google.gms.google-services (Gradle) | 4.6.0 | google-services.json dosyasını okur; firebase_options.dart ve FlutterFire CLI gerekmez |
+| @firebase/rules-unit-testing | 5.0.2 | Güvenlik kurallarını emülatörde dener |
+| firebase (npm) | 12.19.0 | rules-unit-testing için istemci |
+| firebase-tools | 15.40.0 | Emülatörü çalıştırır |
+
+firebase-tools 16 Java 25 istediği için `^15` sürümüne sabitlendi. Android derlemesi Java 21 ile doğrulandığından Java değiştirilmedi. Firestore emülatörü v1.22.0 ilk çalıştırmada indirildi. Bilgisayarda 8080 portu başka bir programca kullanıldığı için emülatör 8085 portuna alındı; o programa dokunulmadı. node_modules (yaklaşık 379 MB) OneDrive klasörüne kurulmadı, yalnız geçici kopyada tutuldu. Firebase eklentileri en az Android 7.0 (minSdk 24) ister; Flutter'ın varsayılanı zaten 24 olduğu için değiştirilmedi.
+
+### Komutlar ve sonuçlar
+
+Proje yolundaki Türkçe karakterler `flutter analyze` aracını çökerttiği için analiz ve testler ASCII yollu geçici kopyada çalıştırıldı (P01 kaydındaki yöntem).
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | 33 dosya, son çalıştırmada değişiklik yok |
+| `flutter analyze --no-pub` | Sorun yok |
+| `flutter test --no-pub` (P02 kod kaydı) | 414/414 geçti; P01'in 18 testi ve internetsiz açılış testi değişmeden geçti |
+| `flutter test --no-pub` (P-2.13 sonrası) | 416/416 geçti |
+| Temiz Git kopyası, google-services.json olmadan: analyze ve test | Sorun yok, 414/414 |
+| `npm ci` ve `npm test` (firebase/) | 53/53 kural testi geçti (users 38 ayrı test, kapalı koleksiyonlar 15 koleksiyonu döngüyle dener) |
+| Kural testi hatayı yakalıyor mu | Geçici kopyada kurala `role in ['couple', 'admin']` açığı eklendi; "kendine admin rolü yazılamaz" testi başarısız oldu (52/53). Kural geri alındı |
+| `flutter build apk --debug` | Başarılı; aapt: paket com.ilgingol.yeni.dugunplan, sdkVersion 24 |
+| P-2.13 sonrası `flutter build apk --debug` | Başarılı; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı |
+| Anahtarsız kopyada `flutter build apk --debug` | Başarılı; sertifika CN=Android Debug (varsayılana düşüş çalışıyor) |
+
+### Uygulama sırasında yapılan düzeltmeler
+
+- `npm test` betiği ilk sürümde `tests/` klasör adını kullanıyordu; Node 22 bunu dosya sandı ve hiç test çalışmadı. Betik `tests/*.test.mjs` desenine çevrildi.
+- Masa kapasitesi sınır testi geçerli örnekteki iki davetli yüzünden yanlış nedenle başarısız oldu. Model doğruydu; test, kapasite denenirken davetli listesini boşaltacak şekilde düzeltildi.
+- SeatingTable, `guestIds` listesini değiştirilemez kopya olarak sakladığı için `const` kurucu kullanmaz. Diğer modeller `const`'tur.
+- Teklif `requested`, `rejected` ve `declined` durumlarında fiyat isteğe bağlıdır; `priced` ve `accepted` durumunda zorunludur.
+- Bekleyen yazma kararı (P-2.11) bootstrap.dart açıklamasına ve docs/03'e yazıldı. P02'de yazma yapan ekran olmadığı için bu davranış henüz çalışma anında sınanmadı; ilk yazma ekranında test edilecek.
+
+### Samsung A32 (SM-A325F)
+
+Telefondaki P01 uygulaması farklı bir hata ayıklama anahtarıyla imzalandığı için yeni APK üzerine kurulamadı (INSTALL_FAILED_UPDATE_INCOMPATIBLE). P-2.13 ile projeye özel anahtar eklendi. Kullanıcı onayıyla yalnız com.ilgingol.yeni.dugunplan kaldırıldı ve yeni APK kuruldu. Aynı APK `adb install -r` ile üzerine kurulduğunda güncelleme olarak kabul edildi (ilk kurulum 01:17:24, güncelleme 01:18:29, telefon saati). Telefondaki Güvenli Klasör kullanıcısı yüzünden `pm list packages` yalnız `--user 0` ile çalıştı.
+
+İnternet açıkken uygulama açıldı, açılış ekranı doğru göründü. Günlükte "FirebaseApp initialization successful" satırı var, çökme veya hata satırı yok. Kullanıcı, Samsung A32'de uçak modundayken açılış ekranını gördüğünü doğruladı.
+
+### Çalıştırılmayanlar
+
+Güvenlik kuralları canlı projeye dağıtılmadı ve canlı Firestore'a veri yazılmadı; testler yalnız demo-dugunplan emülatör projesini kullandı. Analiz, test, kural testi ve APK derlemesi OneDrive proje yolunda çalıştırılmadı. Release imzası kapsam dışıdır.

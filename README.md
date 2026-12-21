@@ -2,7 +2,7 @@
 
 Çiftler düğünlerini planlar, organizatörler kendilerine atanan etkinlikleri takip eder, tedarikçiler teklif verir. Yönetici rol taleplerini ve yorumları denetler.
 
-**Durum** — P01 · Android açılış ekranı. Samsung A32’de açıldı. 18 test geçti. Dart ağ istemcileri engelliyken açılış doğrulandı. Kullanıcı, Samsung A32’de internet kapalıyken açılış ekranını gördüğünü doğruladı. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter. Çevrimiçi işlemler için Firebase Authentication ve Cloud Firestore planlandı.
+**Durum** — P02 · Firebase altyapısı, 15 veri modeli ve users güvenlik kuralları. 416 Dart testi ve 53 kural testi geçti. Samsung A32’de açıldı; kullanıcı internet kapalıyken açılış ekranını gördüğünü doğruladı. Giriş ve hesap ekranları P03’te gelecek. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter, arka uç Firebase Authentication ve Cloud Firestore.
 
 ## Nereden başlamalı?
 
