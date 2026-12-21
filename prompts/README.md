@@ -32,6 +32,7 @@
 | [P-2.11](02-firebase-veri.md#p-211) | Tutar sınırı ve bekleyen yazma | lib/core/model/, docs/03 | Tutarlı koleksiyonlar | AC-2.11 | test/models/ | Tutar sınırı testleri geçti |
 | [P-2.12](02-firebase-veri.md#p-212) | Ek ortam ve kural testleri | firebase/tests/, test/models/ | users | AC-2.12 | Dart ve emülatör | Emülatör ve ek testler geçti |
 | [P-2.13](02-firebase-veri.md#p-213) | Projeye özel hata ayıklama imzası | android/app/build.gradle.kts, android/keystore/ (Git dışı) | Yok | AC-2.13 | İmza parmak izi ve cihaz kurulumu | İmza eşleşti, A32 üzerine kurulum başarılı |
+| [P-2.14](02-firebase-veri.md#p-214) | Araç sürümü, test komutu ve kayıt düzeltmesi | firebase/package.json, prompts/README.md, çalışma kaydı | Yok | AC-2.14 | npm test, rehber ve kayıt karşılaştırması | Planlandı |
 
 ## Yöntem
 

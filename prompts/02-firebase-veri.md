@@ -199,3 +199,21 @@ Telefondaki eski com.ilgingol.yeni.dugunplan uygulamasını kullanıcı onayıyl
 ```
 
 **AC-2.13** — Debug APK'nın imza sertifikası parmak izi projedeki anahtarla aynıdır. android/keystore/ içeriği Git'te yoktur. Anahtar dosyası olmayan temiz kopyada analiz ve testler geçer. Aynı anahtarla derlenen sonraki APK, kaldırma gerekmeden önceki sürümün üzerine kurulur. Parola hiçbir kayıtta yer almaz.
+
+## P02 kayıt ve komut düzeltmesi
+
+P02 sonuçları kabul kriterleriyle karşılaştırıldığında P-2.1 ve P-2.8'deki iki maddenin gerçek uygulamanın gerisinde kaldığı görüldü. Bu metin sıfırdan çalıştıran birinin aynı sorunlara takılmaması için yazıldı. Önceki metinle çelişirse bu bölüm geçerlidir.
+
+<a id="p-214"></a>
+
+### P-2.14 — Araç sürümü, test komutu ve kayıt düzeltmesi
+
+```text
+firebase/package.json içinde firebase-tools geliştirme bağımlılığını ^15 sürümüne sabitle. firebase-tools 16 ve üstü Java 25 ister; proje Java 21 kullanır. Firestore emülatörü ve firebase-tools 15 için Java 21 veya üstü gerekir (P-2.1'deki "Java 11" ifadesinin yerine).
+npm test betiği npx firebase emulators:exec --only firestore --project demo-dugunplan "node --test --test-concurrency=1 tests/*.test.mjs" çalıştırsın. Node 22, tests/ klasör adını tek dosya sanar ve hiç test çalıştırmaz. --test-concurrency=1 test dosyalarının aynı emülatör verisini aynı anda değiştirmesini önler.
+Emülatör portu firebase/firebase.json ve firebase/tests/helpers.mjs içinde aynı değerdir. Varsayılan 8080 doluysa ikisi birlikte değiştirilir; bu projede 8085 kullanılır.
+Prompt rehberinde P-2.3, P-2.4, P-2.8 ve P-2.9 satırlarının AC sütununu kriter tablosuna göre düzelt: P-2.3 → AC-2.4, P-2.4 → AC-2.3, P-2.8 → AC-2.5, AC-2.6, AC-2.7, P-2.9 → AC-2.8, AC-2.9.
+Çalışma kaydına yeni bir bölüm ekle: kapalı koleksiyon testinin 14 koleksiyon ve bir sayım testinden oluştuğunu, anahtarsız temiz kopyada analiz ve test sonucunu ve ayrı derlenen sonraki APK'nın kaldırmadan üzerine kurulup kurulmadığını yaz. Önceki kayıt bölümlerini değiştirme.
+```
+
+**AC-2.14** — firebase/package.json firebase-tools ^15 ve tests/*.test.mjs içerir. npm test 53 kural testini çalıştırır; sıfır test geçti sayılmaz. Rehberdeki AC sütunu kriter tablosuyla aynıdır. docs/calisma-kaydi.md değişikliği yalnız ekleme içerir. Telefon bağlı değilse sonraki APK kurulumu yapılmadı olarak yazılır.
