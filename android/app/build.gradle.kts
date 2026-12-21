@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -5,6 +7,10 @@ plugins {
     // google-services.json dosyasını okur. Dosya Git dışında tutulur.
     id("com.google.gms.google-services")
 }
+
+// P-2.13: Projeye özel hata ayıklama imzası. android/keystore/ Git dışında
+// tutulur. Dosya yoksa Android'in varsayılan hata ayıklama anahtarı kullanılır.
+val debugKeyFile = rootProject.file("keystore/debug.properties")
 
 android {
     namespace = "com.ilgingol.yeni.dugunplan"
@@ -29,6 +35,19 @@ android {
         // flag during build.
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+    }
+
+    signingConfigs {
+        getByName("debug") {
+            if (debugKeyFile.isFile) {
+                val key = Properties()
+                debugKeyFile.inputStream().use { key.load(it) }
+                storeFile = debugKeyFile.parentFile.resolve(key.getProperty("storeFile"))
+                storePassword = key.getProperty("storePassword")
+                keyAlias = key.getProperty("keyAlias")
+                keyPassword = key.getProperty("keyPassword")
+            }
+        }
     }
 
     buildTypes {

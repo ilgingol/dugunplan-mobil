@@ -3,6 +3,7 @@
 **/key.properties
 **/*.keystore
 **/*.jks
+android/keystore/
 **/local.properties
 .env
 .env.*
