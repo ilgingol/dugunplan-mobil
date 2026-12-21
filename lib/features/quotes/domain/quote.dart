@@ -37,7 +37,7 @@ class Quote {
       eventId: r.id('eventId'),
       vendorUid: r.id('vendorUid'),
       itemType: r.choice('itemType', ItemType.values),
-      itemId: r.id('itemId'),
+      itemId: r.listingId('itemId'),
       status: status,
       priceKurus: priceKurus,
     );

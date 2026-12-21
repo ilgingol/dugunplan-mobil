@@ -37,6 +37,13 @@ class MapReader {
   /// Belge kimliğini denetler.
   String documentId(String value) => Values.id(collection, 'id', value);
 
+  /// İlan belgesinin kimliğini denetler (P-2.17).
+  String listingDocumentId(String value) =>
+      Values.listingId(collection, 'id', value);
+
+  String listingId(String field) =>
+      Values.listingId(collection, field, _required<String>(field));
+
   String id(String field) =>
       Values.id(collection, field, _required<String>(field));
 

@@ -24,7 +24,7 @@ class VendorService {
       'active',
     });
     return VendorService(
-      id: r.documentId(id),
+      id: r.listingDocumentId(id),
       vendorUid: r.id('vendorUid'),
       name: r.text('name', min: 2, max: 80),
       category: r.choice('category', ServiceCategory.values),

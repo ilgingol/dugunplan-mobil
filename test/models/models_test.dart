@@ -414,6 +414,36 @@ void main() {
     });
   });
 
+  group('AC-2.17 ilan kimliği yalnız harf ve rakam', () {
+    const bad = ['Mekan_01', 'Mekan-01', 'Mekân01'];
+    for (final name in [Collections.venues, Collections.vendorServices]) {
+      test('$name belge kimliği', () {
+        final c = caseOf(name);
+        expect(c.read('Mekan01', c.valid), isNotEmpty);
+        for (final id in bad) {
+          expect(() => c.read(id, c.valid), throwsModel, reason: id);
+        }
+      });
+    }
+
+    test('quotes.itemId', () {
+      expectAccepted(Collections.quotes, 'itemId', 'Mekan01');
+      for (final id in bad) {
+        expectRejected(Collections.quotes, 'itemId', id);
+      }
+    });
+
+    test('slotId yardımcısı', () {
+      for (final id in bad) {
+        expect(
+          () => Booking.slotId(ItemType.venue, id, '2027-06-12'),
+          throwsModel,
+          reason: id,
+        );
+      }
+    });
+  });
+
   group('AC-2.6 değişmezlik ve eşitlik', () {
     test('aynı veriden okunan modeller eşittir', () {
       for (final c in cases) {

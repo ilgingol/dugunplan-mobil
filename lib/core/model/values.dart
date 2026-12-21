@@ -8,6 +8,7 @@ abstract final class Values {
   static final _dateKey = RegExp(r'^(\d{4})-(\d{2})-(\d{2})$');
   static final _phone = RegExp(r'^\+?[0-9]{10,15}$');
   static final _whitespace = RegExp(r'\s');
+  static final _listingId = RegExp(r'^[A-Za-z0-9]+$');
 
   /// YYYY-MM-DD biçiminde ve takvimde gerçek bir gün.
   static String dateKey(String collection, String field, String value) {
@@ -70,6 +71,20 @@ abstract final class Values {
       throw ModelException(collection, field, 'geçersiz kimlik');
     }
     return value;
+  }
+
+  /// İlan kimliği (P-2.17): [id] kuralları ve yalnız harf ve rakam.
+  /// slotId = itemType_itemId_dateKey bu sayede tek biçimde ayrılır.
+  static String listingId(String collection, String field, String value) {
+    final checked = id(collection, field, value);
+    if (!_listingId.hasMatch(checked)) {
+      throw ModelException(
+        collection,
+        field,
+        'ilan kimliği yalnız harf ve rakam olmalı',
+      );
+    }
+    return checked;
   }
 
   static int integer(

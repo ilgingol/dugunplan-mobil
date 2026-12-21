@@ -29,6 +29,10 @@ Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 - Misafir, yanıt ve masa aynı etkinliğe ait olmalı. Masa değişirken iki masa ve misafir bağlantısını tek işlemde değiştir. Yanıt olumsuza dönerse koltuğu aynı işlemde boşalt. Kapasiteyi ve karşılıklı bağlantıları kurallarda da kontrol et.
 - Teklifin hedefi yalnız venues veya vendor_services olabilir. İlanın sahibi vendorUid ile eşleşir. Talep → fiyat verildi → kabul veya ret. Kabul ile rezervasyon birlikte kaydedilir. slotId, ilan türü, sabit biçimli ilan kimliği ve günden oluşur. Aynı gün için ikinci kayıt reddedilir. İptal edilen gün kilitli kalır.
 - Rezervasyon tamamlanmadan yorum alınmaz. Yıldız 1–5 aralığındadır. Geçersiz ilişkileri ve beklenmeyen alanları reddet.
+- Kimlik: belge kimlikleri ve dış anahtarlar 1–128 karakterdir, / içermez, . veya .. olamaz, __ ile başlayıp __ ile bitemez. venues ve vendor_services kimlikleri ile quotes.itemId yalnız harf ve rakamdır ([A-Za-z0-9]+). Sabit biçimli ilan kimliği budur; slotId = itemType_itemId_dateKey tek biçimde ayrılır ve tarih kısmı dateKey alanına eşittir. [P-2.16, P-2.17](../prompts/02-firebase-veri.md#p-216)
+- Metin: baştaki ve sondaki boşluk kırpılır, uzunluk kırpılmış metinde ölçülür ve metin kırpılmış kaydedilir. users kuralı displayName alanının kırpılmış olmasını ister. Dart tarafında uzunluk String.length ile ölçülür.
+- İsteğe bağlı alan Map'te yoksa veya null ise yok sayılır, boşsa yazılmaz. expenses.note varsa 1–200 karakterdir. Telefonda boşluk, sekme ve satır sonu dahil bütün boşluk karakterleri silinir, ardından isteğe bağlı + ile 10–15 rakam kalır.
+- Teklifte priceKurus priced ve accepted durumunda zorunlu, requested, rejected ve declined durumunda isteğe bağlıdır.
 
 ## Sorgu ve test planı
 

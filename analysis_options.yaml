@@ -13,6 +13,8 @@ analyzer:
   exclude:
     - build/**
     - android/**
+    # P-2.16: npm ci sonrası node_modules içindeki Dart şablonu analize girmez.
+    - firebase/**
 
 linter:
   # The lint rules applied to this project can be customized in the

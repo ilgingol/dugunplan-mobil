@@ -56,6 +56,7 @@ class Booking {
 
   /// slotId üretir ve parçalarını denetler.
   static String slotId(ItemType itemType, String itemId, String dateKey) {
+    Values.listingId(collection, 'itemId', itemId);
     final id = '${itemType.name}_${itemId}_$dateKey';
     final slot = _slot.firstMatch(id);
     if (slot == null || slot[2] != itemId) {

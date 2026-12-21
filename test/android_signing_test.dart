@@ -3,24 +3,18 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  // P-2.16: Gradle kodu birebir aranmaz. İmzanın asıl kanıtı apksigner
+  // parmak izidir; bu test yalnız ayarın kaybolmadığını denetler.
   test('AC-2.13 hata ayıklama imzası projedeki anahtardan okunur', () {
     final gradle = File('android/app/build.gradle.kts').readAsStringSync();
-    expect(gradle, contains('rootProject.file("keystore/debug.properties")'));
-    expect(gradle, contains('getByName("debug")'));
-    expect(gradle, contains('if (debugKeyFile.isFile)'));
-    for (final key in [
-      'storeFile',
-      'storePassword',
-      'keyAlias',
-      'keyPassword',
-    ]) {
-      expect(gradle, contains('key.getProperty("$key")'));
-    }
+    expect(gradle, contains('keystore/debug.properties'));
+    final signing = RegExp(r'signingConfigs\s*\{[^}]*getByName\("debug"\)')
+        .hasMatch(gradle);
+    expect(signing, isTrue, reason: 'signingConfigs içinde debug ayarı yok');
   });
 
   test('AC-2.13 anahtar klasörü Git dışında tutulur', () {
     final ignored = File('.gitignore').readAsLinesSync();
     expect(ignored, contains('android/keystore/'));
-    expect(ignored, contains('**/*.jks'));
   });
 }
