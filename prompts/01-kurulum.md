@@ -169,3 +169,17 @@ Android vektör dosyasından renk, kalınlık ve yolları okuyarak 324×324 gör
 S04 profilini doğrulanmış etkin hesaplarla sınırla. Mekân ve hizmet fiyatı bilinmiyorsa S15 davranışını tanımla. P01’e Firebase ekleme. Yalnız Git kaydındaki dosyalarla boş klasörde Flutter 3.47.6 üzerinden kilitli kurulumu, analizi, testleri ve debug APK derlemesini çalıştır. Özel Gradle başlatma betiği kullanma.
 
 **AC-1.13** — İki belge çelişkisi çözülür. Komut sonuçları, paket kimliği ve önbellek kullanımı kaydedilir. Plan, uygulama, testler ve sonuçlar yerelde ayrı kaydedilir. GitHub’a gönderim yapılmaz.
+
+## P01 bağımsız yeniden üretim
+
+P-1.1–P-1.13 kodla birlikte gelişti. Ayrıntılı ölçüler ilk uygulamadan sonra yazıldı. Bu görev, mevcut promptların tek başına yeterli olup olmadığını önce prompt, sonra kod sırasıyla sınar. Mevcut uygulama kodu, eski kayıtlar ve Git geçmişi değişmez.
+
+<a id="p-114"></a>
+
+### P-1.14 — Yalnız belgelerden kör yeniden üretim
+
+```text
+Boş ve Türkçe karakter içermeyen bir dizine yalnız AGENTS.md, docs/01–06 ve prompts klasörünü kopyala. lib, test, android, docs/ekranlar, README.md, docs/calisma-kaydi.md, pubspec dosyaları ve Git geçmişi kopyalanmaz. Bu konuşmayı ve mevcut kodu görmemiş yeni bir yapay zekâ ajanı yalnız bu dizindeki belgeleri okuyarak P-1.1–P-1.13 kapsamındaki uygulama kodunu, Android kaynaklarını ve kendi testlerini yazsın. Ajan dizin dışındaki proje dosyalarını okumasın. Asıl kaynakla karşılaştırma ajan bitirdikten sonra yapılır: asıl test klasörü ve görsel referanslar kopyaya eklenir, referans güncellenmeden flutter analyze ve flutter test çalıştırılır. Başarısız testler, eksik veya belirsiz prompt maddeleri ve ajanın yorumladığı noktalar çalışma kaydına yazılır. Kopyadaki kod asıl projeye aktarılmaz. GitHub gönderimi yapılmaz.
+```
+
+**AC-1.14** — Ajanın gördüğü dosya listesi kayıtlıdır. Ajanın kendi analiz ve test sonucu ile asıl 18 testin kopyadaki sonucu ayrı raporlanır. Her başarısız test için ilgili prompt veya belge maddesi belirtilir. Sonuç başarılı olsa da olmasa da asıl uygulama kodu değişmez. Prompt düzeltmesi gerekirse yeni numarayla ayrıca planlanır.
