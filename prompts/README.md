@@ -13,11 +13,11 @@
 | [P-1.7](01-kurulum.md#p-17) | Çizim geometrisi | [Çizici](../lib/app/coast.dart) ve [yerleşim](../lib/app/app.dart) | Yok | AC-1.7 | [Referans](../test/goldens/coast.png) | İki projede eşleşti |
 | [P-1.8](01-kurulum.md#p-18) | Android simgesi ve ilk kare | [Simge](../android/app/src/main/res/drawable/dugunplan.xml) ve [zemin](../android/app/src/main/res/drawable/launch_background.xml) | Yok | AC-1.8 | [Kaynak testi](../test/visual_test.dart) | Geçti |
 | [P-1.9](01-kurulum.md#p-19) | Erişilebilirlik ve görünüm | [Ekran](../lib/app/app.dart) | Yok | AC-1.9 | [Görsel testler](../test/visual_test.dart) | Geçti |
-| [P-1.10](01-kurulum.md#p-110) | Cihaz ve ikinci uygulama | [Giriş noktası](../lib/main.dart) | Yok | AC-1.10 | [Kayıt](../docs/calisma-kaydi.md#yeniden-uretim) | A32 manuel çevrimdışı açılış testi geçti. İkinci projede 12/12 |
+| [P-1.10](01-kurulum.md#p-110) | Cihaz ve ikinci uygulama | [Giriş noktası](../lib/main.dart) | Yok | AC-1.10 | [Kayıt](../docs/calisma-kaydi.md#yeniden-uretim) | A32 manuel çevrimdışı açılış testi geçti. İkinci projede ilk 12 test geçti |
 | [P-1.10.1](01-kurulum.md#ag-kontrolu) | Yerel bağlantı denetimi | [Giriş noktası](../lib/main.dart) | Yok | AC-1.10.1 | [Ağ testi](../test/offline_test.dart) | Geçti |
-| [P-1.11](01-kurulum.md#p-111) | Ekran sınırları | [Açılış](../lib/app/app.dart) | Yok | AC-1.11 | test/visual_test.dart | Planlandı |
-| [P-1.12](01-kurulum.md#p-112) | Simge karşılaştırması | [Simge](../android/app/src/main/res/drawable/dugunplan.xml) | Yok | AC-1.12 | test/launcher_test.dart | Planlandı |
-| [P-1.13](01-kurulum.md#p-113) | Temiz kurulum | [Akış](../docs/02-functional-requirements.md), [veri](../docs/04-database-design.md) | Yok | AC-1.13 | [Kayıt](../docs/calisma-kaydi.md) | Planlandı |
+| [P-1.11](01-kurulum.md#p-111) | Ekran sınırları | [Açılış](../lib/app/app.dart) | Yok | AC-1.11 | [Yerleşim](../test/visual_test.dart) | 5/5 geçti |
+| [P-1.12](01-kurulum.md#p-112) | Simge karşılaştırması | [Simge](../android/app/src/main/res/drawable/dugunplan.xml) | Yok | AC-1.12 | [Simge](../test/launcher_test.dart) | Referans eşleşti, renk farkı yakalandı |
+| [P-1.13](01-kurulum.md#p-113) | Temiz kurulum | [Akış](../docs/02-functional-requirements.md), [veri](../docs/04-database-design.md) | Yok | AC-1.13 | [Kayıt](../docs/calisma-kaydi.md) | Analiz temiz, 18/18, APK başarılı |
 
 ## Yöntem
 

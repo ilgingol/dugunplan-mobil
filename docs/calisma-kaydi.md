@@ -35,7 +35,7 @@ aapt dump badging ile com.ilgingol.yeni.dugunplan doğrulandı. Samsung A32 üze
 
 P-1.7–P-1.10.1, mevcut ekranın ölçülerini belgelemek ve test kapsamını genişletmek için eklendi. P-1.1–P-1.6 korundu. Önce gereksinimler kaydedildi, sonra testler yazıldı. Uygulama kodu, paketler ve Android kaynakları değişmedi. Yukarıdaki telefon sonucu aynı uygulama koduyla üretilen APK’ya aittir.
 
-### Son doğrulama
+### İlk 12 testin doğrulaması
 
 Flutter 3.47.6, Dart 3.13.5 ve Windows üzerinde masaüstü dosyalarının yerel çalışma kopyası kullanıldı. Bağımlılıklar `flutter pub get --offline --enforce-lockfile` ile doğrulandı. `dart format lib test` uygulandı. İlk görsel referans yalnız çizim için üretildi ve gözle incelendi. İlk turda dört testte gereksiz semantik dinleyicisi test bitiminde açık kaldı. Flutter test ortamının sağladığı semantik destek kullanılarak bu tekrar kaldırıldı. Otomatik onay denetimi ilk çalıştırmayı durdurdu. Tanılama riski için kullanıcı onayı alındıktan sonra testler ve analiz tekrarlandı.
 
@@ -64,3 +64,14 @@ Android emülatörü donanım hızlandırmasına erişemedi, yazılımsal deneme
 Kullanıcı, telefonun internetini kapattıktan sonra DüğünPlan’ı açtığında gün batımı ve alyanslı ekranın göründüğünü bildirdi. AC-1.5 ve AC-1.10 kapsamındaki çevrimdışı açılış kontrolü kullanıcı gözlemine göre geçti. Ağ durumu ve işlem sonlandırma ayrıca ADB ile ölçülmedi. Bu sonuç 12 otomatik teste dahil değildir.
 
 GitHub’a gönderim yapılmadı. Önerilen yerel kayıt mesajları `docs(P01): çizim ölçülerini ve kabul koşullarını tanımla` ve `test(P01): açılış, erişilebilirlik ve görsel eşleşmeyi doğrula`.
+
+## 21.12.2026 · P-1.11–P-1.13 son denetimi
+
+Plan 3a1fc78, gereksinim düzeltmeleri e74b11e, uygulama 6d99f05 ve testler e52a29b yerel kayıtlardadır. İlk altı prompt ve daha sonraki iyileştirmeler kendi açıklamalarıyla korundu. Uygulama daha önce yerelde çalıştırılmıştı. Bu kayıtlar mevcut dosyaları ve yeni kontrolleri düzenler.
+
+- S04 yalnız doğrulanmış etkin hesaplarda açılır. S15 fiyatı olmayan mekân ve hizmetlerde teklif metni gösterir. Bu kararlar plan kapsamındadır. Firebase değişikliği yapılmadı.
+- Beş yeni ekran testi yatay, kısa, orta ve dar alanlarda oranı, metin sınırlarını ve kaydırmayı kontrol etti. Beklenen genişlikler 160, 160, 160, 204.8 ve 132 dp olarak doğrulandı.
+- Android simgesindeki dört yol dosyadan okunarak Flutter Canvas ile 324×324 boyutunda çizildi. [Simge referansı](../test/goldens/launcher.png) gözle incelendi. Ayrı kopyada bordo zemini beyaz yapınca karşılaştırma beklendiği gibi başarısız oldu (99.923 piksel farkı). Deneme kopyasının rengi geri alındı. Cihaz başlatıcısındaki maskeler bu karşılaştırmaya dahil değildir.
+- e52a29b yerel Git paketinden boş bir dizine açıldı. Flutter 3.47.6, Dart 3.13.5, JDK 21 ve Android SDK 36 kullanıldı. `flutter pub get --offline --enforce-lockfile` geçti. `flutter analyze --no-pub` sorun bildirmedi. `flutter test --no-pub -r expanded` 18/18 geçti. Dört temel test, on iki görsel ve kaynak testi, bir simge testi ve bir ağ testi çalıştı. Bu turda telefon testi tekrarlanmadı.
+- İlk standart derleme denemesi tanılama için otomatik onay denetiminde durdu. Yeniden onay alındı. Temiz Git kopyasında standart Flutter komutu `flutter build apk --debug --no-pub` özel Gradle başlatma betiği olmadan 208,4 saniyede başarılı oldu. Flutter komutlarında sürüm kontrolü kapatıldı. Yerel Flutter SDK, Dart paket önbelleği ve Gradle 9.3.1 dağıtım önbelleği kullanıldı. Sıfır önbellekli bir makine denenmedi.
+- aapt dump badging sonucu paket com.ilgingol.yeni.dugunplan, sürüm 1.0.0+1, etkinlik MainActivity. APK depoya eklenmedi. 84 yerel Markdown bağlantısı ve bölüm hedefi doğrulandı.
