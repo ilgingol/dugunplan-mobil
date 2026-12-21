@@ -31,6 +31,7 @@
 | [P-2.10](02-firebase-veri.md#p-210) | Kendi profili ve rol talebi | firebase/firestore.rules | users | AC-2.10 | firebase/tests/ | Planlandı |
 | [P-2.11](02-firebase-veri.md#p-211) | Tutar sınırı ve bekleyen yazma | lib/core/model/, docs/03 | Tutarlı koleksiyonlar | AC-2.11 | test/models/ | Planlandı |
 | [P-2.12](02-firebase-veri.md#p-212) | Ek ortam ve kural testleri | firebase/tests/, test/models/ | users | AC-2.12 | Dart ve emülatör | Planlandı |
+| [P-2.13](02-firebase-veri.md#p-213) | Projeye özel hata ayıklama imzası | android/app/build.gradle.kts, android/keystore/ (Git dışı) | Yok | AC-2.13 | İmza parmak izi ve cihaz kurulumu | Planlandı |
 
 ## Yöntem
 

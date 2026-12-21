@@ -183,3 +183,19 @@ P-2.1'de Firestore emülatörünün ilk çalıştırmada internetten indirildiğ
 | AC-2.10 | Profil kural testlerini emülatörde çalıştır | P-2.10 ve P-2.12'deki her izin ve ret senaryosu beklendiği gibidir. |
 | AC-2.11 | Kurus testlerini çalıştır, belgeleri incele | 10.000.000.000 kabul, 10.000.000.001 ret edilir. Bekleyen yazma kararı docs/03 ve bootstrap açıklamasında yazılıdır. |
 | AC-2.12 | Emülatör indirme durumunu kayda bak | İndirme ve kural testi sonucu ayrı yazılır. Çalışmayan test geçti sayılmaz. |
+
+## P02 imza düzeltmesi
+
+P-2.9 telefon kurulumunda Samsung A32'deki P01 uygulamasının farklı bir hata ayıklama anahtarıyla imzalandığı görüldü. Android, imzası farklı APK'yı mevcut uygulamanın üzerine kurmadı (INSTALL_FAILED_UPDATE_INCOMPATIBLE). Derleme ortamı değiştikçe aynı sorun tekrar eder.
+
+<a id="p-213"></a>
+
+### P-2.13 — Projeye özel hata ayıklama imzası
+
+```text
+android/keystore/ altında bu projeye özel PKCS12 hata ayıklama anahtarı (dugunplan-debug.jks) ve aynı klasörde debug.properties dosyası oluştur. debug.properties storeFile, storePassword, keyAlias ve keyPassword değerlerini içerir. Parolayı rastgele üret, sohbete, günlüğe veya çalışma kaydına yazma. android/keystore/ klasörünü .gitignore ile Git dışında tut.
+android/app/build.gradle.kts, debug.properties varsa debug imza ayarını bu anahtara yönlendirsin. Dosya yoksa Android'in varsayılan hata ayıklama anahtarı kullanılsın; böylece temiz kopya ve başka geliştirici yine derleyebilir. Release imzası bu görevin kapsamı dışındadır.
+Telefondaki eski com.ilgingol.yeni.dugunplan uygulamasını kullanıcı onayıyla bir kez kaldır, yeni APK'yı kur. Uygulamada kullanıcı verisi yoktur. Başka uygulamaya dokunma.
+```
+
+**AC-2.13** — Debug APK'nın imza sertifikası parmak izi projedeki anahtarla aynıdır. android/keystore/ içeriği Git'te yoktur. Anahtar dosyası olmayan temiz kopyada analiz ve testler geçer. Aynı anahtarla derlenen sonraki APK, kaldırma gerekmeden önceki sürümün üzerine kurulur. Parola hiçbir kayıtta yer almaz.
