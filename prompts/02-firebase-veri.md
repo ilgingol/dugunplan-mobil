@@ -231,3 +231,27 @@ Ajan bitirdikten sonra karşılaştırma yapılır: asıl 53 kural testi ajanın
 ```
 
 **AC-2.15** — Ajanın gördüğü dosya listesi kayıtlıdır. Ajanın kendi sonuçları, asıl kural testlerinin ajanın kurallarına karşı sonucu ve asıl Dart testlerinin kopyadaki sonucu ayrı raporlanır. Her başarısız veya derlenmeyen test için ilgili prompt maddesi belirtilir. Asıl uygulama kodu değişmez. Prompt düzeltmesi gerekirse yeni numarayla ayrıca planlanır.
+
+## P02 kör deneme düzeltmesi
+
+<a id="p-216"></a>
+
+### P-2.16 — Kör denemenin gösterdiği belirsizlikleri netleştirme
+
+Madde 1–4'teki kurallar P02 uygulamasında belirlenmişti; [P-2.15](#p-215) kör denemesi bunların belgelerde yazılı olmadığını gösterdi. Madde 5–8 yeni değişikliktir. Önceki metinle çelişirse bu bölüm geçerlidir.
+
+```text
+docs/04-database-design.md "Bütünlük kontrolleri" bölümüne şu kuralları ekle:
+1. Kimlik: belge kimlikleri ve dış anahtarlar 1–128 karakterdir, / içermez, . veya .. olamaz, __ ile başlayıp __ ile bitemez. venues ve vendor_services belge kimlikleri yalnız harf ve rakamdan oluşur ([A-Za-z0-9]+). "Sabit biçimli ilan kimliği" budur; slotId = itemType_itemId_dateKey bu sayede tek biçimde ayrılır ve tarih kısmı dateKey alanına eşittir.
+2. Metin: baştaki ve sondaki boşluk kırpılır, uzunluk kırpılmış metinde ölçülür ve metin kırpılmış hâliyle kaydedilir. users kuralı displayName alanının kırpılmış olmasını ister (displayName == displayName.trim()). Dart tarafında uzunluk String.length ile ölçülür.
+3. İsteğe bağlı alan: Map'te yoksa veya değeri null ise alan yok sayılır; toMap boş isteğe bağlı alanı yazmaz. expenses.note varsa 1–200 karakterdir; not yoksa alan yazılmaz. Telefonda boşluk, sekme ve satır sonu dahil bütün boşluk karakterleri silinir.
+4. Teklif fiyatı: priceKurus priced ve accepted durumunda zorunlu, requested, rejected ve declined durumunda isteğe bağlıdır.
+Uygulama ve test değişiklikleri:
+5. analysis_options.yaml içinde analyzer.exclude listesine firebase/** ekle. firebase/ içinde npm ci yapıldığında node_modules altındaki firebase-tools Dart şablonu flutter analyze sonucuna girmemeli.
+6. Emülatör portu için P-2.4'teki 8080 ifadesi yerine firebase/firebase.json içindeki değer geçerlidir; bu projede 8085.
+7. AC-2.14'teki 53 sayısı bu uygulamanın sonucudur. Ölçüt: npm test sıfırdan fazla test çalıştırır, hepsi geçer ve P-2.7, P-2.10 ve P-2.12 maddelerinin her biri en az bir testle kapsanır.
+8. test/android_signing_test.dart Gradle kodunu birebir aramasın; keystore/debug.properties yolunu, signingConfigs içindeki debug ayarını ve .gitignore kuralını denetlesin. İmzanın asıl kanıtı apksigner parmak izidir.
+Adlandırma kararı: model sınıf adları ve klasörleri P-2.6 tablosunda verilmiştir. Yardımcı sınıf, işlev ve enum adları (örneğin Values, FirebaseBootstrap, ItemType) bilerek zorunlu tutulmaz; kabul davranışla ölçülür. Asıl Dart testleri bu adlara bağlı uygulama testleridir ve başka bir uygulamada derlenmemeleri beklenir.
+```
+
+**AC-2.16** — firebase/node_modules bulunan kopyada flutter analyze sorun bulmaz. docs/04 madde 1–4'teki kuralları içerir ve değerler koddaki Values, MapReader ve firestore.rules ile aynıdır. android_signing_test geçer; Gradle dosyasından keystore yolu kaldırılırsa başarısız olur. flutter test ve npm test tümüyle geçer. docs/calisma-kaydi.md değişikliği yalnız ekleme içerir.

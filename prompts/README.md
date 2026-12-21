@@ -34,6 +34,7 @@
 | [P-2.13](02-firebase-veri.md#p-213) | Projeye özel hata ayıklama imzası | android/app/build.gradle.kts, android/keystore/ (Git dışı) | Yok | AC-2.13 | İmza parmak izi ve cihaz kurulumu | İmza eşleşti, A32 üzerine kurulum başarılı |
 | [P-2.14](02-firebase-veri.md#p-214) | Araç sürümü, test komutu ve kayıt düzeltmesi | firebase/package.json, prompts/README.md, çalışma kaydı | Yok | AC-2.14 | npm test, rehber ve kayıt karşılaştırması | Kural 53/53, rehber ve kayıt düzeltildi |
 | [P-2.15](02-firebase-veri.md#p-215) | P02 kör yeniden üretimi | Geçici kopya | Yok | AC-2.15 | [Sonuç](../docs/calisma-kaydi.md#p-215-sonuc) | Kural 52/53 ve 53/53; asıl Dart testleri adlar yüzünden derlenmedi; 9 eksik bulundu |
+| [P-2.16](02-firebase-veri.md#p-216) | Kör denemenin gösterdiği belirsizlikler | docs/04, analysis_options.yaml, test/android_signing_test.dart | Tümü | AC-2.16 | node_modules ile analiz, testler | Planlandı |
 
 ## Yöntem
 
