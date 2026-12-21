@@ -1,0 +1,29 @@
+# 06 — Kimlik ve yetkilendirme
+
+Firebase Authentication e-posta ve şifre oturumunu yönetir. Firestore’a şifre kaydedilmez. Başlangıçta kimlik okunana kadar özel içerik gösterilmez. Profil yoksa kişi yalnız kendi uid değeriyle varsayılan çift profili oluşturabilir. Talep edilen rol yetki sağlamaz. Yönetici yetkisi uygulama içinden verilemez.
+
+## İşlem matrisi
+
+Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı olduğunu gösterir. Yetkiler doğrulanmış, etkin hesap gerektirir. Çift için kendi düğünü, organizatör için atanmış düğün, tedarikçi için kendi işi esas alınır.
+
+| Veri | Çift | Organizatör | Tedarikçi | Yönetici |
+|---|---|---|---|---|
+| Profil | Kendi R, ad U | Kendi R, ad U | Kendi R, ad U | R, yönetici olmayanlarda rol ve etkinlik U |
+| Düğün | CRU, arşivle | R | — | — |
+| Bütçe | CRU | CRU | — | — |
+| Gider, davetli, yanıt, masa, görev | CRUD | CRUD | — | — |
+| Aktif katalog | R | R | R ve kendi işletme/ilanında CRU | R |
+| Teklif | CR, kabul veya ret U | R | R, fiyat veya ret U | — |
+| Rezervasyon | CR, iptal U | R | R, tamamlama U | — |
+| Ödeme | CR | R | — | — |
+| Yorum | CR | — | Yalnız kendi görünür yorumları R | R, görünürlük U |
+
+## Olumsuz senaryolar
+
+1. Oturumsuz veya doğrulanmamış kullanıcı doğrudan düğün bağlantısını açar. Ekran yönlendirilir ve Firestore okuması reddedilir.
+2. Kayıt isteği role alanına admin yazar. Profil oluşturulamaz. Kullanıcı kendi belgesinden active alanını değiştiremez.
+3. Organizatörün ataması kaldırılır. Yeni okuma ve güncelleme reddedilir. Ekranda önceki düğün kalmaz.
+4. Tedarikçi kendi teklifinden eventId öğrenir. Konuk telefonlarını ve ödeme kayıtlarını yine okuyamaz.
+5. Başka bir çiftin düğünü için görev ekleme, güncelleme ve silme ayrı ayrı reddedilir. Sahibi aynı işlemleri etkin düğünde yapabilir.
+
+Her modülde olumlu ve olumsuz kurallar Firestore emülatöründe sınanır. Liste sorguları da tek belge okumaları kadar sıkı olmalıdır. Açıkça izin verilmeyen her işlem kapalı kalır.

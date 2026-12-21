@@ -1,0 +1,11 @@
+**/google-services.json
+**/firebase_options.dart
+**/key.properties
+**/*.keystore
+**/*.jks
+**/local.properties
+.env
+.env.*
+**/.dart_tool/
+**/.gradle/
+**/build/
