@@ -1,4 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+
+/// Ekranın ilk karesi gerçekten çizildikten sonra tamamlanır.
+///
+/// Yeni ekranın ilk karesi telefonda uzun sürebilir (özellikle hata ayıklama
+/// derlemesinde). Animasyon o sırada başlarsa saati ilerler ve ekran doğrudan
+/// son hâle atlar. Bu yüzden animasyon ilk karelerden sonra başlatılır.
+Future<void> afterFirstFrames() async {
+  final binding = SchedulerBinding.instance;
+  await binding.endOfFrame;
+  await binding.endOfFrame;
+  await binding.endOfFrame;
+}
 
 /// P-3.7: içerik 300 ms'de opaklık 0 → 1 ile 8 dp aşağıdan gelir.
 /// Animasyon azaltma açıkken ilk karede son hâliyle görünür.
@@ -27,7 +40,9 @@ class _EntranceFadeState extends State<EntranceFade>
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
     } else {
-      _controller.forward();
+      afterFirstFrames().then((_) {
+        if (mounted) _controller.forward();
+      });
     }
   }
 
@@ -106,7 +121,9 @@ class _PopInState extends State<PopIn> with SingleTickerProviderStateMixin {
     if (MediaQuery.disableAnimationsOf(context)) {
       _controller.value = 1;
     } else {
-      _controller.forward();
+      afterFirstFrames().then((_) {
+        if (mounted) _controller.forward();
+      });
     }
   }
 

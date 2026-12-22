@@ -46,9 +46,16 @@ void main() {
   ) async {
     await pumpApp(tester, auth: FakeAuthRepository(), settle: false);
     await untilLogin(tester);
-    expect(sunrise(tester), lessThan(.1));
+    expect(sunrise(tester), 0, reason: 'ilk karelerde güneş henüz doğmaz');
+    // Animasyon ekranın ilk kareleri çizildikten sonra başlar.
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
     expect(tester.hasRunningAnimations, isTrue);
-    await tester.pump(const Duration(milliseconds: 1500));
+    await tester.pump(const Duration(milliseconds: 700));
+    expect(sunrise(tester), greaterThan(.4));
+    expect(sunrise(tester), lessThan(1));
+    await tester.pump(const Duration(milliseconds: 800));
     expect(sunrise(tester), 1);
     expect(tester.hasRunningAnimations, isFalse);
   });
@@ -100,8 +107,10 @@ void main() {
       await tester.pump();
     }
     expect(find.byType(ProfileScreen), findsOneWidget);
-    // Animasyon ekranın ilk karesinde başlar.
-    await tester.pump();
+    // Animasyon ekranın ilk kareleri çizildikten sonra başlar.
+    for (var i = 0; i < 4; i++) {
+      await tester.pump();
+    }
     expect(tester.hasRunningAnimations, isTrue);
     await tester.pump(const Duration(milliseconds: 650));
     // Son değere 650 ms'de ulaşılır; Flutter bitişi bir sonraki karede işler.

@@ -50,7 +50,9 @@ class _LoginScreenState extends ConsumerState<LoginScreen>
     if (MediaQuery.disableAnimationsOf(context)) {
       _motion.value = 1;
     } else {
-      _motion.forward();
+      afterFirstFrames().then((_) {
+        if (mounted) _motion.forward();
+      });
     }
   }
 

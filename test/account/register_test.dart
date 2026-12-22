@@ -101,7 +101,12 @@ void main() {
     expect(created.displayName, 'Ayşe Yılmaz');
     expect(auth.count('sendEmailVerification'), 1);
     expect(find.byType(VerifyEmailScreen), findsOneWidget);
-    expect(find.text('Tekrar gönder (60)'), findsOneWidget);
+    // Kayıtta gönderilen e-postayla sayaç başlamıştır; tam 60'tan başlaması
+    // verify_email_test'te ayrıca denetlenir.
+    expect(
+      find.textContaining(RegExp(r'^Tekrar gönder \((60|59)\)$')),
+      findsOneWidget,
+    );
   });
 
   testWidgets('AC-3.9 "Yalnız çift" talep yazmaz', (tester) async {

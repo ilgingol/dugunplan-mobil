@@ -20,8 +20,18 @@ const _useEmulator = bool.fromEnvironment('DUGUNPLAN_EMULATOR');
 Future<void> initializeFirebase() async {
   await Firebase.initializeApp();
   if (kDebugMode && _useEmulator) {
-    await FirebaseAuth.instance.useAuthEmulator('127.0.0.1', 9099);
-    FirebaseFirestore.instance.useFirestoreEmulator('127.0.0.1', 8085);
+    // Gerçek telefon adb reverse ile 127.0.0.1'e yönlenir; eklentinin
+    // Android emülatörü için yaptığı 10.0.2.2 dönüşümü kapatılır.
+    await FirebaseAuth.instance.useAuthEmulator(
+      '127.0.0.1',
+      9099,
+      automaticHostMapping: false,
+    );
+    FirebaseFirestore.instance.useFirestoreEmulator(
+      '127.0.0.1',
+      8085,
+      automaticHostMapping: false,
+    );
   }
   await FirebaseAuth.instance.setLanguageCode('tr');
 }
