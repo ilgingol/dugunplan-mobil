@@ -187,4 +187,25 @@ void main() {
     expect(find.text('Şifreler aynı değil.'), findsOneWidget);
     expect(auth.calls, isEmpty);
   });
+
+  testWidgets('AC-3.6 klavyenin "sonraki" eylemi alanları sırayla dolaşır', (
+    tester,
+  ) async {
+    await openRegister(tester);
+    bool focused(String label) => tester
+        .widget<EditableText>(
+          find.descendant(
+            of: field(label),
+            matching: find.byType(EditableText),
+          ),
+        )
+        .focusNode
+        .hasFocus;
+    await tester.showKeyboard(field('Ad'));
+    for (final next in ['E-posta', 'Şifre', 'Şifre tekrarı']) {
+      await tester.testTextInput.receiveAction(TextInputAction.next);
+      await tester.pump();
+      expect(focused(next), isTrue, reason: next);
+    }
+  });
 }

@@ -108,6 +108,16 @@ class AccountField extends StatefulWidget {
 class _AccountFieldState extends State<AccountField> {
   bool _hidden = true;
 
+  /// Göster/gizle düğmesi dokunarak kullanılır; klavyenin "sonraki" eylemi
+  /// onu atlayıp bir sonraki alana geçer.
+  final _toggleFocus = FocusNode(skipTraversal: true);
+
+  @override
+  void dispose() {
+    _toggleFocus.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -140,6 +150,7 @@ class _AccountFieldState extends State<AccountField> {
             errorText: widget.errorText,
             suffixIcon: widget.password
                 ? IconButton(
+                    focusNode: _toggleFocus,
                     tooltip: _hidden ? 'Şifreyi göster' : 'Şifreyi gizle',
                     icon: Icon(
                       _hidden
