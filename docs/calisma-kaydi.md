@@ -282,3 +282,73 @@ Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana yalnız AGENTS
 
 Uygulama kodu, paketler ve Android dosyaları değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
 
+<a id="p03-sonuc"></a>
+
+## 23.12.2026 · P03 uygulama sonuçları
+
+Plan 8c5ef7e ile koddan önce kaydedildi. Kod kayıtları: 447d2ae (P-3.1–P-3.12), dcfaaaf ve ebb30fd (P-3.13 telefon denemesinde bulunan düzeltmeler). Hiçbir kayıt uzak depoya gönderilmedi.
+
+### Bağımlılıklar ve gerekçeleri
+
+| Paket | Sürüm | Gerekçe |
+| --- | --- | --- |
+| firebase_auth | 7.2.0 | E-posta/şifre oturumu, doğrulama ve şifre yenileme |
+| flutter_riverpod | 3.5.0 | Depo, oturum ve hesap denetleyicisi sağlayıcıları; testte sahte depolarla değiştirilir |
+| go_router | 18.2.1 | Oturum durumuna göre korumalı yönlendirme |
+| flutter_localizations | SDK | Türkçe sistem metinleri |
+
+Yerel önbellekte firebase_core 5.3.0 ile uyumlu firebase_auth bulunmadığı için `flutter pub add` pub.dev'den çözdü. Kod üretimi, animasyon, simge veya sahte Firebase paketi eklenmedi. ProviderScope'ta Riverpod 3'ün otomatik yeniden denemesi kapatıldı.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler P01'deki gibi ASCII yollu geçici kopyada çalıştırıldı.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Son çalıştırmada değişiklik yok |
+| `flutter analyze` | Sorun yok (firebase/node_modules varken de) |
+| `flutter test` | 559/559 geçti: P01–P02'nin 420 testi değişmeden, P03'ün 139 yeni testi |
+| `npm test` (firebase/) | 53/53 kural testi geçti; firestore.rules değişmedi |
+| `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` | Başarılı (ilk derleme 1 dk 45 sn); apksigner sertifikası SHA-256 1024ffc0…2083, projedeki anahtarla aynı |
+| `flutter build apk --debug` (emülatör bayrağı olmadan) | Başarılı; yalnız senaryo 6'nın gerçek internet kesintisiyle denenmesi için kuruldu |
+
+Yeni testlerden biri ("klavyenin sonraki eylemi") düzeltme geçici kopyada geri alınınca başarısız oldu; test hatayı gerçekten yakalıyor.
+
+### Uygulama sırasında bulunan sorunlar
+
+- go_router, `refreshListenable` her uyarıldığında yığını yeniden kurup push ile açılmış S02'yi düşürüyordu; kayıt sırasında form bir an sıfırlanıyordu. Kayıt testi bunu yakaladı. Yönlendirici artık yalnız mevcut sayfa izinli olmaktan çıkınca uyarılıyor; plan tablosu ve push davranışı aynı kaldı.
+- AnimationController son değere tam süre dolunca ulaşır, bitişi bir sonraki karede işler. S04 testi 650 ms + bir kare ile ölçülür.
+- Yalnız yerelde bekleyen profil belgesinin durumu değiştirmemesi kuralı şöyle uygulandı: sunucu "belge yok" dedikten sonra gelen bekleyen belge durumu değiştirmez; ilk görüntü bekleyen yazmalıysa güncel profil bekleme etiketiyle gösterilir (P-3.5'teki iki cümle birlikte böyle okundu).
+
+### Samsung A32 (SM-A325F), emülatöre bağlı
+
+Kullanıcı izniyle uygulama önceki sürümün üzerine kuruldu (aynı imza, kaldırma gerekmedi). Auth ve Firestore emülatörleri bilgisayarda başlatıldı, telefon `adb reverse` ile bağlandı. Proje kimliği yalnız komut satırında kullanıldı, bu kayda yazılmadı. Deneme hesapları (deneme@ornek.com, deneme2@ornek.com) yalnız emülatörde oluştu; canlı projeye veri yazılmadı. Senaryo 1–5'i kullanıcı telefonda kendisi yaptı; 7. senaryo ve ekran görüntüleri için girişler kullanıcının isteğiyle bilgisayardan `adb shell input` ile yazıldı.
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. Kayıt → S03 → doğrulama bağlantısı → Doğruladım → S04 | Geçti. users belgesi role couple, active true, requestedRole organizer ile yazıldı. Doğrulama bağlantısı emülatörün oobCodes yanıtından açıldı. Jeton tazelendikten sonra profil okundu, "Profil okunamadı" çıkmadı |
+| 2. Ad değiştirme | Geçti. "Adın güncellendi." çıktı; Firestore'da yalnız displayName değişti |
+| 3. Çıkış, geri tuşu | Geçti. Giriş ekranı açıldı, geri tuşu S04'e dönmedi |
+| 4. Yanlış şifre | Geçti. "E-posta veya şifre hatalı." |
+| 5. Şifremi unuttum | Geçti. Kayıtlı ve kayıtsız adreste aynı not ve Tamam düğmesi; emülatörde yalnız kayıtlı adres için PASSWORD_RESET kodu oluştu |
+| 6. İnternet yok | `adb reverse --remove-all` ile bağlantı kesilince "Bir sorun oluştu. Tekrar dene." çıktı. Neden: firebase_auth Android eklentisi yalnız FirebaseNetworkException'ı `network-request-failed` yapar; kapanan yerel sunucu `unknown` olarak gelir. Bu yöntem gerçek internet kesintisini taklit etmiyor. Emülatör bayraksız APK ile kullanıcı uçak modunu açtı, girişte "İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene." çıktı; istek gitmediği için canlıya veri yazılmadı |
+| 7. Hesabın pasif yapılması | Geçti. Firestore emülatöründe active=false yapılınca uygulama dokunulmadan "Hesap etkin değil" görünümüne geçti |
+| 8. Açılış animasyonu | Animasyon oynadı ve durdu; ekran videosu kare kare incelendi. "Animasyonları kaldır" açıkken açılışı kullanıcı telefonda denediğini ve onayladığını bildirdi (asistan bu denemeyi gözlemlemedi). Aynı davranış motion_test'te de doğrulanır |
+
+### Telefon denemesinde bulunan ve düzeltilen hatalar
+
+Üçü de otomatik testlerin göremediği, gerçek cihaza özgü sorunlardı. Plan metni değişmedi; düzeltmeler planın istediği davranışı sağlar.
+
+- Firebase eklentileri 127.0.0.1 adresini Android emülatörü için 10.0.2.2'ye çeviriyordu; gerçek telefonda emülatöre ulaşılamazdı. `automaticHostMapping: false` ile kapatıldı (dcfaaaf).
+- Telefonda giriş ekranının ilk karesi bir saniyeden uzun sürüyordu (günlükte 270–440 atlanan kare). Animasyon saati bu sırada ilerlediği için ekran son hâle atlıyordu; ekran videosunda yalnız 2–3 kare değişti. Giriş animasyonları artık ekranın ilk kareleri çizildikten sonra başlıyor; düzeltmeden sonraki videoda başlık ve kart adım adım beliriyor (dcfaaaf). Hata ayıklama derlemesinde açılıştaki takılma sürüyor; release derlemesi denenmedi.
+- Şifre alanında klavyenin "İleri" tuşu odağı şifre tekrarı yerine göster/gizle düğmesine taşıyordu. Düğme klavye sırasından çıkarıldı, test eklendi (ebb30fd).
+
+### Ekran görüntüleri ve taslakla karşılaştırma
+
+[P03-S01](ekranlar/P03-S01.png), [P03-S02](ekranlar/P03-S02.png), [P03-S03](ekranlar/P03-S03.png), [P03-S04](ekranlar/P03-S04.png). Durum çubuğu ve alt hareket çubuğu kırpıldı; deneme hesapları kullanıldı. [Taslakla](ekranlar/P03-taslak.png) karşılaştırmada öğelerin sırası, metinler, renkler ve düzen aynı. Farklar: yazı tipi (uygulamada Android sistem yazı tipi ve serif başlık), çizim (uygulamada P01'in kıyı çizimi; taslaktaki temsilidir), simgeler (uygulamada Material, taslakta Tabler), örnek adlar ve S03 sayacının o anki değeri.
+
+### Çalıştırılmayanlar
+
+- P-3.14 canlı kural yüklemesi ve kullanıcının kendi hesabıyla denemesi yapılmadı; kullanıcı onayı bekleniyor. Bu yüklenmeden canlı projede profil oluşturma reddedilir.
+- Release derlemesi ve gerçek Firebase'e karşı kayıt/giriş denenmedi.
+- Android emülatöründe (AVD) deneme yapılmadı; denemeler gerçek telefonda yapıldı.

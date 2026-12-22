@@ -2,7 +2,7 @@
 
 Çiftler düğünlerini planlar, organizatörler kendilerine atanan etkinlikleri takip eder, tedarikçiler teklif verir. Yönetici rol taleplerini ve yorumları denetler.
 
-**Durum** — P02 · Firebase altyapısı, 15 veri modeli ve users güvenlik kuralları. 420 Dart testi ve 53 kural testi geçti; promptlar yalnız belgelerle yapılan kör denemeyle sınandı. Samsung A32’de açıldı; kullanıcı internet kapalıyken açılış ekranını gördüğünü doğruladı. Giriş ve hesap ekranları P03’te gelecek. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter, arka uç Firebase Authentication ve Cloud Firestore.
+**Durum** — P03 · Giriş, kayıt, e-posta doğrulama ve profil ekranları (S01–S04), oturuma göre yönlendirme ve etkin olmayan hesap görünümü. 559 Dart testi ve 53 kural testi geçti. Plan koddan önce bağımsız bir incelemeyle sınandı; ekranlar onaylanan taslağa göre yapıldı. Samsung A32'de bilgisayardaki Firebase emülatörlerine bağlı olarak sekiz senaryo denendi. Canlı kuralların yüklenmesi (P-3.14) onay bekliyor; düğün ekranları P04'te gelecek. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter, arka uç Firebase Authentication ve Cloud Firestore.
 
 ## Nereden başlamalı?
 
@@ -25,7 +25,7 @@ flutter devices
 flutter run
 ```
 
-[Flutter önizlemesi](docs/ekranlar/P01.png) · [Test ve derleme durumu](docs/calisma-kaydi.md)
+[Flutter önizlemesi](docs/ekranlar/P01.png) · [P03 ekranları](docs/ekranlar/P03-S01.png) · [P03 taslağı](docs/ekranlar/P03-taslak.png) · [Test ve derleme durumu](docs/calisma-kaydi.md)
 
 Birden fazla cihaz varsa `flutter run -d CIHAZ_KIMLIGI` ile seç. P01 yalnız başlık, kıyı çizimi ve açıklamayı gösterir. Bu aşamada giriş ekranına geçiş yoktur.
 
