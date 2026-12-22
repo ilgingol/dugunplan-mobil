@@ -4,6 +4,10 @@
 
 Sıcak kırık beyaz (#FCF9F6) zeminde koyu bordo (#652E42) DüğünPlan başlığı ve kömür (#282428) açıklama. İçerik güvenli alan içinde, yatay 24 dp boşlukla ve en fazla 480 dp genişlikte ortalanır. Başlık 32 sp, açıklama 16 sp. İkisi arasında 12 dp bırak. P01 sistem yazı tipi kullanır. İnternet gerektiren görsel yoktur.
 
+## Hesap ekranları
+
+P03'teki S01–S04 aynı renk ailesini kullanır: kırık beyaz zemin, beyaz form kartları, bordo düğmeler, altın ayrıntılar. S01'in üstünde P01 kıyı çizimi küçük boyutta yer alır ve açılışta bir kez canlanır; diğer ekranlar kısa bir belirmeyle açılır. Animasyon azaltma tercihi açıksa ekranlar hareketsiz açılır. Mesajlar ekranın içinde hata kutusu veya bilgi notu olarak gösterilir. Ölçüler ve renkler [P-3.7](../prompts/03-hesap.md#p-37) içinde, onaylanan görünüm [taslakta](ekranlar/P03-taslak.png).
+
 ## Sonraki ekranlar
 
 - Formlarda kalıcı etiket, alan altında düzeltme önerisi ve klavye açıldığında kaydırma sağla. Dokunma hedefi en az 48 dp olsun.

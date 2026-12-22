@@ -6,6 +6,14 @@ Firebase Authentication e-posta ve şifre oturumunu yönetir. Firestore’a şif
 
 S04 profil okuma ve ad güncelleme için doğrulanmış ve etkin hesap gerekir. İlk kayıt sırasında yalnız kendi profilini varsayılan çift rolüyle oluşturma ayrı bir işlemdir ve profil okuma izni vermez. Doğrulanmamış hesap S03 veya çıkışa, etkin olmadığı bilinen hesap yalnız durum ve çıkışa erişir. E-postası doğrulanmış kişi, etkin olmasa da yalnız kendi profil belgesini okuyabilir. Bu okuma profilin yokluğunu veya hesabın etkin olmadığını göstermek içindir, S04 ekranını açmaz.
 
+## Oturum kuralları
+
+- Yeni şifre 8–128 karakterdir, en az bir harf ve bir rakam içerir. Girişte uzunluk denetlenmez.
+- Giriş ve şifre yenileme metinleri e-postanın kayıtlı olup olmadığını belli etmez. Kayıt sırasında adres kullanılıyorsa bu söylenir.
+- E-posta doğrulandıktan sonra kimlik jetonu tazelenir; güvenlik kuralları email_verified değerini bu jetondan okur.
+- Profil canlı dinlenir. Hesap pasif yapılırsa veya rol değişirse uygulama durumu hemen değişir; önceki özel veri bırakılır.
+- Kayıt sırasında profil yazılamazsa hesap doğrulandıktan sonra profil tamamlama formu açılır.
+
 ## İşlem matrisi
 
 Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı olduğunu gösterir. Yetkiler doğrulanmış, etkin hesap gerektirir. Çift için kendi düğünü, organizatör için atanmış düğün, tedarikçi için kendi işi esas alınır.

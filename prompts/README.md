@@ -2,6 +2,8 @@
 
 Önce [çalışma kurallarını](../AGENTS.md) oku. Aşağıdaki bağlantılardan görevi aç. Kabul kriterlerini kontrol etmeden bir sonraki modüle geçme.
 
+P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılır: başta **Amaç** ve **Bağlam**, prompt metinlerinde her satırda bir kural, maddeli **Kabul Kriterleri**, **Kapsam Dışı** ve **Çıktılar**. P01 ve P02 kaydedildikleri biçimde kalır; içerikleri aynı bölümleri taşır.
+
 | Prompt | Amaç | Dosya | Koleksiyon | Kriter | Test | Durum |
 |---|---|---|---|---|---|---|
 | [P-1.1](01-kurulum.md#p-11) | Ortam kontrolü | [docs/calisma-kaydi.md](../docs/calisma-kaydi.md) | Yok | AC-1.1 | Araç denetimi | Kontrol edildi |
@@ -36,6 +38,20 @@
 | [P-2.15](02-firebase-veri.md#p-215) | P02 kör yeniden üretimi | Geçici kopya | Yok | AC-2.15 | [Sonuç](../docs/calisma-kaydi.md#p-215-sonuc) | Kural 52/53 ve 53/53; asıl Dart testleri adlar yüzünden derlenmedi; 9 eksik bulundu |
 | [P-2.16](02-firebase-veri.md#p-216) | Kör denemenin gösterdiği belirsizlikler | docs/04, analysis_options.yaml, test/android_signing_test.dart | Tümü | AC-2.16 | node_modules ile analiz, testler | node_modules ile analiz temiz, 420/420, kural 53/53 |
 | [P-2.17](02-firebase-veri.md#p-217) | İlan kimliği biçiminin denetlenmesi | lib/core/model/values.dart, catalog, quotes, bookings | venues, vendor_services, quotes, bookings | AC-2.17 | test/models/ | İlan kimliği testleri geçti |
+| [P-3.1](03-hesap.md#p-31) | Hesap paketleri | pubspec.yaml | Yok | AC-3.1 | Paket ve kilit kontrolü | Planlandı |
+| [P-3.2](03-hesap.md#p-32) | Uygulama kabuğu ve açılış durumları | lib/app/app.dart, lib/app/bootstrap.dart | Yok | AC-3.2 | test/account/app_shell_test.dart, P01 testleri | Planlandı |
+| [P-3.3](03-hesap.md#p-33) | Emülatöre bağlanan hata ayıklama derlemesi | lib/app/bootstrap.dart, android/app/src/debug/, firebase/firebase.json | Yok | AC-3.3 | Ayar incelemesi | Planlandı |
+| [P-3.4](03-hesap.md#p-34) | Depo arayüzleri ve Firebase uygulamaları | lib/features/account/domain/, lib/features/account/data/ | users | AC-3.4 | test/account/failure_mapping_test.dart, source_rules_test.dart | Planlandı |
+| [P-3.5](03-hesap.md#p-35) | Oturum durumu, hesap işlemleri ve yönlendirme | lib/app/session.dart, lib/app/router.dart, lib/features/account/presentation/account_controller.dart | users | AC-3.5 | test/account/session_test.dart, router_test.dart | Planlandı |
+| [P-3.6](03-hesap.md#p-36) | Form kuralları, ortak düzen ve mesajlar | lib/features/account/domain/account_rules.dart | Yok | AC-3.6 | test/account/account_rules_test.dart, ekran testleri | Planlandı |
+| [P-3.7](03-hesap.md#p-37) | Görsel tasarım ve animasyon ([taslak](../docs/ekranlar/P03-taslak.png)) | lib/core/theme.dart, lib/app/coast.dart, lib/features/account/presentation/widgets/ | Yok | AC-3.7 | test/account/motion_test.dart, layout_test.dart | Planlandı |
+| [P-3.8](03-hesap.md#p-38) | S01 Giriş | lib/features/account/presentation/login_screen.dart | Yok | AC-3.8 | test/account/login_test.dart | Planlandı |
+| [P-3.9](03-hesap.md#p-39) | S02 Kayıt ve profil tamamlama | lib/features/account/presentation/register_screen.dart | users | AC-3.9 | test/account/register_test.dart | Planlandı |
+| [P-3.10](03-hesap.md#p-310) | S03 E-posta doğrulama | lib/features/account/presentation/verify_email_screen.dart | Yok | AC-3.10 | test/account/verify_email_test.dart | Planlandı |
+| [P-3.11](03-hesap.md#p-311) | S04 Profil ve durum görünümleri | lib/features/account/presentation/profile_screen.dart, account_status_view.dart | users | AC-3.11 | test/account/profile_test.dart, account_status_test.dart | Planlandı |
+| [P-3.12](03-hesap.md#p-312) | Testler | test/account/ | users | AC-3.12 | flutter test, npm test | Planlandı |
+| [P-3.13](03-hesap.md#p-313) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-3.13 | Analiz, test, APK, telefon | Planlandı |
+| [P-3.14](03-hesap.md#p-314) | Canlı kurallar ve kendi hesabıyla deneme (onaya bağlı) | firebase/firestore.rules | users | AC-3.14 | Kullanıcı denemesi | Planlandı |
 
 ## Yöntem
 

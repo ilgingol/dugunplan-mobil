@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>DüğünPlan P03 ekran taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Taslak simgeleri internetten yüklenir (Tabler Icons). Uygulama yalnız yerleşik Material simgelerini kullanır; adlar prompts/03-hesap.md P-3.7'de. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+body{margin:0;background:#efe9e6;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#282428}
+header{padding:16px 20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;font-weight:500;margin:0 8px 0 0}
+h2{font-size:16px;font-weight:500;margin:8px 20px 12px}
+button{font:inherit;padding:8px 14px;border-radius:20px;border:1px solid #652E42;background:#fff;color:#652E42;cursor:pointer}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;padding:0 20px 26px;max-width:1300px}
+.ph{background:#FCF9F6;border:1px solid #d9cfd2;border-radius:28px;overflow:hidden;font-size:13px;line-height:1.45;min-height:540px;position:relative}
+.bar{padding:14px 16px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
+.bd{padding:4px 16px 18px}
+.card{background:#fff;border:1px solid #ECE3E6;border-radius:16px;padding:12px}
+.lb{font-size:12px;color:#652E42;margin:8px 0 3px}
+.in{background:#F6F1EF;border-radius:12px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#5e5559}
+.in i{color:#8A6F78;font-size:17px}
+.er{border:1.5px solid #A32D2D}
+.et{color:#A32D2D;font-size:12px;margin-top:3px}
+.hint{color:#6B6266;font-size:12px;margin-top:3px}
+.pb{background:#652E42;color:#fff;border-radius:24px;height:42px;display:flex;align-items:center;justify-content:center;margin-top:12px;font-weight:500}
+.ob{border:1px solid #652E42;color:#652E42;border-radius:24px;height:42px;display:flex;align-items:center;justify-content:center;margin-top:10px;font-weight:500}
+.tb{color:#652E42;font-weight:500}.mu{color:#6B6266}
+.off{opacity:.5}
+.ttl{font-family:Georgia,serif;color:#652E42;font-size:26px;text-align:center}
+.cap{text-align:center;font-size:13px;color:#6B6266;margin-top:8px}
+.rh{font-weight:500;font-size:15px;margin:14px 0 4px}
+.opt{display:flex;gap:10px;align-items:center;border:1px solid #ECE3E6;border-radius:12px;min-height:46px;padding:0 10px;margin-top:6px;background:#fff}
+.opt i{font-size:19px;color:#B88B4C}.sel{border:1.5px solid #652E42;background:#FBF4F6}
+.ic{width:64px;height:64px;border-radius:50%;border:1.5px solid #B88B4C;display:flex;align-items:center;justify-content:center;margin:18px auto 12px;color:#652E42;font-size:28px;background:#fff}
+.av{width:72px;height:72px;border-radius:50%;background:#652E42;color:#FCF9F6;display:flex;align-items:center;justify-content:center;margin:10px auto 8px;font-size:26px;font-family:Georgia,serif}
+.chip{display:inline-flex;gap:4px;align-items:center;background:#F3E7D4;color:#6E5226;border-radius:12px;padding:3px 12px;font-size:12px}
+.note{background:#F7EFE3;color:#6E5226;border-radius:12px;padding:10px 12px;margin-top:10px}
+.box{background:#FBEEEE;color:#791F1F;border-radius:12px;padding:10px 12px;display:flex;gap:8px;align-items:center;margin-bottom:6px}
+.hr{border-top:1px solid #F0E8EA;margin:12px 0 8px}
+.sp{width:16px;height:16px;border:2px solid #fff;border-right-color:transparent;border-radius:50%;animation:s 1s linear infinite;margin-right:8px}
+@keyframes s{to{transform:rotate(360deg)}}
+.dim{background:rgba(40,36,40,.45);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:#fff;border-radius:22px;padding:18px;width:100%}
+.c{text-align:center}
+.st{transform-box:fill-box;transform-origin:center}
+.play .sun{animation:rise 1.1s ease-out both}.play .gl{animation:gl .65s ease-out .385s both}.play .st{animation:tw .44s cubic-bezier(.34,1.56,.64,1) .66s both}
+.play .a1{animation:f8 .6s ease-out .55s both}.play .a2{animation:f8 .6s ease-out .7s both}.play .a3{animation:f16 .6s ease-out .8s both}
+.play .f{animation:f8 .3s ease-out both}.play .pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1) .15s both}
+@keyframes rise{from{transform:translateY(40px)}to{transform:none}}
+@keyframes gl{from{opacity:0}to{opacity:1}}
+@keyframes tw{from{transform:scale(0)}to{transform:scale(1)}}
+@keyframes f8{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes f16{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.rm .play *,.still .play *{animation:none!important}
+#uy{display:none;background:#F7EFE3;color:#6E5226;border-radius:12px;padding:10px 14px;margin:0 20px 16px;max-width:900px}
+.rm #uy{display:block}
+</style></head><body>
+<header><h1>DüğünPlan · P03 hesap ekranları taslağı</h1><button id="rp">Tekrar oynat</button><button id="sl">Yavaş oynat</button><span class="mu">Ölçü ve metinlerde prompts/03-hesap.md geçerlidir. Çizim temsilidir; uygulamada P01 kıyı çizimi kullanılır.</span></header>
+<div id="uy">Bilgisayarında animasyonlar kapalı olduğu için sayfa hareketsiz açıldı. Uygulama da bu ayara aynı şekilde uyar. <button id="ac">Animasyonu yine de göster</button></div>
+
+<div id="all" class="play">
+<h2>Ekranlar</h2>
+<div class="g">
+
+<div><div class="ph"><div class="bd" style="padding-top:18px">
+<svg viewBox="0 0 260 170" width="100%" height="140" aria-hidden="true"><defs><clipPath id="c1"><path d="M70 166V78a60 60 0 0 1 120 0v88z"/></clipPath><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#DFACAA"/><stop offset=".6" stop-color="#FFD6B2"/><stop offset="1" stop-color="#FFE8BD"/></linearGradient></defs>
+<g clip-path="url(#c1)"><rect x="60" y="10" width="140" height="160" fill="url(#sk)"/><circle class="sun" cx="150" cy="86" r="18" fill="#FFF4D4"/>
+<path d="M60 100q45-16 80 6t60-8v70H60z" fill="#DC9685"/><path d="M60 112q40-12 70 4t70-4v60H60z" fill="#B97071"/><rect x="60" y="122" width="140" height="50" fill="#F2B48F"/>
+<g class="gl" fill="#FFF1C8"><rect x="132" y="128" width="16" height="1.6" rx=".8"/><rect x="140" y="134" width="22" height="1.6" rx=".8"/><rect x="128" y="141" width="12" height="1.6" rx=".8"/><rect x="146" y="147" width="18" height="1.6" rx=".8"/></g>
+<path d="M60 130q42 6 56 40H60z" fill="#652E42"/><path d="M140 170q30-34 60-34v34z" fill="#884954"/><path d="M88 138c-5-14-3-30 2-38c5 8 6 24 2 38z" fill="#652E42"/><path d="M100 140c-4-11-3-24 1-30c4 6 5 19 2 30z" fill="#793749"/></g>
+<path d="M70 166V78a60 60 0 0 1 120 0v88z" fill="none" stroke="#B88B4C" stroke-width="1.2"/>
+<path class="st" d="M130 8q1.5 6 6 7q-4.5 1-6 7q-1.5-6-6-7q4.5-1 6-7z" fill="#B88B4C"/><path class="st" d="M214 60q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/><path class="st" d="M44 120q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/></svg>
+<div class="ttl a1" style="margin-top:12px">DüğünPlan</div><div class="mu a2 c" style="font-size:15px;margin:2px 0 16px">Hesabına giriş yap</div>
+<div class="card a3"><div class="lb">E-posta</div><div class="in"><i class="ti ti-mail"></i>ornek@posta.com</div>
+<div class="lb">Şifre</div><div class="in"><i class="ti ti-lock"></i><span style="flex:1">••••••••</span><i class="ti ti-eye"></i></div>
+<div class="tb" style="text-align:right;margin-top:10px">Şifremi unuttum</div><div class="pb">Giriş yap</div></div>
+<div class="a3 c" style="margin-top:14px"><span class="mu">Hesabın yok mu?</span> <span class="tb">Hesap oluştur</span></div>
+</div></div><div class="cap">S01 Giriş</div></div>
+
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Hesap oluştur</div><div class="bd f">
+<div class="card"><div class="lb">Ad</div><div class="in"><i class="ti ti-user"></i>Ayşe Yılmaz</div>
+<div class="lb">E-posta</div><div class="in"><i class="ti ti-mail"></i>ornek@posta.com</div>
+<div class="lb">Şifre</div><div class="in"><i class="ti ti-lock"></i><span style="flex:1">••••••••</span><i class="ti ti-eye"></i></div>
+<div class="hint">En az 8 karakter, bir harf ve bir rakam</div>
+<div class="lb">Şifre tekrarı</div><div class="in"><i class="ti ti-lock"></i><span style="flex:1">••••••••</span><i class="ti ti-eye"></i></div></div>
+<div class="rh">Rol talebi</div>
+<div class="opt sel"><i class="ti ti-heart"></i>Yalnız çift olarak kullanacağım</div>
+<div class="opt"><i class="ti ti-clipboard-list"></i>Organizatör olmak istiyorum</div>
+<div class="opt"><i class="ti ti-building-store"></i>Tedarikçi olmak istiyorum</div>
+<div class="mu" style="margin-top:8px">Hesabın çift olarak açılır. Rol talebi yönetici onaylayana kadar ek yetki vermez.</div>
+<div class="pb">Hesap oluştur</div></div></div><div class="cap">S02 Kayıt</div></div>
+
+<div><div class="ph"><div class="bar">E-postanı doğrula</div><div class="bd f c">
+<div class="ic pop"><i class="ti ti-mail-opened"></i></div>
+<div style="font-size:14px">ornek@posta.com adresine bir doğrulama bağlantısı gönderdik. Bağlantıyı açtıktan sonra Doğruladım düğmesine dokun.</div>
+<div class="mu" style="margin-top:8px">Gelen kutunda yoksa istenmeyen e-posta klasörüne bak.</div>
+<div class="pb" style="margin-top:18px">Doğruladım</div><div class="ob off">Tekrar gönder (<span class="cd">60</span>)</div>
+<div class="tb" style="margin-top:14px">Çıkış yap</div></div></div><div class="cap">S03 E-posta doğrulama</div></div>
+
+<div><div class="ph"><div class="bar">Profil</div><div class="bd f">
+<div class="av pop">AY</div><div class="c" style="font-weight:500;font-size:17px">Ayşe Yılmaz</div>
+<div class="c" style="margin:6px 0 16px"><span class="chip">Çift</span></div>
+<div class="card"><div class="lb">Ad</div><div class="in"><i class="ti ti-user"></i>Ayşe Yılmaz</div>
+<div class="pb off">Kaydet</div>
+<div class="hr"></div><div class="mu" style="font-size:12px">E-posta</div><div>ornek@posta.com</div></div>
+<div class="note">Organizatör rolü talebin yönetici incelemesini bekliyor. Onaylanana kadar çift olarak devam edersin.</div>
+<div class="ob">Çıkış yap</div></div></div><div class="cap">S04 Profil</div></div>
+
+<div><div class="ph"><div class="bar">Profilini tamamla</div><div class="bd f">
+<div class="mu">Hesabını kullanmak için profilini tamamla.</div>
+<div class="card" style="margin-top:10px"><div class="lb">Ad</div><div class="in"><i class="ti ti-user"></i>Ayşe Yılmaz</div></div>
+<div class="rh">Rol talebi</div>
+<div class="opt sel"><i class="ti ti-heart"></i>Yalnız çift olarak kullanacağım</div>
+<div class="opt"><i class="ti ti-clipboard-list"></i>Organizatör olmak istiyorum</div>
+<div class="opt"><i class="ti ti-building-store"></i>Tedarikçi olmak istiyorum</div>
+<div class="pb">Profili oluştur</div><div class="tb c" style="margin-top:14px">Çıkış yap</div></div></div><div class="cap">Durum: profil eksik</div></div>
+
+<div><div class="ph"><div class="bar">Hesap etkin değil</div><div class="bd f c">
+<div class="ic pop"><i class="ti ti-lock"></i></div><div style="font-size:14px">Hesabın şu anda etkin değil. Yöneticiyle iletişime geç.</div>
+<div class="ob" style="margin-top:18px">Çıkış yap</div></div></div><div class="cap">Durum: hesap etkin değil</div></div>
+
+<div><div class="ph"><div class="bar">Profil okunamadı</div><div class="bd f c">
+<div class="ic pop"><i class="ti ti-alert-circle"></i></div><div style="font-size:14px">İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.</div>
+<div class="pb" style="margin-top:18px">Tekrar dene</div><div class="ob">Çıkış yap</div></div></div><div class="cap">Durum: profil okunamadı</div></div>
+</div>
+
+<h2>Ara durumlar</h2>
+<div class="g">
+
+<div><div class="ph"><div class="bd" style="padding-top:30px">
+<div class="ttl">DüğünPlan</div><div class="mu c" style="font-size:15px;margin:2px 0 16px">Hesabına giriş yap</div>
+<div class="card"><div class="box"><i class="ti ti-alert-circle"></i>E-posta veya şifre hatalı.</div>
+<div class="lb">E-posta</div><div class="in"><i class="ti ti-mail"></i>ornek@posta.com</div>
+<div class="lb">Şifre</div><div class="in"><i class="ti ti-lock"></i><span style="flex:1"></span><i class="ti ti-eye"></i></div>
+<div class="tb" style="text-align:right;margin-top:10px">Şifremi unuttum</div><div class="pb">Giriş yap</div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Hatalı girişte şifre temizlenir, e-posta korunur. Çizim bu görünümde de üstte durur.</div>
+</div></div><div class="cap">1. Hata olunca (S01)</div></div>
+
+<div><div class="ph"><div class="bd" style="padding-top:30px">
+<div class="ttl">DüğünPlan</div><div class="mu c" style="font-size:15px;margin:2px 0 16px">Hesabına giriş yap</div>
+<div class="card"><div class="lb">E-posta</div><div class="in"><i class="ti ti-mail"></i>ornek@posta.com</div>
+<div class="lb">Şifre</div><div class="in"><i class="ti ti-lock"></i><span style="flex:1">••••••••</span><i class="ti ti-eye"></i></div>
+<div class="tb off" style="text-align:right;margin-top:10px">Şifremi unuttum</div>
+<div class="pb" style="opacity:.85"><span class="sp"></span>Giriş yapılıyor</div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Cevap gelene kadar düğmeye tekrar basılamaz.</div>
+</div></div><div class="cap">2. Beklerken (S01)</div></div>
+
+<div><div class="ph"><div class="bd" style="padding-top:30px"><div class="ttl">DüğünPlan</div></div>
+<div class="dim"><div class="dlg">
+<div style="font-weight:500;font-size:18px">Şifreni yenile</div>
+<div class="lb" style="margin-top:12px">E-posta</div><div class="in"><i class="ti ti-mail"></i>ornek@posta.com</div>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:18px"><span class="tb">Vazgeç</span><span class="tb">Bağlantı gönder</span></div>
+</div></div></div><div class="cap">3. Şifremi unuttum kutusu (S01)</div></div>
+
+<div><div class="ph"><div class="bd" style="padding-top:30px"><div class="ttl">DüğünPlan</div></div>
+<div class="dim"><div class="dlg">
+<div style="font-weight:500;font-size:18px">Şifreni yenile</div>
+<div class="note">Bu adres kayıtlıysa şifre yenileme bağlantısı gönderildi.</div>
+<div style="display:flex;justify-content:flex-end;margin-top:18px"><span class="tb">Tamam</span></div>
+</div></div></div><div class="cap">4. Kutu, gönderdikten sonra</div></div>
+
+<div><div class="ph"><div class="bar">E-postanı doğrula</div><div class="bd c">
+<div class="ic"><i class="ti ti-mail-opened"></i></div>
+<div style="font-size:14px">ornek@posta.com adresine bir doğrulama bağlantısı gönderdik. Bağlantıyı açtıktan sonra Doğruladım düğmesine dokun.</div>
+<div class="mu" style="margin-top:8px">Gelen kutunda yoksa istenmeyen e-posta klasörüne bak.</div>
+<div class="note">E-posta adresin henüz doğrulanmadı.</div>
+<div class="pb" style="margin-top:14px">Doğruladım</div><div class="ob">Bağlantıyı tekrar gönder</div>
+<div class="tb" style="margin-top:14px">Çıkış yap</div></div></div><div class="cap">5. Henüz doğrulanmadı (S03)</div></div>
+
+<div><div class="ph"><div class="bar">Profil</div><div class="bd">
+<div class="av">AY</div><div class="c" style="font-weight:500;font-size:17px">Ayşe Yılmaz</div>
+<div class="c" style="margin:6px 0 16px"><span class="chip">Çift</span></div>
+<div class="card"><div class="lb">Ad</div><div class="in"><i class="ti ti-user"></i>Ayşe Yılmaz Kaya</div>
+<div style="margin-top:8px"><span class="chip"><i class="ti ti-clock"></i>Sunucuya gönderilmeyi bekliyor</span></div>
+<div class="pb off">Kaydet</div>
+<div class="note">Değişiklik henüz sunucuya ulaşmadı. İnternet gelince gönderilecek.</div>
+<div class="hr"></div><div class="mu" style="font-size:12px">E-posta</div><div>ornek@posta.com</div></div>
+<div class="mu c" style="margin-top:10px;font-size:12px">Üstteki ad ve baş harfler sunucuda kesinleşene kadar eski değeri gösterir.</div>
+</div></div><div class="cap">6. İnternet zayıfken ad (S04)</div></div>
+
+<div><div class="ph"><div class="bd c" style="padding-top:40px">
+<div style="width:150px;height:173px;margin:0 auto;border:1.2px solid #B88B4C;border-radius:75px 75px 0 0;background:#F2B48F"></div>
+<div class="ttl" style="margin-top:22px;font-size:30px">DüğünPlan</div>
+<div style="margin:10px auto 0;max-width:220px;font-size:15px">Düğün hazırlıklarını tek yerden planla.</div>
+<div style="margin-top:24px;font-size:15px">Bağlantı kurulamadı.</div>
+<div class="ob" style="margin:12px 40px 0">Tekrar dene</div>
+</div></div><div class="cap">7. Bağlantı kurulamadı (P01 açılışı)</div></div>
+</div>
+</div>
+<script>
+var t,n;function cd(){clearInterval(t);n=60;var e=document.querySelectorAll('.cd');e.forEach(function(x){x.textContent=n;});t=setInterval(function(){n--;if(n<=0){clearInterval(t);n=0;}e.forEach(function(x){x.textContent=n;});},1000);}
+function go(r){var a=document.getElementById('all');a.classList.remove('play');void a.offsetWidth;a.classList.add('play');document.getAnimations().forEach(function(x){x.playbackRate=r;});cd();}
+var durgun=location.hash==='#durgun';
+if(durgun)document.body.classList.add('still');
+else if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.body.classList.add('rm');
+if(!durgun)cd();
+document.getElementById('rp').addEventListener('click',function(){document.body.classList.remove('still');go(1);});
+document.getElementById('sl').addEventListener('click',function(){document.body.classList.remove('still');go(0.25);});
+document.getElementById('ac').addEventListener('click',function(){document.body.classList.remove('rm');go(0.25);});
+</script></body></html>

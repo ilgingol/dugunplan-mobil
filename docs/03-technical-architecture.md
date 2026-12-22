@@ -64,3 +64,10 @@ Ders duyurusundaki klasör yapısı örnek olarak verilmiştir. Karşılıkları
 ### Firebase yapılandırması
 
 Android, google-services.json dosyasını Google Services Gradle eklentisiyle okur. Dart kodu Firebase.initializeApp() çağrısını seçeneksiz yapar ve firebase_options.dart kullanmaz. google-services.json, firebase_options.dart ve .firebaserc Git dışındadır. Temiz bir kopyada analiz ve testler bu dosyalar olmadan çalışır. Yalnız APK derlemesi google-services.json ister. Kural testleri canlı projeye bağlanmayan demo-dugunplan kimliğiyle Firestore emülatöründe çalışır.
+
+### Oturum, yönlendirme ve emülatör bağlantısı
+
+P03'ten itibaren DugunPlanApp kendi ProviderScope'unu kurar ve MaterialApp.router kullanır. Firebase hazır olana ve oturum ile profil okunana kadar P01 açılış sayfası görünür; bu sırada animasyon kullanılmaz. Oturum durumu (oturumsuz, doğrulanmamış, profil yok, etkin değil, etkin) tek yerde türetilir ve GoRouter yönlendirmesini belirler. Hesap işlemleri ekrandan bağımsız, uygulama ömürlü bir denetleyicide yürür; böylece yönlendirme ekranı kapatsa da işlem yarıda kalmaz. E-posta doğrulandıktan sonra kimlik jetonu tazelenmeden doğrulanmış durum yayılmaz; önbellekten gelen "belge yok" ve yalnız yerelde bekleyen profil kesin durum sayılmaz. Durum kaynaklı sayfa değişimleri geçişsizdir. Ayrıntı [P-3.5](../prompts/03-hesap.md#p-35) içindedir.
+
+Telefon denemesi canlı projeye yazmaz. Hata ayıklama derlemesi `--dart-define=DUGUNPLAN_EMULATOR=true` ile Auth (9099) ve Firestore (8085) emülatörlerine bağlanır; telefon `adb reverse` ile bilgisayara yönlenir. Şifresiz HTTP izni yalnız debug kaynaklarında ve yalnız 127.0.0.1/localhost içindir. Release derleme her zaman gerçek Firebase'i kullanır.
+
