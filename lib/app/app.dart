@@ -1,28 +1,97 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_riverpod/misc.dart' show Override;
 
+import '../core/theme.dart';
+import '../features/account/presentation/account_controller.dart';
+import 'bootstrap.dart';
 import 'coast.dart';
+import 'router.dart';
+import 'session.dart';
 
-const ivory = Color(0xfffcf9f6);
-const burgundy = Color(0xff652e42);
+const ivory = Palette.ivory;
+const burgundy = Palette.burgundy;
 
+/// Uygulama kabuğu (P-3.2). Kendi ProviderScope'unu kurar; böylece
+/// const DugunPlanApp() tek başına P01 açılış sayfasını gösterir.
 class DugunPlanApp extends StatelessWidget {
-  const DugunPlanApp({super.key});
+  const DugunPlanApp({super.key, this.bootstrap, this.overrides = const []});
+
+  final FirebaseBootstrap? bootstrap;
+  final List<Override> overrides;
+
+  /// Başlatılmamış bootstrap: durum starting kalır.
+  static final _idle = FirebaseBootstrap();
+
   @override
-  Widget build(BuildContext context) => MaterialApp(
-    title: 'DüğünPlan',
-    debugShowCheckedModeBanner: false,
-    theme: ThemeData(
-      useMaterial3: true,
-      scaffoldBackgroundColor: ivory,
-      colorScheme: ColorScheme.fromSeed(seedColor: burgundy)
-          .copyWith(primary: burgundy),
-    ),
-    home: const OpeningPage(),
+  Widget build(BuildContext context) => ProviderScope(
+    // Otomatik yeniden deneme kapalı; yalnız "Tekrar dene" yeniden dener.
+    retry: (_, _) => null,
+    overrides: [
+      bootstrapProvider.overrideWithValue(bootstrap ?? _idle),
+      ...overrides,
+    ],
+    child: const _Shell(),
   );
 }
 
+class _Shell extends ConsumerStatefulWidget {
+  const _Shell();
+
+  @override
+  ConsumerState<_Shell> createState() => _ShellState();
+}
+
+class _ShellState extends ConsumerState<_Shell> {
+  late final AppRouter _router = AppRouter(
+    ref.read(sessionProvider),
+    ref.read(accountControllerProvider),
+  );
+
+  @override
+  void dispose() {
+    _router.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => MaterialApp.router(
+    title: 'DüğünPlan',
+    debugShowCheckedModeBanner: false,
+    theme: buildTheme(),
+    locale: const Locale('tr', 'TR'),
+    supportedLocales: const [Locale('tr', 'TR')],
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    routerConfig: _router.config,
+  );
+}
+
+/// "/" yolu: Firebase ve oturum okunana kadar P01 açılış sayfası.
+class OpeningRoute extends ConsumerWidget {
+  const OpeningRoute({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final bootstrap = ref.watch(bootstrapProvider);
+    return ValueListenableBuilder(
+      valueListenable: bootstrap,
+      builder: (context, status, _) => OpeningPage(
+        failed: status == FirebaseStatus.failed,
+        onRetry: bootstrap.retry,
+      ),
+    );
+  }
+}
+
+/// P01 açılış sayfası. P-3.2: Firebase başlatılamazsa içerik aynen kalır,
+/// altına bağlantı metni ve "Tekrar dene" eklenir. Animasyon yoktur.
 class OpeningPage extends StatelessWidget {
-  const OpeningPage({super.key});
+  const OpeningPage({super.key, this.failed = false, this.onRetry});
+
+  final bool failed;
+  final VoidCallback? onRetry;
+
   @override
   Widget build(BuildContext context) => Scaffold(
     body: SafeArea(
@@ -74,6 +143,28 @@ class OpeningPage extends StatelessWidget {
                     ),
                   ),
                 ),
+                if (failed) ...[
+                  const SizedBox(height: 24),
+                  Semantics(
+                    liveRegion: true,
+                    child: const Text(
+                      'Bağlantı kurulamadı.',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(fontSize: 16, color: Palette.ink),
+                    ),
+                  ),
+                  const SizedBox(height: 12),
+                  ConstrainedBox(
+                    constraints: const BoxConstraints(minWidth: 160),
+                    child: OutlinedButton(
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(160, 48),
+                      ),
+                      onPressed: onRetry,
+                      child: const Text('Tekrar dene'),
+                    ),
+                  ),
+                ],
               ],
             ),
           ),

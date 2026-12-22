@@ -3,10 +3,26 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 
 /// Gün batımında kıyı ve birbirine geçen iki alyans.
+///
+/// P-3.7: [sunrise] 0 ile 1 arasında güneşin yükselişini, su parıltısını ve
+/// yıldızları canlandırır. 1 değerinde çizim P01 ile birebir aynıdır.
 class Coast extends CustomPainter {
-  const Coast();
+  const Coast({this.sunrise = 1});
+
+  final double sunrise;
+
+  static double _span(double t, double begin, double end) =>
+      ((t - begin) / (end - begin)).clamp(0.0, 1.0);
+
   @override
   void paint(Canvas c, Size size) {
+    final t = sunrise.clamp(0.0, 1.0);
+    final rise = Curves.easeOut.transform(_span(t, 0, .75));
+    final glint = _span(t, .35, 1);
+    final twinkle = Curves.easeOutBack.transform(_span(t, .6, 1));
+    int fade(int argb) => glint == 1
+        ? argb
+        : (((argb >> 24) * glint).round() << 24) | (argb & 0xffffff);
     c.save();
     c.scale(size.width / 260);
     Paint fill(int rgb) => Paint()..color = Color(rgb);
@@ -37,7 +53,7 @@ class Coast extends CustomPainter {
           stops: [0, .53, .7],
         ).createShader(const Rect.fromLTWH(30, 20, 200, 225)),
     );
-    c.drawCircle(const Offset(158, 132), 32, fill(0xfffff4d4));
+    c.drawCircle(Offset(158, 132 + 40 * (1 - rise)), 32, fill(0xfffff4d4));
     c.drawPath(
       Path()
         ..moveTo(20, 122)
@@ -74,7 +90,7 @@ class Coast extends CustomPainter {
       c.drawLine(
         Offset(x, y),
         Offset(x + sun.nextDouble() * 12, y),
-        line(0xbffff1c8, 1.3),
+        line(fade(0xbffff1c8), 1.3),
       );
     }
     for (int i = 0; i < 25; i++) {
@@ -82,7 +98,7 @@ class Coast extends CustomPainter {
       c.drawLine(
         Offset(x, y),
         Offset(x + sun.nextDouble() * 27, y),
-        line(0x5afff4ce, .8),
+        line(fade(0x5afff4ce), .8),
       );
     }
     void tree(double x, double y, double h, double r, int color) {
@@ -149,7 +165,17 @@ class Coast extends CustomPainter {
     );
     c.restore();
     c.drawPath(arch(0), line(gold, 1));
-    void star(double x, double y, double r) {
+    void grow(Offset center, void Function() draw) {
+      if (twinkle == 1) return draw();
+      c.save();
+      c.translate(center.dx, center.dy);
+      c.scale(twinkle);
+      c.translate(-center.dx, -center.dy);
+      draw();
+      c.restore();
+    }
+
+    void star(double x, double y, double r) => grow(Offset(x, y), () {
       c.drawPath(
         Path()
           ..moveTo(x, y - r)
@@ -159,9 +185,12 @@ class Coast extends CustomPainter {
           ..quadraticBezierTo(x, y, x, y - r),
         fill(gold),
       );
-    }
+    });
 
-    c.drawCircle(const Offset(130, 24), 11, fill(cream));
+    grow(
+      const Offset(130, 24),
+      () => c.drawCircle(const Offset(130, 24), 11, fill(cream)),
+    );
     star(130, 22, 13);
     star(240, 94, 8);
     star(19, 169, 6);
@@ -174,5 +203,5 @@ class Coast extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(Coast oldDelegate) => false;
+  bool shouldRepaint(Coast oldDelegate) => oldDelegate.sunrise != sunrise;
 }

@@ -1,0 +1,137 @@
+import 'package:flutter/material.dart';
+
+/// P01 renk çekirdeği ve P-3.7 bileşen temaları.
+abstract final class Palette {
+  static const ivory = Color(0xfffcf9f6);
+  static const burgundy = Color(0xff652e42);
+  static const ink = Color(0xff282428);
+  static const muted = Color(0xff6b6266);
+  static const gold = Color(0xffb88b4c);
+  static const card = Color(0xffffffff);
+  static const cardLine = Color(0xffece3e6);
+  static const fieldFill = Color(0xfff6f1ef);
+  static const fieldIcon = Color(0xff8a6f78);
+  static const error = Color(0xffa32d2d);
+  static const errorBox = Color(0xfffbeeee);
+  static const errorText = Color(0xff791f1f);
+  static const noteBox = Color(0xfff7efe3);
+  static const noteText = Color(0xff6e5226);
+  static const chipBox = Color(0xfff3e7d4);
+  static const selectedBox = Color(0xfffbf4f6);
+  static const divider = Color(0xfff0e8ea);
+}
+
+ThemeData buildTheme() {
+  final scheme = ColorScheme.fromSeed(seedColor: Palette.burgundy)
+      .copyWith(primary: Palette.burgundy, error: Palette.error);
+  const pill = StadiumBorder();
+  const minSize = Size(double.infinity, 48);
+  return ThemeData(
+    useMaterial3: true,
+    scaffoldBackgroundColor: Palette.ivory,
+    colorScheme: scheme,
+    appBarTheme: const AppBarTheme(
+      backgroundColor: Palette.ivory,
+      surfaceTintColor: Colors.transparent,
+      scrolledUnderElevation: 0,
+      elevation: 0,
+      foregroundColor: Palette.ink,
+      titleTextStyle: TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: Palette.ink,
+      ),
+    ),
+    inputDecorationTheme: InputDecorationTheme(
+      filled: true,
+      fillColor: Palette.fieldFill,
+      isDense: true,
+      contentPadding: const EdgeInsets.symmetric(horizontal: 12, vertical: 14),
+      prefixIconColor: Palette.fieldIcon,
+      suffixIconColor: Palette.fieldIcon,
+      helperStyle: const TextStyle(fontSize: 12, color: Palette.muted),
+      errorStyle: const TextStyle(fontSize: 12, color: Palette.error),
+      helperMaxLines: 3,
+      errorMaxLines: 3,
+      border: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+      enabledBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: BorderSide.none,
+      ),
+      focusedBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Palette.burgundy, width: 2),
+      ),
+      errorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Palette.error, width: 1.5),
+      ),
+      focusedErrorBorder: OutlineInputBorder(
+        borderRadius: BorderRadius.circular(12),
+        borderSide: const BorderSide(color: Palette.error, width: 1.5),
+      ),
+    ),
+    filledButtonTheme: FilledButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(minSize),
+        shape: const WidgetStatePropertyAll(pill),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        ),
+        foregroundColor: const WidgetStatePropertyAll(Colors.white),
+        backgroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? Palette.burgundy.withValues(alpha: .5)
+              : Palette.burgundy,
+        ),
+      ),
+    ),
+    outlinedButtonTheme: OutlinedButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(minSize),
+        shape: const WidgetStatePropertyAll(pill),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? Palette.burgundy.withValues(alpha: .5)
+              : Palette.burgundy,
+        ),
+        side: WidgetStateProperty.resolveWith(
+          (states) => BorderSide(
+            color: states.contains(WidgetState.disabled)
+                ? Palette.burgundy.withValues(alpha: .5)
+                : Palette.burgundy,
+          ),
+        ),
+      ),
+    ),
+    textButtonTheme: TextButtonThemeData(
+      style: ButtonStyle(
+        minimumSize: const WidgetStatePropertyAll(Size(48, 48)),
+        textStyle: const WidgetStatePropertyAll(
+          TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+        ),
+        foregroundColor: WidgetStateProperty.resolveWith(
+          (states) => states.contains(WidgetState.disabled)
+              ? Palette.burgundy.withValues(alpha: .5)
+              : Palette.burgundy,
+        ),
+      ),
+    ),
+    dialogTheme: DialogThemeData(
+      backgroundColor: Palette.card,
+      surfaceTintColor: Colors.transparent,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
+      titleTextStyle: const TextStyle(
+        fontSize: 18,
+        fontWeight: FontWeight.w500,
+        color: Palette.ink,
+      ),
+    ),
+  );
+}
