@@ -51,7 +51,7 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-3.11](03-hesap.md#p-311) | S04 Profil ve durum görünümleri | [profile_screen](../lib/features/account/presentation/profile_screen.dart), [account_status_view](../lib/features/account/presentation/account_status_view.dart) | users | AC-3.11 | [profile_test](../test/account/profile_test.dart), [account_status_test](../test/account/account_status_test.dart) | Geçti ([görüntü](../docs/ekranlar/P03-S04.png)) |
 | [P-3.12](03-hesap.md#p-312) | Testler | [test/account/](../test/account/fakes.dart) | users | AC-3.12 | flutter test, npm test | 559/559 ve 53/53 geçti |
 | [P-3.13](03-hesap.md#p-313) | Doğrulama ve kayıt | [Çalışma kaydı](../docs/calisma-kaydi.md#p03-sonuc), docs/ekranlar/ | Yok | AC-3.13 | Analiz, test, APK, telefon | Senaryolar geçti; 6. senaryo uçak moduyla doğrulandı, 8'deki animasyon kapalı denemeyi kullanıcı bildirdi; 3 cihaz hatası düzeltildi |
-| [P-3.14](03-hesap.md#p-314) | Canlı kurallar ve kendi hesabıyla deneme (onaya bağlı) | [firebase/firestore.rules](../firebase/firestore.rules) | users | AC-3.14 | Kullanıcı denemesi | Yapılmadı, onay bekliyor |
+| [P-3.14](03-hesap.md#p-314) | Canlı kurallar ve kendi hesabıyla deneme (onaya bağlı) | [firebase/firestore.rules](../firebase/firestore.rules) | users | AC-3.14 | Kullanıcı denemesi | [Kurallar yüklendi](../docs/calisma-kaydi.md#p-314-sonuc); kullanıcı kendi hesabıyla kayıt oldu, doğruladı, S04 açıldı |
 
 ## Yöntem
 

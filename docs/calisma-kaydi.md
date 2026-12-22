@@ -349,6 +349,22 @@ Kullanıcı izniyle uygulama önceki sürümün üzerine kuruldu (aynı imza, ka
 
 ### Çalıştırılmayanlar
 
-- P-3.14 canlı kural yüklemesi ve kullanıcının kendi hesabıyla denemesi yapılmadı; kullanıcı onayı bekleniyor. Bu yüklenmeden canlı projede profil oluşturma reddedilir.
-- Release derlemesi ve gerçek Firebase'e karşı kayıt/giriş denenmedi.
+- Release derlemesi denenmedi; telefon denemeleri hata ayıklama derlemesiyle yapıldı.
 - Android emülatöründe (AVD) deneme yapılmadı; denemeler gerçek telefonda yapıldı.
+
+<a id="p-314-sonuc"></a>
+
+## 23.12.2026 · P-3.14 canlı kurallar ve kullanıcının kendi hesabı
+
+Kullanıcı açık onay verdi. Kullanıcı terminalde `firebase login` ile kendi Google hesabına girdi; Gemini ve kullanım verisi toplama soruları "hayır" olarak cevaplandı. Asistan kullanıcının şifresini görmedi ve girmedi.
+
+| Adım | Sonuç |
+| --- | --- |
+| Yüklenecek dosya | firebase/firestore.rules, son değişikliği 8454e3c (P02); geçici kopyadaki dosyayla bayt bayt aynı |
+| `npx firebase deploy --only firestore:rules --project <proje-kimliği> --non-interactive` | "Deploy complete". Yalnız Firestore kuralları yüklendi; indeks, başka hizmet veya veri yüklenmedi |
+| Derleyici uyarısı | `[W] 78:26 Unused variable: userId` — adminUpdate(userId) işlevinde parametre kullanılmıyor. Kural derlendi; davranışı etkilemez. P02'den kalan durum, değiştirilmedi |
+| Emülatör bayraksız APK | Kuruldu; kurulumdan önce telefondaki uygulama verisi (yalnız emülator deneme oturumu) `pm clear` ile temizlendi |
+| Kullanıcının kendi e-postasıyla kayıt | Kullanıcı kayıt oldu; doğrulama bağlantısını açmadan "Doğruladım"a basınca uygulama içeri almadı; Türkçe doğrulama e-postasındaki bağlantıyı açtıktan sonra Profil ekranı açıldı. Asistan Profil ekranını telefon ekran görüntüsüyle gördü; görüntü kişisel bilgi içerdiği için kaydedilmedi ve silindi |
+| Türkçe baş harf | Noktasız ı ile başlayan ad için baş harf dairesinde "I" görüldü |
+
+Canlı projede artık profil oluşturma ve okuma, emülatörde denenen kurallarla çalışıyor. Kullanıcının e-postası ve proje kimliği bu kayda yazılmadı.
