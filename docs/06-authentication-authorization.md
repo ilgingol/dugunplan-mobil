@@ -35,6 +35,8 @@ Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı 
 | Ödeme | CR | R | — | — |
 | Yorum | CR | — | Yalnız kendi görünür yorumları R | R, görünürlük U |
 
+Matris son hâli gösterir. P05'te bütçe, gider, davetli, yanıt, masa ve görev için yalnız sahibin ve atanmış organizatörün okuması açılır; arşivli düğünün planı da okunur. Yazma izinleri P06–P09'da kendi modülleriyle eklenir.
+
 ## Olumsuz senaryolar
 
 1. Oturumsuz veya doğrulanmamış kullanıcı doğrudan düğün bağlantısını açar. Ekran yönlendirilir ve Firestore okuması reddedilir.

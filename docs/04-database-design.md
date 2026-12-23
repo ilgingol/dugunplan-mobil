@@ -5,13 +5,13 @@ Planlanan 16 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 | Koleksiyon | Kimlik ve temel alanlar | İlişki ve kullanım |
 |---|---|---|
 | users | uid, displayName, role, requestedRole?, active (bool) | Auth uid ile bire bir. S04, S22 |
-| events | id, ownerUid, organizerUid?, organizerName?, organizerCode?, title, dateKey, city, archived (bool) | İki kullanıcı ilişkisi. Organizatör alanları üçü birlikte bulunur veya bulunmaz. S05, S06, S21 |
+| events | id, ownerUid, organizerUid?, organizerName?, organizerCode?, title, dateKey, city, archived (bool) | İki kullanıcı ilişkisi. Organizatör alanları üçü birlikte bulunur veya bulunmaz. S05, S06, S07, S21 |
 | organizer_codes | code (belge kimliği), uid, displayName | Organizatörün çifte paylaştığı 8 karakterlik kod. Kimlik 23456789ABCDEFGHJKMNPQRSTUVWXYZ alfabesindendir; ekranda 7K3Q-9XMP biçiminde gösterilir. S06, S21 |
-| budgets | eventId, targetKurus | Her düğüne en fazla bir hedef. S08 |
-| expenses | id, eventId, category, amountKurus, note? | Düğünün birden çok gideri. S08, S09 |
-| guests | id, eventId, name, phone?, tableId? | Kişi bir düğüne ve en fazla bir masaya bağlıdır. S10–S12 |
-| rsvps | guestId, eventId, status | Kişi başına tek yanıt. Yanıt yoksa bekliyor. S10 |
-| tables | id, eventId, label, capacity (int), guestIds (metin listesi) | Düğün içindeki benzersiz koltuk atamaları. S12 |
+| budgets | eventId, targetKurus | Her düğüne en fazla bir hedef. S07, S08 |
+| expenses | id, eventId, category, amountKurus, note? | Düğünün birden çok gideri. S07, S08, S09 |
+| guests | id, eventId, name, phone?, tableId? | Kişi bir düğüne ve en fazla bir masaya bağlıdır. S07, S10–S12 |
+| rsvps | guestId, eventId, status | Kişi başına tek yanıt. Yanıt yoksa bekliyor. S07, S10 |
+| tables | id, eventId, label, capacity (int), guestIds (metin listesi) | Düğün içindeki benzersiz koltuk atamaları. S07, S12 |
 | tasks | id, eventId, title, dueDate?, done (bool) | Düğün başına görev listesi. S07, S13 |
 | vendors | uid, businessName, city, active (bool) | Tedarikçi hesabına bağlı işletme. S15, S16 |
 | venues | id, vendorUid, name, city, capacity (int), priceKurus?, active (bool) | İşletmenin mekânları. S14–S16 |

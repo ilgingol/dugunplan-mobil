@@ -536,3 +536,56 @@ Canlı projede artık düğün oluşturma, emülatörde denenen kurallarla çal�
 ### Sonraki aşamalara not
 
 Emülatör APK'sından sonra emülatör bayraksız APK kurulmadan önce telefondaki uygulama verisi temizlenmeli. Tersi yönde de aynısı geçerli. P-3.14'te bu yapılmıştı, P-4.14'te atlandı.
+
+## 23.12.2026 · P05 planı
+
+[P05 promptları ve kabul kriterleri](../prompts/05-plan-ozeti.md) koddan önce yazıldı.
+
+Ekran taslağı kullanıcıyla birkaç sürümde konuşuldu. Kararlar:
+
+- Düğüne dokununca hem çift hem organizatör için S07 Plan özeti açılır. Düğün ayarları S07'deki dişli simgesine taşınır; dişli yalnız çiftte görünür.
+- S07'de dört bölüm bulunur: sıradaki iş, bütçe, katılım ve masa düzeni.
+- Kullanıcı, uygulama metinlerinde modül numarası yazılmamasını istedi. "P09'da eklenecek" gibi metinler "yakında eklenecek" oldu.
+- Kullanıcı "bir eksik var mı" diye sordu. Bunun üzerine dört durum eklendi:
+  - geciken görev;
+  - bütün görevlerin bitmesi;
+  - düğün günü ve sonrası;
+  - aynı mevsimdeki düğünlerin aynı kapağı almasını önleyen ışık çeşitleri.
+- Kapak ışıkları için [P05-kapak.js](ekranlar/P05-kapak.js) yazıldı. Akşamüstü P04'teki çizimin kendisidir; P04-kapak.js değişmedi.
+- Kullanıcı açılış hareketlerini GIF olarak gördü.
+- Kullanıcı son taslağı onayladı: [P05 taslağı](ekranlar/P05-taslak.png).
+
+Bölümlerin ekranları P06–P09'dadır. Bu yüzden P05'te dört bölüm "Yakında" olarak durur ve veri okumaz. Okuma kuralları, okuma depoları, özet hesapları ve kart durumları şimdi yazılır ve otomatik testlerle doğrulanır. Bu karar kullanıcıya anlatıldı; sonraki modüller S07'nin ekran kodunu değiştirmeden bölümü açar.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi. Ajan yalnız AGENTS.md, docs/01–06, prompts/README.md, prompts/04–05, taslak, kapak dosyaları ve mevcut kodla çalıştı; dosya değiştirmedi. Ajan 13 bulgu bildirdi: 1 engelleyici, 7 önemli, 5 küçük.
+
+Koda ilişkin iddialar şu dosyalar okunarak doğrulandı:
+
+- test/events/fakes.dart;
+- test/events/event_screen_test.dart, event_settings_test.dart ve cover_test.dart;
+- event_screen.dart ve event_widgets.dart;
+- motion.dart.
+
+Bulguların hepsi plana işlendi:
+
+- **Engelleyici:** Sahte düğün deposu aynı belgenin yalnız son abonesine görüntü gönderiyordu. Ayarlar sayfası S07'nin üstünde açılınca S07'nin güncellendiği sınanamazdı. Katılım ile Masa düzeni aynı akışları dinlediği için yeni sahte depolarda da aynı sorun çıkardı. P-5.10'a çok aboneli sahte depo kuralı ve test/events/fakes.dart değişikliği yazıldı.
+- **Önemli:** Önemli bulgular şunları gösteriyordu:
+  - Değişecek P04 testleri kural olarak yazılmıştı. Şimdi dosya ve test adıyla tek tek yazıldı; router_test yanlışlıkla listedeydi, çıkarıldı.
+  - Ayarlardan S07'ye dönüşün yedeği tanımsızdı. Kural yazıldı: alttaki sayfa S07 ise pop, değilse S07 ile değiştirme.
+  - EventHeroCard için "değişiklik yok" yazılmıştı, oysa kartın dokunulamaz olması onTap'in isteğe bağlı olmasını gerektiriyordu.
+  - Işığın verileceği çağrı yerleri belirsizdi. Kartlar ışığı kimlikten kendisi hesaplar; önizleme kimlik alır.
+  - Kural testlerinde iki durum eksikti: bütçe belgesi yokken okuma ve organizatörün liste okuması.
+  - Bekleyen düzenleme toplamı düşürüyordu. Kullanıcının onayladığı "onaylanmamış kayıt toplamlara eklenmez" kuralı korundu; sonucu metne ve teste yazıldı.
+  - AC-5.6'yı doğrulayan ölçü ve renk testleri yoktu; eklendi.
+- **Küçük:** Şunlar işlendi:
+  - animasyonun başlangıç anı ve sabit öğe yerleri;
+  - hata kartının ve yer tutucuların anlamsal etiketleri;
+  - arşivli düğünde görev boş metni;
+  - "yıl sonra" metni;
+  - FNV-1a örnekleri;
+  - taslakla bilinen farklar;
+  - rehber satırları ve docs/04'teki ekran listeleri.
+
+docs/02, 03, 04, 05 ve 06 ile rehber P05'e göre güncellendi. Taslak, taslağın tarayıcı hâli ve kapak dosyası docs/ekranlar/ altına kopyalandı.
+
+Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.

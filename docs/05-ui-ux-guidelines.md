@@ -10,7 +10,11 @@ P03'teki S01–S04 aynı renk ailesini kullanır: kırık beyaz zemin, beyaz for
 
 ## Düğün ekranları
 
-P04'teki S05, S06 ve S21 aynı renk ailesini sürdürür. Düğün kartlarının üstünde mevsime göre değişen, kodla çizilmiş bir göl ve düğün kemeri manzarası bulunur: ilkbaharda çiçek açmış ağaç, yazda gün batımı ve selviler, sonbaharda turuncu ağaçlar, kışta karlı dağlar ve çamlar. En yakın düğün büyük kartta kalan gün sayısıyla gösterilir. Boş listelerde kemerli bir çizim ve yüzükler yer alır. Organizatör kodu tek bakışta okunacak biçimde iri ve aralıklı yazılır. Ölçüler ve renkler [P-4.7](../prompts/04-dugun.md#p-47) içinde, onaylanan görünüm [P04 taslağında](ekranlar/P04-taslak.png).
+P04'teki S05, S06 ve S21 aynı renk ailesini sürdürür. Düğün kartlarının üstünde mevsime göre değişen, kodla çizilmiş bir göl ve düğün kemeri manzarası bulunur: ilkbaharda çiçek açmış ağaç, yazda gün batımı ve selviler, sonbaharda turuncu ağaçlar, kışta karlı dağlar ve çamlar. En yakın düğün büyük kartta kalan gün sayısıyla gösterilir. Boş listelerde kemerli bir çizim ve yüzükler yer alır. Organizatör kodu tek bakışta okunacak biçimde iri ve aralıklı yazılır. Ölçüler ve renkler [P-4.7](../prompts/04-dugun.md#p-47) içinde, onaylanan görünüm [P04 taslağında](ekranlar/P04-taslak.png). Her kapak sabah, akşamüstü veya gece ışığında çizilir; ışık düğünün kimliğinden kendiliğinden ve hep aynı seçilir, böylece aynı mevsimdeki düğünler farklı görünür ([P-5.7](../prompts/05-plan-ozeti.md#p-57)).
+
+## Plan özeti
+
+P05'teki S07, düğün kartının altında dört bölüm kartı gösterir: sıradaki iş altın şeritle öne çıkar, geciken iş kırmızıyla belirtilir; bütçe ve katılım çubuklarındaki sayılar ayrıca yazıyla verilir; masa düzeni tek satırda özetlenir. Ekranı henüz yapılmamış bölüm "Yakında" etiketiyle durur ve dokunulamaz. Kartlar açılışta bir kez sırayla belirir, çubuklar bir kez dolar. Ölçüler ve renkler [P-5.6](../prompts/05-plan-ozeti.md#p-56) içinde, onaylanan görünüm [P05 taslağında](ekranlar/P05-taslak.png).
 
 ## Sonraki ekranlar
 

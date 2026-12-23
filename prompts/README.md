@@ -66,6 +66,18 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-4.12](04-dugun.md#p-412) | Testler | test/events/, test/models/, test/account/ (P-4.12'de sayılanlar), firebase/tests/ | events, organizer_codes | AC-4.12 | flutter test, npm test | 821/821 ve 101/101 geçti |
 | [P-4.13](04-dugun.md#p-413) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-4.13 | Analiz, test, APK, telefon | [Sonuç](../docs/calisma-kaydi.md#p04-sonuc): 11 senaryo telefonda geçti (8 tek telefonla REST isteğiyle, 10 uygulama yeniden açılarak); 12'yi kullanıcı bildirdi; 1 görünüm hatası düzeltildi |
 | [P-4.14](04-dugun.md#p-414) | Canlı kurallar ve kendi hesaplarıyla deneme (onaya bağlı) | firebase/firestore.rules | events, organizer_codes | AC-4.14 | Kullanıcı denemesi | [Kurallar yüklendi](../docs/calisma-kaydi.md#p-414-sonuc); kullanıcı kendi çift hesabıyla düğün oluşturdu ve onayladı |
+| [P-5.1](05-plan-ozeti.md#p-51) | Okuma türleri ve depo arayüzleri | lib/core/model/synced.dart, budget, guests, seating ve tasks domain | budgets, expenses, guests, rsvps, tables, tasks | AC-5.1 | Kod incelemesi | Planlandı |
+| [P-5.2](05-plan-ozeti.md#p-52) | Okuma kuralları | firebase/firestore.rules | budgets, expenses, guests, rsvps, tables, tasks | AC-5.2 | firebase/tests/plan.test.mjs, closed.test.mjs | Planlandı |
+| [P-5.3](05-plan-ozeti.md#p-53) | Özet kuralları ve kapak ışığı seçimi | lib/core/model/money.dart, lib/features/plan/domain/plan_rules.dart, event_rules.dart | Yok | AC-5.3 | test/plan/plan_rules_test.dart | Planlandı |
+| [P-5.4](05-plan-ozeti.md#p-54) | Firestore uygulamaları, sağlayıcılar ve bölüm haritası | */data/, lib/app/session.dart, plan_links.dart | budgets, expenses, guests, rsvps, tables, tasks | AC-5.4 | test/plan/data_failure_test.dart, test/account/source_rules_test.dart | Planlandı |
+| [P-5.5](05-plan-ozeti.md#p-55) | Yönlendirme, düğün sayfası ve ayarlara geçiş | lib/app/router.dart, event_screen.dart, event_view_model.dart, event_texts.dart, event_form_screen.dart, event_info_view.dart (kaldırılır) | events | AC-5.5 | test/events/router_test.dart, event_screen_test.dart, test/plan/plan_screen_test.dart | Planlandı |
+| [P-5.6](05-plan-ozeti.md#p-56) | Görsel tasarım ve animasyon ([taslak](../docs/ekranlar/P05-taslak.png)) | lib/core/theme.dart, lib/features/plan/presentation/widgets/ | Yok | AC-5.6 | test/plan/layout_test.dart, motion_test.dart | Planlandı |
+| [P-5.7](05-plan-ozeti.md#p-57) | Kapak ışıkları ([kapak](../docs/ekranlar/P05-kapak.js)) | lib/features/events/presentation/widgets/wedding_cover.dart, event_widgets.dart, event_form_screen.dart, event_settings_view.dart | Yok | AC-5.7 | test/events/cover_test.dart | Planlandı |
+| [P-5.8](05-plan-ozeti.md#p-58) | S07 düzen ve durumlar | lib/features/plan/presentation/ | 6 planlama koleksiyonu | AC-5.8 | test/plan/plan_screen_test.dart | Planlandı |
+| [P-5.9](05-plan-ozeti.md#p-59) | S07 bölüm kartları | lib/features/plan/presentation/ | 6 planlama koleksiyonu | AC-5.9 | test/plan/plan_screen_test.dart | Planlandı |
+| [P-5.10](05-plan-ozeti.md#p-510) | Testler | test/plan/, test/account/fakes.dart, test/events/ (P-5.10'da sayılanlar), test/goldens/, firebase/tests/ | 6 planlama koleksiyonu | AC-5.10 | flutter test, npm test | Planlandı |
+| [P-5.11](05-plan-ozeti.md#p-511) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-5.11 | Analiz, test, APK, telefon | Planlandı |
+| [P-5.12](05-plan-ozeti.md#p-512) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | 6 planlama koleksiyonu | AC-5.12 | Kullanıcı denemesi | Planlandı |
 
 ## Yöntem
 

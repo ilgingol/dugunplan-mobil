@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>DüğünPlan P05 ekran taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Taslak simgeleri internetten yüklenir (Tabler Icons). Uygulama yalnız yerleşik Material simgelerini kullanır. Kapaklar P05-kapak.js ile çizilir (P04-kapak.js + ışık çeşitleri). -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+body{margin:0;background:#efe9e6;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#282428}
+header{padding:16px 20px 4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;font-weight:500;margin:0 8px 0 0}
+h2{font-size:16px;font-weight:500;margin:8px 20px 12px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:0 20px 26px;max-width:1300px}
+.ph{background:#FCF9F6;border:1px solid #d9cfd2;border-radius:28px;overflow:hidden;font-size:13px;line-height:1.45;min-height:640px;position:relative}
+.bar{padding:14px 16px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
+.bar .sp{flex:1}.bar .ti{font-size:20px}
+.bd{padding:2px 14px 18px}
+.mu{color:#6B6266}.c{text-align:center}
+.cap{text-align:center;font-size:13px;color:#6B6266;margin-top:8px}
+.ser{font-family:Georgia,serif;color:#652E42}
+.hero{background:#fff;border:1px solid #ECE3E6;border-radius:20px;overflow:hidden}
+.ban{position:relative;height:96px;line-height:0;overflow:hidden}
+.ban svg{display:block}
+.ban .chip{position:absolute;left:10px;top:10px;margin:0;line-height:1.45;background:rgba(255,255,255,.9)}
+.hb{display:flex;gap:10px;align-items:center;padding:11px 14px}
+.hb .tx{flex:1;min-width:0}
+.ht{font-family:Georgia,serif;font-size:17px;color:#652E42;line-height:1.25}
+.cd{flex:none;text-align:center;border-left:1px solid #F0E8EA;padding-left:12px;line-height:1.1}
+.cd b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:400;color:#652E42}
+.cd span{font-size:11px;color:#6B6266}
+.chip{display:inline-flex;gap:4px;align-items:center;background:#F3E7D4;color:#6E5226;border-radius:12px;padding:2px 10px;font-size:11px}
+.soon{background:#EFEAEC;color:#6B6266}
+.card{background:#fff;border:1px solid #ECE3E6;border-radius:16px;padding:11px 12px;margin-top:10px}
+.ch{display:flex;align-items:center;gap:8px}
+.ch .ti{font-size:18px;color:#8A6F78}
+.ch .t{font-weight:500;font-size:14px;flex:1}
+.ch .go{color:#B9AEB2;font-size:18px}
+.next{border:1px solid #E6D3B3;background:linear-gradient(180deg,#FFFBF4,#fff);position:relative}
+.next:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:#B88B4C}
+.nt{font-size:15px;font-weight:500;margin-top:6px}
+.due{display:inline-flex;gap:4px;align-items:center;color:#8A5A1E;font-size:12px;margin-top:2px}
+.tl{display:flex;gap:8px;align-items:center;padding:6px 0 0;margin-top:6px;border-top:1px solid #F4ECEE;font-size:12.5px}
+.tl .ti{font-size:16px;color:#C2B5BA}.tl .sp{flex:1}
+.big{font-family:Georgia,serif;font-size:21px;color:#282428}
+.track{height:8px;border-radius:4px;background:#F1EBE9;overflow:hidden;margin-top:8px;display:flex}
+.track i{display:block;height:100%}
+.fill{background:#652E42}
+.over{background:#A32D2D}
+.y{background:#3B6D11}.p{background:#D9CFD2}.n{background:#C98A8A}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:12px}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg em{width:8px;height:8px;border-radius:2px;display:inline-block}
+.row{display:flex;justify-content:space-between;font-size:12px;margin-top:5px}
+.dg{color:#A32D2D}
+.slim{display:flex;align-items:center;gap:8px;padding:11px 12px}
+.slim .t{font-weight:500;font-size:14px}
+.empty{color:#6B6266;font-size:12.5px;margin-top:4px}
+.dis{opacity:.85}
+.dis .ti{color:#B9AEB2}
+.note{background:#F7EFE3;color:#6E5226;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:12.5px}
+.sk{background:#F1EBE9;border-radius:16px;margin-top:10px}
+.pb{background:#652E42;color:#fff;border-radius:22px;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-weight:500;font-size:13px}
+.ob{border:1px solid #652E42;color:#652E42;border-radius:20px;height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-weight:500;font-size:12.5px;padding:0 14px}
+.num{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#B88B4C;color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;vertical-align:1px;flex:none;font-style:normal}
+.legend{margin:6px 20px 18px;max-width:1260px;background:#fff;border:1px solid #e4dadd;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;font-size:13px;line-height:1.45}
+.legend div{display:flex;gap:8px}
+.flow{margin:0 20px 18px;max-width:1260px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.flow b{background:#fff;border:1px solid #e4dadd;border-radius:12px;padding:6px 12px;font-weight:500}
+.flow .new{border:1.5px dashed #B88B4C;background:#FFFBF4}
+.flow .ti{color:#8A6F78}
+.late:before{background:#A32D2D}.late{border-color:#EBC9C9;background:linear-gradient(180deg,#FFF7F7,#fff)}
+.lt{display:inline-flex;gap:4px;align-items:center;color:#A32D2D;font-size:12px;margin-top:2px;font-weight:500}
+.ok{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ok .ti{font-size:26px;color:#3B6D11}
+.cv{display:grid;grid-template-columns:90px repeat(4,minmax(0,1fr));gap:10px 14px;align-items:center;padding:0 20px 22px;max-width:1300px}
+.cv .h{text-align:center;font-size:13px;font-weight:500;color:#652E42}
+.cv .r{font-size:13px;font-weight:500;color:#652E42}.cv .r small{display:block;font-weight:400;color:#6B6266}
+.cb{height:112px;border-radius:14px;overflow:hidden;line-height:0;border:1px solid #d9cfd2}
+</style></head><body>
+<header><h1>DüğünPlan · P05 taslağı: Plan özeti ve kapak çeşitleri</h1><span class="mu">Örnek veriler. Bugün 23 Aralık 2026. Küçük numaralar aşağıdaki maddelere karşılık gelir.</span></header>
+
+<div class="legend">
+<div><span class="num">1</span><span><b>Düğüne dokununca Plan özeti açılır.</b> Hem çift (Düğünlerim) hem organizatör (Organizatör paneli) için. Düğün ayarları sağ üstteki dişli simgesine taşınır; dişli yalnız çiftte görünür.</span></div>
+<div><span class="num">2</span><span><b>Sıradaki iş öne çıkar.</b> Tarihi en yakın, tamamlanmamış görev altın çizgili kartta; altında sonraki iki görev. Tarihi geçmiş görev en başa çıkar ve kırmızıyla “… gün gecikti” yazar; görevlerin hepsi bitince “Bütün görevler tamamlandı” yazar.</span></div>
+<div><span class="num">3</span><span><b>Bütçe:</b> harcanan, hedef ve kalan tutar; çubuk ve yüzde yazıyla. Hedef girilmemişse yüzde hesaplanmaz. Aşım kırmızı çubuk ve yazıyla belirtilir.</span></div>
+<div><span class="num">4</span><span><b>Katılım:</b> davetli sayısı; geliyor, bekliyor ve gelmiyor sayıları renkli çubukta ve yazıyla. Masaya yerleşen kişi sayısı ayrı satırda.</span></div>
+<div><span class="num">5</span><span><b>Her kart kendi ekranını açar:</b> Görevler, Bütçe, Davetliler, Masa düzeni.</span></div>
+<div><span class="num">6</span><span><b>Henüz yapılmamış bölüm “Yakında” etiketiyle durur ve dokunulamaz.</b> P05 bittiğinde dört bölüm de böyle görünür. Bütçe P06'da, Davetliler P07'de, Masa düzeni P08'de, Görevler P09'da açılır; o zaman veri yoksa ilk adım düğmesi çıkar.</span></div>
+<div><span class="num">7</span><span><b>Organizatör aynı ekranı görür,</b> ama dişli simgesi yoktur. Arşivlenen düğünde üstte not durur ve plan yalnız görüntülenir.</span></div>
+<div><span class="num">8</span><span><b>Hareket:</b> Açılışta kartlar bir kez sırayla belirir, çubuklar bir kez dolar. Döngü yok; animasyon azaltma açıksa ekran hareketsiz açılır.</span></div>
+<div><span class="num">9</span><span><b>Kapak çeşitleri:</b> Her mevsimde üç ışık var: sabah, akşamüstü (P04'teki) ve gece. Çift seçmez; ışık her düğün için kendiliğinden ve hep aynı seçilir. Aynı mevsimdeki düğünler listede farklı görünür. Bütün kapaklı kartlarda (Düğünlerim, düğün formu, Organizatör paneli, Plan özeti) geçerlidir.</span></div>
+<div><span class="num">10</span><span><b>Düğün günü ve sonrası:</b> Düğün günü kalan gün sayısı yerine “Bugün”, düğün geçince “Geçti” yazar; P04'teki Düğünlerim kartlarıyla aynı kural.</span></div>
+<div><span class="num">11</span><span><b>Değişmeyenler:</b> P04 ekranlarının düzeni, metinleri ve akşamüstü kapakları aynen kalır. Kapaklar yine kodla çizilir; resim dosyası, internet ve yeni paket yok.</span></div>
+</div>
+
+<div class="flow"><b><i class="ti ti-heart"></i> Düğünlerim</b><i class="ti ti-arrow-right"></i><b class="new">Plan özeti (yeni)</b><i class="ti ti-arrow-right"></i><b>Bütçe · Davetliler · Masa düzeni · Görevler</b><span class="mu" style="margin-left:6px">Organizatör paneli de Plan özetine açılır. Ayarlar: Plan özeti → dişli.</span></div>
+
+<h2><span class="num">9</span> Kapak çeşitleri</h2>
+<div class="cv">
+<div></div><div class="h">İlkbahar</div><div class="h">Yaz</div><div class="h">Sonbahar</div><div class="h">Kış</div>
+<div class="r">Sabah<small>yeni</small></div><div class="cb" data-s="ilkbahar" data-k="ban" data-v="sabah"></div><div class="cb" data-s="yaz" data-k="ban" data-v="sabah"></div><div class="cb" data-s="sonbahar" data-k="ban" data-v="sabah"></div><div class="cb" data-s="kis" data-k="ban" data-v="sabah"></div>
+<div class="r">Akşamüstü<small>P04'teki</small></div><div class="cb" data-s="ilkbahar" data-k="ban"></div><div class="cb" data-s="yaz" data-k="ban"></div><div class="cb" data-s="sonbahar" data-k="ban"></div><div class="cb" data-s="kis" data-k="ban"></div>
+<div class="r">Gece<small>yeni</small></div><div class="cb" data-s="ilkbahar" data-k="ban" data-v="gece"></div><div class="cb" data-s="yaz" data-k="ban" data-v="gece"></div><div class="cb" data-s="sonbahar" data-k="ban" data-v="gece"></div><div class="cb" data-s="kis" data-k="ban" data-v="gece"></div>
+</div>
+
+<h2>Ekranlar</h2>
+<div class="g">
+
+<!-- Tam hâl -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><span class="num">1</span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"><span class="chip"><i class="ti ti-user-check"></i>Organizatör: Selin Kaya</span></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+
+<div class="card next"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><span class="num">2</span><i class="ti ti-chevron-right go"></i></div>
+<div class="nt">Fotoğrafçıyla görüş</div><div class="due"><i class="ti ti-calendar-event"></i>3 gün sonra · 26 Aralık</div>
+<div class="tl"><i class="ti ti-circle"></i><span class="sp">Davetiye metnini seç</span><span class="mu">10 Ocak</span></div>
+<div class="tl"><i class="ti ti-circle"></i><span class="sp">Nikâh başvurusu</span><span class="mu">2 Şubat</span></div>
+</div>
+
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><span class="num">3</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">186.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:62%"></i></div>
+<div class="row"><span>%62 harcandı</span><span class="mu">114.000 ₺ kaldı</span></div>
+</div>
+
+<div class="card"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><span class="num">4</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">120</span> <span class="mu">davetli</span></div>
+<div class="track"><i class="y" style="width:53%"></i><i class="p" style="width:37%"></i><i class="n" style="width:10%"></i></div>
+<div class="lg"><span><em class="y"></em>64 geliyor</span><span><em class="p"></em>44 bekliyor</span><span><em class="n"></em>12 gelmiyor</span></div>
+</div>
+
+<div class="card slim"><i class="ti ti-armchair" style="font-size:18px;color:#8A6F78"></i><div style="flex:1"><div class="t">Masa düzeni</div><div class="mu" style="font-size:12px">64 kişiden 40'ı masaya yerleşti</div></div><span class="num">5</span><i class="ti ti-chevron-right" style="color:#B9AEB2;font-size:18px"></i></div>
+</div></div><div class="cap"><span class="num">1</span>–<span class="num">5</span> S07 Plan özeti, tam hâli (P06–P09 bitince)</div></div>
+
+<!-- P05 bitince -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+
+<div class="card dis"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><span class="chip soon">Yakında</span></div>
+<div class="empty">Görev listesi yakında eklenecek.</div></div>
+<div class="card dis"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><span class="chip soon">Yakında</span></div>
+<div class="empty">Bütçe takibi yakında eklenecek.</div></div>
+<div class="card dis"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><span class="chip soon">Yakında</span></div>
+<div class="empty">Davetli listesi yakında eklenecek.</div></div>
+<div class="card dis slim"><i class="ti ti-armchair" style="font-size:18px"></i><div style="flex:1" class="t">Masa düzeni</div><span class="chip soon">Yakında</span></div>
+<div class="c" style="margin-top:14px"><span class="num">6</span></div>
+</div></div><div class="cap"><span class="num">6</span> S07, P05 bittiğinde</div></div>
+
+<!-- Ekran eklenmiş, veri yok -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="card"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><i class="ti ti-chevron-right go"></i></div>
+<div class="empty">Henüz görev yok. İlk görevini ekleyerek başla.</div><span class="ob"><i class="ti ti-plus"></i>Görev ekle</span></div>
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><i class="ti ti-chevron-right go"></i></div>
+<div class="empty">Bütçe hedefi belirlenmedi.</div><span class="ob"><i class="ti ti-target"></i>Hedef belirle</span></div>
+<div class="card"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><i class="ti ti-chevron-right go"></i></div>
+<div class="empty">Henüz davetli yok.</div><span class="ob"><i class="ti ti-user-plus"></i>Davetli ekle</span></div>
+<div class="card slim"><i class="ti ti-armchair" style="font-size:18px;color:#8A6F78"></i><div style="flex:1"><div class="t">Masa düzeni</div><div class="mu" style="font-size:12px">Henüz masa yok</div></div><i class="ti ti-chevron-right" style="color:#B9AEB2;font-size:18px"></i></div>
+</div></div><div class="cap">S07, bölümler açıldığında ve veri yokken</div></div>
+
+<!-- Organizatör + arşiv -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti</div><div class="bd">
+<div class="hero"><div class="ban" data-s="kis" data-k="ban" data-v="gece"></div>
+<div class="hb"><div class="tx"><div class="ht">Deniz ile Can</div><div class="mu" style="font-size:12px">5 Şubat 2028, Cumartesi · Muğla</div></div><div class="cd"><b>409</b><span>gün kaldı</span></div></div></div>
+<div class="note"><i class="ti ti-info-circle"></i> Düğün bilgilerini yalnız çift değiştirebilir.</div>
+<div class="card next"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><i class="ti ti-chevron-right go"></i></div>
+<div class="nt">Mekân keşfi</div><div class="due"><i class="ti ti-calendar-event"></i>2 hafta sonra · 8 Ocak</div></div>
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">42.500 ₺</span> <span class="mu">harcandı</span></div>
+<div class="empty">Hedef belirlenmediği için oran gösterilmez.</div></div>
+<div class="c" style="margin-top:14px"><span class="num">7</span></div>
+</div></div><div class="cap"><span class="num">7</span> <span class="num">9</span> S07, organizatörün gördüğü (gece kapağı)</div></div>
+</div>
+
+<h2>Ara durumlar</h2>
+<div class="g">
+
+<div><div class="ph" style="min-height:470px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027 · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="sk" style="height:92px"></div><div class="sk" style="height:84px"></div><div class="sk" style="height:84px"></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Düğün kartı hemen görünür; bölümler yüklenirken yer tutucular durur.</div>
+</div></div><div class="cap">1. Yükleniyor</div></div>
+
+<div><div class="ph" style="min-height:420px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big dg">324.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="over" style="width:100%"></i></div>
+<div class="row dg"><span><i class="ti ti-alert-triangle"></i> Bütçe 24.000 ₺ aşıldı</span><span>%108</span></div>
+</div>
+<div class="card"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">35</span> <span class="mu">davetli</span></div>
+<div class="track"><i class="p" style="width:100%"></i></div>
+<div class="lg"><span><em class="p"></em>35 bekliyor</span></div>
+</div>
+</div></div><div class="cap">2. Bütçe aşıldı, henüz yanıt yok</div></div>
+
+<div><div class="ph" style="min-height:420px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span></div>
+<div class="empty"><i class="ti ti-wifi-off"></i> Bütçe yüklenemedi. Bağlantını kontrol edip tekrar dene.</div><span class="ob"><i class="ti ti-refresh"></i>Tekrar dene</span></div>
+<div class="card"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><i class="ti ti-chevron-right go"></i></div>
+<div class="nt">Fotoğrafçıyla görüş</div><div class="due"><i class="ti ti-calendar-event"></i>3 gün sonra · 26 Aralık</div>
+<div class="row"><span class="chip"><i class="ti ti-clock"></i>Sunucuya gönderilmeyi bekliyor</span></div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Bir bölümün hatası diğerlerini durdurmaz. Onaylanmamış kayıt toplamlara eklenmez.</div>
+</div></div><div class="cap">3. Bir bölüm yüklenemedi</div></div>
+
+<div><div class="ph" style="min-height:420px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti</div><div class="bd">
+<div class="note" style="margin-top:0"><i class="ti ti-archive"></i> Bu düğün arşivlendi. Plan yalnız görüntülenebilir.</div>
+<div class="hero" style="margin-top:10px;opacity:.75"><div class="ban" data-s="sonbahar" data-k="ban" data-v="sabah"></div>
+<div class="hb"><div class="tx"><div class="ht">Elif ile Mert</div><div class="mu" style="font-size:12px">4 Eylül 2027, Cumartesi · Ankara</div></div><div class="cd"><b>255</b><span>gün kaldı</span></div></div></div>
+<div class="card" style="opacity:.75"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">90.000 ₺</span> <span class="mu">/ 150.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:60%"></i></div></div>
+</div></div><div class="cap"><span class="num">7</span> <span class="num">9</span> 4. Arşivlenen düğün (sabah kapağı)</div></div>
+</div>
+
+<h2>Ara durumlar (devam)</h2>
+<div class="g">
+
+<div><div class="ph" style="min-height:400px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="card next late"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><span class="num">2</span><i class="ti ti-chevron-right go"></i></div>
+<div class="nt">Nikâh şahitlerini belirle</div><div class="lt"><i class="ti ti-alert-circle"></i>2 gün gecikti · 21 Aralık</div>
+<div class="tl"><i class="ti ti-circle"></i><span class="sp">Fotoğrafçıyla görüş</span><span class="mu">26 Aralık</span></div>
+<div class="tl"><i class="ti ti-circle"></i><span class="sp">Davetiye metnini seç</span><span class="mu">10 Ocak</span></div>
+</div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Tarihi geçmiş görev, ileri tarihli görevlerin önüne geçer. Birden çok geciken varsa en eskisi başa çıkar.</div>
+</div></div><div class="cap"><span class="num">2</span> 5. Geciken görev</div></div>
+
+<div><div class="ph" style="min-height:400px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="card"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><span class="num">2</span><i class="ti ti-chevron-right go"></i></div>
+<div class="ok"><i class="ti ti-circle-check"></i><div><div style="font-weight:500;font-size:14px">Bütün görevler tamamlandı.</div><div class="mu" style="font-size:12px">18 görevin hepsi bitti.</div></div></div>
+</div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Karta dokununca Görevler açılır; yeni görev oradan eklenir.</div>
+</div></div><div class="cap"><span class="num">2</span> 6. Bütün görevler bitti</div></div>
+
+<div><div class="ph" style="min-height:400px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="kis" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Zeynep ile Emre</div><div class="mu" style="font-size:12px">23 Aralık 2026, Çarşamba · İzmir</div></div><div class="cd"><b>Bugün</b></div></div></div>
+<div class="card"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">86</span> <span class="mu">davetli</span></div>
+<div class="track"><i class="y" style="width:84%"></i><i class="p" style="width:4%"></i><i class="n" style="width:12%"></i></div>
+<div class="lg"><span><em class="y"></em>72 geliyor</span><span><em class="p"></em>4 bekliyor</span><span><em class="n"></em>10 gelmiyor</span></div></div>
+</div></div><div class="cap"><span class="num">10</span> 7. Düğün günü</div></div>
+
+<div><div class="ph" style="min-height:400px"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="sonbahar" data-k="ban" data-v="gece"></div>
+<div class="hb"><div class="tx"><div class="ht">Selin ile Burak</div><div class="mu" style="font-size:12px">14 Kasım 2026, Cumartesi · Bursa</div></div><div class="cd"><b style="font-family:inherit;font-size:14px;color:#6B6266">Geçti</b></div></div></div>
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">248.000 ₺</span> <span class="mu">/ 250.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:99%"></i></div>
+<div class="row"><span>%99 harcandı</span><span class="mu">2.000 ₺ kaldı</span></div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Düğün geçince plan görüntülenmeye devam eder; arşivlemek çiftin kararıdır.</div>
+</div></div><div class="cap"><span class="num">10</span> 8. Düğün geçti</div></div>
+</div>
+
+<script src="P05-kapak.js"></script></body></html>

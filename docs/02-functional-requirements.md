@@ -10,7 +10,7 @@ Her satır bir tam sayfayı tanımlar. Açılış görseli, açılır pencereler
 | S04 | P03 Profil | Adı güncelle, rol durumunu gör veya çıkış yap. |
 | S05 | P04 Düğünlerim | Çift kendi düğününü seçer. En yakın düğün büyük kartta kalan günle görünür, arşivlenenler kapalı bölümde durur. İlk kayıtta oluşturma eylemi görünür. |
 | S06 | P04 Düğün formu | Başlık, gün ve şehir zorunlu. Oluşturma sonrası tarihi sabitle. Düzenleme hâlinde organizatörü kısa kodla ekle veya kaldır, düğünü arşivle. |
-| S07 | P05 Plan özeti | Seçili düğünün gün sayısını, bütçesini, katılımını ve yaklaşan görevlerini göster. |
+| S07 | P05 Plan özeti | Seçili düğünün gün sayısını, sıradaki işini, bütçesini, katılımını ve masa düzenini göster. Her bölüm kendi ekranını açar; ekranı henüz yapılmamış bölüm "Yakında" etiketiyle durur. Çift düğün ayarlarını buradaki dişli simgesinden açar. |
 | S08 | P06 Bütçe | Hedef ve kategori dağılımını göster. Aşımı açıkça belirt. |
 | S09 | P06 Gider formu | Kategori ve pozitif tutar al. Kaydetme sonrası S08 yenilenir. |
 | S10 | P07 Davetliler | Ad ara, katılıma göre filtrele, yanıtı güncelle. |
@@ -31,7 +31,7 @@ Her satır bir tam sayfayı tanımlar. Açılış görseli, açılır pencereler
 
 Oturumsuz kullanıcı S01 veya S02’ye gider. Doğrulanmamış hesap S03’e yönlenir. Etkin hesap için çift S05, organizatör S21, tedarikçi S16 ve yönetici S22 ile başlar. S16 ve S22 yapılana kadar tedarikçi ve yönetici S04 ile başlar. S04 yalnız e-posta adresi doğrulanmış, etkin hesaplara açıktır. Doğrulanmamış kullanıcı yalnız S03 ve çıkış işlemlerine erişir. Hesabın etkin olmadığı biliniyorsa bu kısıt önceliklidir ve yalnız durum açıklaması ile çıkış görünür.
 
-S05 veya S21 → S07 → S08, S10, S12, S13. Çift için S14 → S15 → S17 → S18 → S19 veya S20. Organizatör teklif, rezervasyon ve ödeme durumlarını yalnız okuyabilir. Erişim değişirse seçili düğünü ve görünür özel verileri temizle.
+S05 veya S21 → S07 → S08, S10, S12, S13. Çift S07'den S06 düğün ayarlarına geçer; organizatör ve arşivli düğün S07'yi yalnız görüntüler. Çift için S14 → S15 → S17 → S18 → S19 veya S20. Organizatör teklif, rezervasyon ve ödeme durumlarını yalnız okuyabilir. Erişim değişirse seçili düğünü ve görünür özel verileri temizle.
 
 ## Kabul örnekleri
 
