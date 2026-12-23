@@ -591,8 +591,9 @@ class LockedDateBox extends StatelessWidget {
           style: TextStyle(fontSize: 12, color: Palette.burgundy),
         ),
         const SizedBox(height: 4),
+        // Kesik çizgi beyaz zeminin üstünde çizilir; altta kalırsa görünmez.
         CustomPaint(
-          painter: const _DashedBorder(),
+          foregroundPainter: const _DashedBorder(),
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: Palette.card,

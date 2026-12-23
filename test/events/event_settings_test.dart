@@ -10,6 +10,7 @@ import 'package:dugunplan/features/events/presentation/event_settings_view.dart'
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../account/fakes.dart';
@@ -61,6 +62,65 @@ Future<void> typeCode(WidgetTester tester, String text) async {
 }
 
 void main() {
+  testWidgets('AC-4.10 kilitli tarih kutusunun kesik çizgisi zeminin üstünde '
+      'görünür', (tester) async {
+    final key = GlobalKey();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          backgroundColor: Colors.white,
+          body: Center(
+            child: RepaintBoundary(
+              key: key,
+              child: const SizedBox(
+                width: 300,
+                child: LockedDateBox(date: '12 Haziran 2027'),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    final outer = tester.getRect(find.byKey(key));
+    final box = tester.getRect(
+      find
+          .descendant(
+            of: find.byType(LockedDateBox),
+            matching: find.byType(CustomPaint),
+          )
+          .first,
+    );
+    final boundary = tester.renderObject<RenderRepaintBoundary>(
+      find.byKey(key),
+    );
+    final bytes = await tester.runAsync(() async {
+      final image = await boundary.toImage();
+      final data = await image.toByteData();
+      final size = (image.width, image.height);
+      image.dispose();
+      return (data!, size);
+    });
+    final (data, (width, _)) = bytes!;
+    // Kutunun üst kenarındaki iki satırda beyaz olmayan pikselleri say.
+    var dashed = 0;
+    final top = (box.top - outer.top).round();
+    for (var y = top; y <= top + 1; y++) {
+      for (
+        var x = (box.left - outer.left + 20).round();
+        x < (box.right - outer.left - 20).round();
+        x++
+      ) {
+        final i = (y * width + x) * 4;
+        if (data.getUint8(i) < 250 ||
+            data.getUint8(i + 1) < 250 ||
+            data.getUint8(i + 2) < 250) {
+          dashed++;
+        }
+      }
+    }
+    expect(dashed, greaterThan(50));
+  });
+
   testWidgets('AC-4.10 öğeler ve kilitli tarih', (tester) async {
     final handle = tester.ensureSemantics();
     await openSettings(tester);
