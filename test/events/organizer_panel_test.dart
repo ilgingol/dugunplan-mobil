@@ -5,8 +5,8 @@ import 'package:dugunplan/features/account/presentation/widgets/account_widgets.
 import 'package:dugunplan/features/events/domain/event_repository.dart';
 import 'package:dugunplan/features/events/domain/organizer_code.dart';
 import 'package:dugunplan/features/events/domain/organizer_code_repository.dart';
-import 'package:dugunplan/features/events/presentation/event_info_view.dart';
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
+import 'package:dugunplan/features/plan/presentation/plan_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -175,12 +175,13 @@ void main() {
       expect(find.text('Düğünler yüklenemedi.'), findsOneWidget);
     });
 
-    testWidgets('karta dokununca bilgiler görünümü açılır', (tester) async {
+    testWidgets('karta dokununca plan özeti açılır', (tester) async {
       final (events, _, _) = await openPanel(tester, assigned: listOf([near]));
       events.docs['a'] = docOf(near);
       await tester.tap(find.byType(EventHeroCard));
       await tester.pumpAndSettle();
-      expect(find.byType(EventInfoView), findsOneWidget);
+      expect(find.byType(PlanView), findsOneWidget);
+      expect(find.byTooltip('Düğün ayarları'), findsNothing);
     });
   });
 

@@ -89,10 +89,12 @@ final Map<String, _View> _views = {
   'S06 ayarları organizatörsüz': (t, s, x) async {
     await _couple(t, s, x, owned: listOf([_today]));
     await _tap(t, find.text('Bugünkü düğün'));
+    await _tap(t, find.byTooltip('Düğün ayarları'));
   },
   'S06 ayarları organizatörlü': (t, s, x) async {
     await _couple(t, s, x, owned: listOf([_future]));
     await _tap(t, find.text('Ayşe ile Mert'));
+    await _tap(t, find.byTooltip('Düğün ayarları'));
   },
   'S21 dolu': (t, s, x) => _organizer(
     t,
@@ -104,18 +106,10 @@ final Map<String, _View> _views = {
     ]),
   ),
   'S21 boş': (t, s, x) => _organizer(t, s, x),
-  'Düğün bilgileri': (t, s, x) async {
-    await _organizer(
-      t,
-      s,
-      x,
-      assigned: listOf([wedding(owner: 'c1', organizer: selin)]),
-    );
-    await _tap(t, find.text('Ayşe ile Mert'));
-  },
   'Arşiv iletişim kutusu': (t, s, x) async {
     await _couple(t, s, x, owned: listOf([_today]));
     await _tap(t, find.text('Bugünkü düğün'));
+    await _tap(t, find.byTooltip('Düğün ayarları'));
     await _tap(t, find.text('Düğünü arşivle'));
     expect(find.byType(AlertDialog), findsOneWidget);
   },

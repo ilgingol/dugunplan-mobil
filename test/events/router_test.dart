@@ -369,4 +369,75 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(VerifyEmailScreen), findsOneWidget);
   });
+
+  group('AC-5.5 ayarlar yolu', () {
+    String? target(String location, UserRole role) => redirectFor(
+      SessionStatus.active,
+      registering: false,
+      location: location,
+      role: role,
+    );
+
+    test('yalnız çifte ve tek kimlikle izinli', () {
+      expect(Paths.eventSettings('d1'), '/dugunler/d1/ayarlar');
+      expect(target('/dugunler/abc/ayarlar', UserRole.couple), isNull);
+      expect(target('/dugunler/abc/ayarlar/x', UserRole.couple), Paths.events);
+      expect(target('/dugunler//ayarlar', UserRole.couple), Paths.events);
+      expect(
+        target('/organizator/abc/ayarlar', UserRole.organizer),
+        Paths.organizer,
+      );
+      expect(
+        target('/dugunler/abc/ayarlar', UserRole.organizer),
+        Paths.organizer,
+      );
+    });
+
+    Future<FakeProfileRepository> openSettings(WidgetTester tester) async {
+      final event = wedding();
+      final profiles = await openAs(
+        tester,
+        UserRole.couple,
+        events: FakeEventRepository(
+          owned: listOf([event]),
+          docs: {'d1': docOf(event)},
+        ),
+      );
+      await tester.tap(find.text('Ayşe ile Mert'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Düğün ayarları'));
+      await tester.pumpAndSettle();
+      return profiles;
+    }
+
+    testWidgets('S05 → S07 → ayarlar; geri tuşuyla sırayla dönüş', (
+      tester,
+    ) async {
+      await openSettings(tester);
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/ayarlar',
+      ]);
+      expect(find.widgetWithText(AppBar, 'Düğün ayarları'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler', '/dugunler/d1']);
+      expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler']);
+      expect(find.byType(EventsScreen), findsOneWidget);
+    });
+
+    testWidgets('ayarlar açıkken rol değişince yalnız yeni başlangıç kalır', (
+      tester,
+    ) async {
+      final profiles = await openSettings(tester);
+      profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(EventScreen), findsNothing);
+    });
+  });
 }

@@ -42,6 +42,22 @@ Season seasonOf(String dateKey) => switch (_parse(dateKey).month) {
   _ => Season.winter,
 };
 
+/// Kapak ışığı (P-5.7): sabah, akşamüstü (P04) ve gece.
+enum CoverLight { morning, evening, night }
+
+/// Düğün kimliğinden kapak ışığı (P-5.3): UTF-16 kod birimleri üzerinde
+/// 32 bit FNV-1a, sonucun 3'e bölümünden kalan. String.hashCode
+/// çalıştırmalar arasında aynı kalmayabileceği için kullanılmaz.
+CoverLight coverLightOf(String eventId) {
+  var h = 0x811C9DC5;
+  for (final unit in eventId.codeUnits) {
+    h ^= unit;
+    h = (h * 0x01000193) & 0xFFFFFFFF;
+  }
+  return const [CoverLight.morning, CoverLight.evening, CoverLight.night][h %
+      3];
+}
+
 const monthNames = [
   'Ocak',
   'Şubat',

@@ -9,6 +9,7 @@ import 'package:dugunplan/features/events/presentation/event_screen.dart';
 import 'package:dugunplan/features/events/presentation/event_settings_view.dart';
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
+import 'package:dugunplan/features/plan/presentation/plan_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -42,7 +43,10 @@ Future<Opened> openSettings(
     codes: codeRepo,
     size: const Size(412, 1400),
   );
+  // P-5.10: kart S07'yi açar; ayarlar S07'deki dişliden açılır.
   await tester.tap(find.text(e.title));
+  await tester.pumpAndSettle();
+  await tester.tap(find.byTooltip('Düğün ayarları'));
   await tester.pumpAndSettle();
   expect(find.byType(EventSettingsView), findsOneWidget);
   return (events, codeRepo);
@@ -471,15 +475,22 @@ void main() {
       expect(find.byType(EventScreen), findsOneWidget);
     });
 
-    testWidgets('Arşivle çağrılır ve sayfa S05e döner', (tester) async {
+    testWidgets('Arşivle çağrılır ve sayfa S07ye döner', (tester) async {
       final (events, _) = await openSettings(tester);
       await tester.tap(find.text('Düğünü arşivle'));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Arşivle'));
       await tester.pumpAndSettle();
       expect(events.args['archive'], ['d1']);
-      expect(find.byType(EventScreen), findsNothing);
-      expect(find.byType(EventsScreen), findsOneWidget);
+      events.emitDoc(docOf(wedding(archived: true)));
+      await tester.pumpAndSettle();
+      expect(find.byType(EventSettingsView), findsNothing);
+      expect(find.byType(PlanView), findsOneWidget);
+      expect(
+        find.text('Bu düğün arşivlendi. Plan yalnız görüntülenebilir.'),
+        findsOneWidget,
+      );
+      expect(find.byType(EventsScreen), findsNothing);
     });
 
     testWidgets('onay 10 saniyede gelmezse de sayfa kapanır', (tester) async {
@@ -492,7 +503,8 @@ void main() {
       expect(find.byType(EventScreen), findsOneWidget);
       await tester.pump(const Duration(seconds: 1));
       await tester.pumpAndSettle();
-      expect(find.byType(EventScreen), findsNothing);
+      expect(find.byType(EventSettingsView), findsNothing);
+      expect(find.byType(PlanView), findsOneWidget);
     });
 
     testWidgets('hata olursa sayfa açık kalır, hata form kartında', (

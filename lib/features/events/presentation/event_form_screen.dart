@@ -12,16 +12,19 @@ import 'event_form_view_model.dart';
 import 'event_texts.dart';
 import 'widgets/event_widgets.dart';
 
-/// Önizleme kartı: alanlar değiştikçe güncellenir (P-4.9, P-4.10).
+/// Önizleme kartı: alanlar değiştikçe güncellenir (P-4.9, P-4.10). Kapak
+/// ışığı [eventId]'den seçilir (P-5.7).
 class EventPreview extends StatelessWidget {
   const EventPreview({
     super.key,
+    required this.eventId,
     required this.title,
     required this.dateKey,
     required this.city,
     required this.today,
   });
 
+  final String eventId;
   final String title;
   final String? dateKey;
   final String city;
@@ -41,6 +44,7 @@ class EventPreview extends StatelessWidget {
     return BannerCard(
       size: BannerSize.preview,
       season: seasonOf(dateKey ?? dateKeyOf(today)),
+      light: coverLightOf(eventId),
       title: name.isEmpty ? EventTexts.titlePlaceholder : name,
       titleMuted: name.isEmpty,
       dateLine: line,
@@ -70,6 +74,10 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   /// Tarih alanı klavyenin "sonraki" eylemiyle atlanır (P-4.9).
   final _dateFocus = FocusNode(skipTraversal: true);
   String? _dateKey;
+
+  /// Form açılınca bir kez alınır; önizlemenin ışığı ve oluşturulan düğünün
+  /// kimliğidir. Hata sonrası yeniden gönderimde de aynıdır (P-5.5).
+  late final String _eventId;
   bool _submitted = false;
   bool _closed = false;
 
@@ -78,6 +86,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
   @override
   void initState() {
     super.initState();
+    _eventId = _vm.newId();
     _vm.addListener(_onVm);
   }
 
@@ -139,7 +148,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
     if (uid == null) return;
     _vm.create(
       WeddingEvent(
-        id: _vm.newId(),
+        id: _eventId,
         ownerUid: uid,
         title: _title.text.trim(),
         dateKey: _dateKey!,
@@ -167,6 +176,7 @@ class _EventFormScreenState extends ConsumerState<EventFormScreen> {
           ),
           const SizedBox(height: 2),
           EventPreview(
+            eventId: _eventId,
             title: _title.text,
             dateKey: _dateKey,
             city: _city.text,

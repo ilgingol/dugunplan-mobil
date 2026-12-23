@@ -74,6 +74,52 @@ class _Colors {
   final Color f1;
   final List<Color> flowers;
   final Color arch;
+
+  /// P-5.7: ışığın alanları bu paletin üzerine yazılır (JS: pal(s, v)).
+  _Colors over(_Light o) => _Colors(
+    sky: o.sky,
+    sun: o.sun,
+    sunRadius: o.sunRadius,
+    sc: o.sc,
+    glow: o.glow,
+    far: o.far,
+    mid: o.mid,
+    near: o.near,
+    water: o.water,
+    f0: o.f0 ?? f0,
+    f1: o.f1 ?? f1,
+    flowers: flowers,
+    arch: arch,
+  );
+}
+
+/// P05-kapak.js V tablosundaki bir ışığın alanları; f0 ve f1 yalnız gecede.
+class _Light {
+  const _Light({
+    required this.sky,
+    required this.sun,
+    required this.sunRadius,
+    required this.sc,
+    required this.glow,
+    required this.far,
+    required this.mid,
+    required this.near,
+    required this.water,
+    this.f0,
+    this.f1,
+  });
+
+  final List<Color> sky;
+  final Offset sun;
+  final double sunRadius;
+  final Color sc;
+  final Color glow;
+  final Color far;
+  final Color mid;
+  final Color near;
+  final List<Color> water;
+  final Color? f0;
+  final Color? f1;
 }
 
 const _white = Color(0xFFFFFFFF);
@@ -140,6 +186,117 @@ const _palettes = {
     arch: Color(0xFF5C4A66),
   ),
 };
+
+/// P-5.7 sabah (JS: sabah) ve gece (JS: gece) ışıkları; akşamüstü P04
+/// paletinin kendisidir.
+const _lights = {
+  CoverLight.morning: {
+    Season.spring: _Light(
+      sky: [Color(0xFFBFD6E8), Color(0xFFE3EAF0), Color(0xFFFBF1E8)],
+      sun: Offset(170, 120),
+      sunRadius: 22,
+      sc: Color(0xFFFFFDF5),
+      glow: Color(0xFFFFFFFF),
+      far: Color(0xFFB9C3D6),
+      mid: Color(0xFFA9C49A),
+      near: Color(0xFF8FB27C),
+      water: [Color(0xFFD7E4EC), Color(0xFF9DB6C2)],
+    ),
+    Season.summer: _Light(
+      sky: [Color(0xFFA9CFE6), Color(0xFFDCEBF0), Color(0xFFFFF4DE)],
+      sun: Offset(180, 110),
+      sunRadius: 24,
+      sc: Color(0xFFFFFDF2),
+      glow: Color(0xFFFFF6DA),
+      far: Color(0xFFAFB7CF),
+      mid: Color(0xFF9C8494),
+      near: Color(0xFF86677A),
+      water: [Color(0xFFCFE2EA), Color(0xFF7E8FA6)],
+    ),
+    Season.autumn: _Light(
+      sky: [Color(0xFFC9D6E0), Color(0xFFECE6DC), Color(0xFFFBEBD3)],
+      sun: Offset(170, 120),
+      sunRadius: 22,
+      sc: Color(0xFFFFF9EC),
+      glow: Color(0xFFFFF0D6),
+      far: Color(0xFFB7B2B8),
+      mid: Color(0xFFA87455),
+      near: Color(0xFF8B5A3E),
+      water: [Color(0xFFD9DFE2), Color(0xFF8D8E95)],
+    ),
+    Season.winter: _Light(
+      sky: [Color(0xFFC3D7EA), Color(0xFFE4EDF5), Color(0xFFFAFBFD)],
+      sun: Offset(180, 118),
+      sunRadius: 22,
+      sc: Color(0xFFFFFFFF),
+      glow: Color(0xFFFFFFFF),
+      far: Color(0xFFC6CEE0),
+      mid: Color(0xFF93A0BC),
+      near: Color(0xFF7A87A6),
+      water: [Color(0xFFE1E9F2), Color(0xFF9AAAC2)],
+    ),
+  },
+  CoverLight.night: {
+    Season.spring: _Light(
+      sky: [Color(0xFF1E2340), Color(0xFF3A3A62), Color(0xFF6B5A7E)],
+      sun: Offset(440, 104),
+      sunRadius: 17,
+      sc: Color(0xFFF6F1E1),
+      glow: Color(0xFFB9B6E0),
+      far: Color(0xFF4A4766),
+      mid: Color(0xFF3E5240),
+      near: Color(0xFF344A37),
+      water: [Color(0xFF4A4870), Color(0xFF1E2240)],
+      f0: Color(0xFF2C3A28),
+      f1: Color(0xFF33452F),
+    ),
+    Season.summer: _Light(
+      sky: [Color(0xFF1B1E3A), Color(0xFF2F2F57), Color(0xFF5B4B72)],
+      sun: Offset(430, 100),
+      sunRadius: 17,
+      sc: Color(0xFFF5F0E0),
+      glow: Color(0xFFA9A4D6),
+      far: Color(0xFF46405E),
+      mid: Color(0xFF3B2E45),
+      near: Color(0xFF33263D),
+      water: [Color(0xFF3F3D66), Color(0xFF191B36)],
+      f0: Color(0xFF2A1622),
+      f1: Color(0xFF331C2A),
+    ),
+    Season.autumn: _Light(
+      sky: [Color(0xFF1F1C35), Color(0xFF3A2F4F), Color(0xFF6A4D5E)],
+      sun: Offset(420, 104),
+      sunRadius: 17,
+      sc: Color(0xFFF6EEDD),
+      glow: Color(0xFFB4A6CC),
+      far: Color(0xFF4C3F55),
+      mid: Color(0xFF3F2C2A),
+      near: Color(0xFF352420),
+      water: [Color(0xFF463C5E), Color(0xFF1D1A30)],
+      f0: Color(0xFF2A1612),
+      f1: Color(0xFF33201A),
+    ),
+    Season.winter: _Light(
+      sky: [Color(0xFF141A33), Color(0xFF26305A), Color(0xFF4E5A86)],
+      sun: Offset(430, 100),
+      sunRadius: 17,
+      sc: Color(0xFFF4F6FF),
+      glow: Color(0xFFA8B6E8),
+      far: Color(0xFF5A6488),
+      mid: Color(0xFF3E4870),
+      near: Color(0xFF343D62),
+      water: [Color(0xFF3B4774), Color(0xFF161C38)],
+      f0: Color(0xFFC9CFE6),
+      f1: Color(0xFFB7BEDA),
+    ),
+  },
+};
+
+_Colors _paletteOf(Season s, CoverLight light) {
+  final base = _palettes[s]!;
+  final o = _lights[light]?[s];
+  return o == null ? base : base.over(o);
+}
 
 Paint _fill(Color color, {double opacity = 1, double blur = 0}) {
   final paint = Paint()
@@ -428,12 +585,18 @@ void _particles(Canvas canvas, Season s, int si) {
   }
 }
 
-/// Bir mevsimin 600×400 birimlik kapağı; P04-kapak.js inner(s) ile aynı
-/// sırada (1–15) çizer.
-void paintCoverScene(Canvas canvas, Season s) {
-  final p = _palettes[s]!;
+/// Bir mevsimin 600×400 birimlik kapağı; P05-kapak.js inner(s, v) ile aynı
+/// sırada (1–15) çizer. evening P04 çiziminin kendisidir (P-5.7).
+void paintCoverScene(
+  Canvas canvas,
+  Season s, [
+  CoverLight light = CoverLight.evening,
+]) {
+  final night = light == CoverLight.night;
+  final p = _paletteOf(s, light);
   final si = s.index;
   final sx = p.sun.dx;
+  final sy = p.sun.dy;
   final sr = p.sunRadius;
   const plane = Rect.fromLTWH(0, 0, 600, 400);
 
@@ -462,9 +625,23 @@ void paintCoverScene(Canvas canvas, Season s) {
         const [0, .35, 1],
       ),
   );
+  if (night) {
+    final st = CoverRandom((si + 1) * 211 + 5);
+    for (var j = 0; j < 55; j++) {
+      final cx = _f1(st.next() * 600);
+      final cy = _f1(st.next() * 190);
+      final radius = _f1(0.6 + st.next() * 1.3);
+      final opacity = _fixed(0.45 + st.next() * 0.5, 2);
+      canvas.drawCircle(
+        Offset(cx, cy),
+        radius,
+        _fill(_white, opacity: opacity),
+      );
+    }
+  }
 
   // 2. Bulutlar (bulanıklık 7)
-  _group(canvas, s == Season.winter ? .55 : .45, () {
+  _group(canvas, night ? .14 : (s == Season.winter ? .55 : .45), () {
     final cloud = _fill(_white, blur: 7);
     _ellipse(canvas, 120, 90, 90, 14, cloud);
     _ellipse(canvas, 170, 104, 60, 10, cloud);
@@ -475,6 +652,12 @@ void paintCoverScene(Canvas canvas, Season s) {
   // 3. Güneş: bulanık hale ve disk
   canvas.drawCircle(p.sun, _f1(sr * 1.7), _fill(p.sc, opacity: .4, blur: 7));
   canvas.drawCircle(p.sun, sr, _fill(p.sc));
+  if (night) {
+    const spot = Color(0xFF000000);
+    canvas
+      ..drawCircle(Offset(sx - 5, sy - 4), 4, _fill(spot, opacity: .06))
+      ..drawCircle(Offset(sx + 6, sy + 5), 2.6, _fill(spot, opacity: .06));
+  }
 
   // 4. Uzak dağlar (bulanıklık 1,9); kışta karlı tepeler
   if (s == Season.winter) {
@@ -653,23 +836,40 @@ void paintCoverScene(Canvas canvas, Season s) {
       canvas.drawCircle(
         Offset(_f1(x), _f1(y)),
         radius,
-        _fill(p.flowers[j % 3], opacity: .85),
+        _fill(p.flowers[j % 3], opacity: night ? .45 : .85),
       );
     }
   }
 
   // 13. Kemer ve uçuşanlar
   _archFlowers(canvas, p, s);
-  _particles(canvas, s, si);
+  if (!(night && s == Season.summer)) _particles(canvas, s, si);
+  if (night) {
+    final centers = [
+      for (var j = 0; j <= 12; j++)
+        Offset(
+          _f1(520 - 36 * math.cos(math.pi * j / 12)),
+          _f1(286 - 36 * math.sin(math.pi * j / 12)),
+        ),
+    ];
+    final glow = _fill(const Color(0xFFFFE2A0), blur: 1.9);
+    for (final c in centers) {
+      canvas.drawCircle(c, 2.6, glow);
+    }
+    final bulb = _fill(const Color(0xFFFFF6DA));
+    for (final c in centers) {
+      canvas.drawCircle(c, 1.3, bulb);
+    }
+  }
 
   // 14. Doku: 600 nokta, sırayla beyaz ve siyah, opaklık 0,06
   final gr = CoverRandom((si + 1) * 131 + 7);
-  final light = _fill(_white, opacity: .06);
+  final pale = _fill(_white, opacity: .06);
   final dark = _fill(const Color(0xFF000000), opacity: .06);
   for (var j = 0; j < 600; j++) {
     final cx = _f1(gr.next() * 600);
     final cy = _f1(gr.next() * 400);
-    canvas.drawCircle(Offset(cx, cy), .8, j.isOdd ? dark : light);
+    canvas.drawCircle(Offset(cx, cy), .8, j.isOdd ? dark : pale);
   }
 
   // 15. Kenar kararması
@@ -698,38 +898,52 @@ void _fitWindow(Canvas canvas, Rect box, Rect window) {
     ..scale(scale);
 }
 
-/// Mevsim kapağı (P-4.7). Süstür; [CoverImage] anlamsal ağaçtan çıkarır.
+/// Mevsim kapağı (P-4.7, P-5.7). Süstür; [CoverImage] anlamsal ağaçtan
+/// çıkarır.
 class WeddingCover extends CustomPainter {
-  const WeddingCover({required this.season, required this.window});
+  const WeddingCover({
+    required this.season,
+    required this.window,
+    this.light = CoverLight.evening,
+  });
 
   final Season season;
   final CoverWindow window;
+  final CoverLight light;
 
   @override
   void paint(Canvas canvas, Size size) {
     canvas.save();
     _fitWindow(canvas, Offset.zero & size, window.rect);
-    paintCoverScene(canvas, season);
+    paintCoverScene(canvas, season, light);
     canvas.restore();
   }
 
   @override
   bool shouldRepaint(WeddingCover oldDelegate) =>
-      oldDelegate.season != season || oldDelegate.window != window;
+      oldDelegate.season != season ||
+      oldDelegate.window != window ||
+      oldDelegate.light != light;
 }
 
 /// Kapağı verilen kutuya çizer; anlamsal ağaçta yoktur.
 class CoverImage extends StatelessWidget {
-  const CoverImage({super.key, required this.season, required this.window});
+  const CoverImage({
+    super.key,
+    required this.season,
+    required this.window,
+    this.light = CoverLight.evening,
+  });
 
   final Season season;
   final CoverWindow window;
+  final CoverLight light;
 
   @override
   Widget build(BuildContext context) => ExcludeSemantics(
     child: RepaintBoundary(
       child: CustomPaint(
-        painter: WeddingCover(season: season, window: window),
+        painter: WeddingCover(season: season, window: window, light: light),
         child: const SizedBox.expand(),
       ),
     ),

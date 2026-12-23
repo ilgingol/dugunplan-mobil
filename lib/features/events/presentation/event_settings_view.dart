@@ -222,6 +222,7 @@ class _EventSettingsViewState extends ConsumerState<EventSettingsView> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           EventPreview(
+            eventId: event.id,
             title: _title.text,
             dateKey: event.dateKey,
             city: _city.text,

@@ -11,10 +11,18 @@ import '../features/account/data/firestore_profile_repository.dart';
 import '../features/account/domain/app_user.dart';
 import '../features/account/domain/auth_repository.dart';
 import '../features/account/domain/profile_repository.dart';
+import '../features/budget/data/firestore_budget_repository.dart';
+import '../features/budget/domain/budget_repository.dart';
 import '../features/events/data/firestore_event_repository.dart';
 import '../features/events/data/firestore_organizer_code_repository.dart';
 import '../features/events/domain/event_repository.dart';
 import '../features/events/domain/organizer_code_repository.dart';
+import '../features/guests/data/firestore_guest_repository.dart';
+import '../features/guests/domain/guest_repository.dart';
+import '../features/seating/data/firestore_table_repository.dart';
+import '../features/seating/domain/table_repository.dart';
+import '../features/tasks/data/firestore_task_repository.dart';
+import '../features/tasks/domain/task_repository.dart';
 import 'bootstrap.dart';
 
 /// P-3.5 oturum durumları.
@@ -278,6 +286,23 @@ final eventRepositoryProvider = Provider<EventRepository>(
 
 final organizerCodeRepositoryProvider = Provider<OrganizerCodeRepository>(
   (ref) => FirestoreOrganizerCodeRepository(FirebaseFirestore.instance),
+);
+
+/// P-5.4 planlama okuma depoları; testler sahteleriyle değiştirir.
+final budgetRepositoryProvider = Provider<BudgetRepository>(
+  (ref) => FirestoreBudgetRepository(FirebaseFirestore.instance),
+);
+
+final guestRepositoryProvider = Provider<GuestRepository>(
+  (ref) => FirestoreGuestRepository(FirebaseFirestore.instance),
+);
+
+final tableRepositoryProvider = Provider<TableRepository>(
+  (ref) => FirestoreTableRepository(FirebaseFirestore.instance),
+);
+
+final taskRepositoryProvider = Provider<TaskRepository>(
+  (ref) => FirestoreTaskRepository(FirebaseFirestore.instance),
 );
 
 /// Şimdiki zaman; testler sabit saat verir.

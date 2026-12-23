@@ -15,7 +15,7 @@ import '../features/events/presentation/organizer_panel_screen.dart';
 import 'app.dart';
 import 'session.dart';
 
-/// P-3.5 ve P-4.6 yolları.
+/// P-3.5, P-4.6 ve P-5.5 yolları.
 abstract final class Paths {
   static const opening = '/';
   static const login = '/giris';
@@ -28,6 +28,7 @@ abstract final class Paths {
   static const organizer = '/organizator';
 
   static String event(String id) => '$events/$id';
+  static String eventSettings(String id) => '$events/$id/ayarlar';
   static String organizerEvent(String id) => '$organizer/$id';
 }
 
@@ -45,6 +46,16 @@ bool _isDetail(String location, String base) {
   return id.isNotEmpty && !id.contains('/');
 }
 
+/// [location] "/dugunler/:id/ayarlar" desenine uyuyor mu (P-5.5).
+bool _isSettings(String location) {
+  const suffix = '/ayarlar';
+  if (!location.endsWith(suffix)) return false;
+  return _isDetail(
+    location.substring(0, location.length - suffix.length),
+    Paths.events,
+  );
+}
+
 /// P-3.5 tablosu; active satırı P-4.6'da role göre ayrılır. Konum izinliyse
 /// null, değilse hedef yol. role null ise vendor ve admin satırı uygulanır.
 String? redirectFor(
@@ -58,7 +69,8 @@ String? redirectFor(
       UserRole.couple =>
         location == Paths.events ||
             location == Paths.profile ||
-            _isDetail(location, Paths.events),
+            _isDetail(location, Paths.events) ||
+            _isSettings(location),
       UserRole.organizer =>
         location == Paths.organizer ||
             location == Paths.profile ||
@@ -206,6 +218,19 @@ class AppRouter {
           context,
           state,
           EventScreen(eventId: state.pathParameters['id']!, owner: true),
+        ),
+      ),
+      // Üst düzey rota; S07'deki dişliden push ile açılır (P-5.5).
+      GoRoute(
+        path: '${Paths.events}/:id/ayarlar',
+        pageBuilder: (context, state) => _pushed(
+          context,
+          state,
+          EventScreen(
+            eventId: state.pathParameters['id']!,
+            owner: true,
+            settings: true,
+          ),
         ),
       ),
       GoRoute(

@@ -73,9 +73,14 @@ class FakeEventRepository implements EventRepository {
   EventListSnapshot? assigned;
   final Map<String, EventSnapshot> docs;
 
-  final lists = <String, StreamController<EventListSnapshot>>{};
-  final singles = <String, StreamController<EventSnapshot>>{};
+  /// Her anahtarın açık aboneleri (P-5.10): aynı belge iki sayfada
+  /// dinlenebilir; emit ve fail bütün açık abonelere gider.
+  final lists = <String, List<StreamController<EventListSnapshot>>>{};
+  final singles = <String, List<StreamController<EventSnapshot>>>{};
   final watched = <String>[];
+
+  /// Her anahtar için iptal sayısı.
+  final cancels = <String, int>{};
   final calls = <String>[];
   final args = <String, List<Object?>>{};
   final errors = <String, EventException>{};
@@ -85,7 +90,7 @@ class FakeEventRepository implements EventRepository {
   int count(String name) => calls.where((c) => c == name).length;
 
   Stream<T> _stream<T>(
-    Map<String, StreamController<T>> store,
+    Map<String, List<StreamController<T>>> store,
     String key,
     T? initial,
   ) {
@@ -95,28 +100,46 @@ class FakeEventRepository implements EventRepository {
       onListen: () {
         if (initial != null) controller.add(initial);
       },
+      onCancel: () {
+        store[key]?.remove(controller);
+        cancels[key] = (cancels[key] ?? 0) + 1;
+      },
     );
-    store[key] = controller;
+    (store[key] ??= []).add(controller);
     return controller.stream;
   }
 
+  static void _each<T>(
+    Map<String, List<StreamController<T>>> store,
+    String key,
+    void Function(StreamController<T> c) action,
+  ) {
+    // Hiç dinlenmemiş anahtar P04'teki gibi hata verir; iptal edilmiş
+    // abonelere gönderilen görüntü kaybolur.
+    final open = store[key];
+    if (open == null) throw StateError('$key dinlenmedi');
+    for (final c in [...open]) {
+      action(c);
+    }
+  }
+
   void emitOwned(EventListSnapshot s, {String uid = 'u1'}) =>
-      lists['owned:$uid']!.add(s);
+      _each(lists, 'owned:$uid', (c) => c.add(s));
 
   void emitAssigned(EventListSnapshot s, {String uid = 'u1'}) =>
-      lists['assigned:$uid']!.add(s);
+      _each(lists, 'assigned:$uid', (c) => c.add(s));
 
   void emitDoc(EventSnapshot s, {String id = 'd1'}) =>
-      singles['event:$id']!.add(s);
+      _each(singles, 'event:$id', (c) => c.add(s));
 
   void failOwned(EventException e, {String uid = 'u1'}) =>
-      lists['owned:$uid']!.addError(e);
+      _each(lists, 'owned:$uid', (c) => c.addError(e));
 
   void failAssigned(EventException e, {String uid = 'u1'}) =>
-      lists['assigned:$uid']!.addError(e);
+      _each(lists, 'assigned:$uid', (c) => c.addError(e));
 
   void failDoc(EventException e, {String id = 'd1'}) =>
-      singles['event:$id']!.addError(e);
+      _each(singles, 'event:$id', (c) => c.addError(e));
 
   @override
   Stream<EventListSnapshot> watchOwned(String uid) =>

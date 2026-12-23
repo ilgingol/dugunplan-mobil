@@ -7,7 +7,6 @@ abstract final class EventTexts {
   static const organizerPanel = 'Organizatör paneli';
   static const newEvent = 'Yeni düğün';
   static const settings = 'Düğün ayarları';
-  static const info = 'Düğün bilgileri';
   static const createEvent = 'Düğün oluştur';
   static const emptyTitle = 'İlk düğününü oluştur';
   static const emptyText = 'Başlığı, tarihi ve şehri girerek planlamaya başla.';
@@ -70,9 +69,6 @@ abstract final class EventTexts {
   static const newCodeText =
       'Eski kod artık çalışmaz. Seni daha önce ekleyen çiftlerin düğünleri listende kalır.';
   static const preparing = 'Hazırlanıyor';
-  static const archivedNote = 'Bu düğün arşivlendi. Bilgileri değiştirilemez.';
-  static const infoNote =
-      'Düğün bilgilerini yalnız çift değiştirebilir. Planlama ekranları sonraki aşamalarda eklenecek.';
   static const profile = 'Profil';
 
   static String archived(int n) => 'Arşivlenen düğünler ($n)';

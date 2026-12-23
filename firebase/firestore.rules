@@ -4,8 +4,10 @@ rules_version = '2';
 // P02: users koleksiyonu (P-2.7, P-2.10).
 // P04: events ve organizer_codes (P-4.3). Çift düğününü oluşturur, düzenler,
 // arşivler ve organizatörünü onun güncel koduyla atar; organizatör atandığı
-// düğünü yalnız okur. Açıkça izin verilmeyen her yol kapalıdır. Diğer 13
-// koleksiyonun kuralları kendi modülünde eklenir.
+// düğünü yalnız okur. Açıkça izin verilmeyen her yol kapalıdır.
+// P05: budgets, expenses, guests, rsvps, tables ve tasks için sahibin ve
+// atanmış organizatörün okuması (P-5.2). Yazma kuralları P06–P09'da eklenir.
+// Diğer 7 koleksiyonun kuralları kendi modülünde eklenir.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -205,6 +207,55 @@ service cloud.firestore {
         && request.resource.data.displayName == myProfile().displayName;
 
       allow delete: if activeProfile() && resource.data.uid == request.auth.uid;
+    }
+
+    // --- P05 (P-5.2) ---
+
+    function eventPath(eventId) {
+      return /databases/$(database)/documents/events/$(eventId);
+    }
+
+    // Düğünün sahibi ya da atanmış organizatörü; arşivli düğün de okunur.
+    function canReadEvent(eventId) {
+      return activeProfile()
+        && exists(eventPath(eventId))
+        && (get(eventPath(eventId)).data.ownerUid == request.auth.uid
+          || (get(eventPath(eventId)).data.get('organizerUid', null) == request.auth.uid
+            && myRole() == 'organizer'));
+    }
+
+    // Belge kimliği düğün kimliğidir; kural yol değişkenine baktığı için belge
+    // yokken de okunur ve "belge yok" döner.
+    match /budgets/{eventId} {
+      allow get: if canReadEvent(eventId);
+      allow list, create, update, delete: if false;
+    }
+
+    // Liste sorguları where('eventId', '==', X) ile yapılır. Olmayan belgeye
+    // get okuması resource boş olduğu için reddedilir.
+    match /expenses/{id} {
+      allow get, list: if canReadEvent(resource.data.eventId);
+      allow create, update, delete: if false;
+    }
+
+    match /guests/{id} {
+      allow get, list: if canReadEvent(resource.data.eventId);
+      allow create, update, delete: if false;
+    }
+
+    match /rsvps/{id} {
+      allow get, list: if canReadEvent(resource.data.eventId);
+      allow create, update, delete: if false;
+    }
+
+    match /tables/{id} {
+      allow get, list: if canReadEvent(resource.data.eventId);
+      allow create, update, delete: if false;
+    }
+
+    match /tasks/{id} {
+      allow get, list: if canReadEvent(resource.data.eventId);
+      allow create, update, delete: if false;
     }
 
     // Diğer her yol kapalı.

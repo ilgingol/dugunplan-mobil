@@ -1,14 +1,16 @@
+import 'package:dugunplan/app/router.dart';
 import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/presentation/widgets/motion.dart';
 import 'package:dugunplan/features/events/domain/event_repository.dart';
-import 'package:dugunplan/features/events/presentation/event_info_view.dart';
 import 'package:dugunplan/features/events/presentation/event_screen.dart';
 import 'package:dugunplan/features/events/presentation/event_settings_view.dart';
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
 import 'package:dugunplan/features/events/presentation/organizer_panel_screen.dart';
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
+import 'package:dugunplan/features/plan/presentation/plan_view.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 
 import '../account/fakes.dart';
 import 'fakes.dart';
@@ -17,10 +19,13 @@ import 'router_test.dart' show stack;
 final _event = wedding();
 
 /// Listeden düğün sayfasını açar; belge akışına bir şey gönderilmez.
+/// [settings] true ise kart yerine ayarlar yolu yönlendiriciyle push edilir
+/// ve belge gelmeden ayarlar sayfası açılır (P-5.10).
 Future<FakeEventRepository> openEventPage(
   WidgetTester tester, {
   UserRole role = UserRole.couple,
   EventSnapshot? initial,
+  bool settings = false,
 }) async {
   final event = role == UserRole.couple ? _event : wedding(owner: 'c1');
   final events = FakeEventRepository(
@@ -34,7 +39,12 @@ Future<FakeEventRepository> openEventPage(
     profiles: FakeProfileRepository()..initial = snap(appUser(role: role)),
     events: events,
   );
-  await tester.tap(find.text('Ayşe ile Mert'));
+  if (settings) {
+    GoRouter.of(tester.element(find.byType(EventsScreen)))
+        .push(Paths.eventSettings('d1'));
+  } else {
+    await tester.tap(find.text('Ayşe ile Mert'));
+  }
   await tester.pumpAndSettle();
   expect(find.byType(EventScreen), findsOneWidget);
   return events;
@@ -57,22 +67,31 @@ extension<T> on T {
 void main() {
   testWidgets('AC-4.6 belge gelene kadar yer tutucu ve başlık', (tester) async {
     await openEventPage(tester);
+    expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
+    expect(find.byType(SkeletonBox), findsOneWidget);
+    expect(tester.getSize(find.byType(SkeletonBox)).height, 200);
+  });
+
+  testWidgets('AC-5.5 ayarlar yolunda belge gelene kadar yer tutucu', (
+    tester,
+  ) async {
+    await openEventPage(tester, settings: true);
     expect(find.widgetWithText(AppBar, 'Düğün ayarları'), findsOneWidget);
     expect(find.byType(SkeletonBox), findsOneWidget);
     expect(tester.getSize(find.byType(SkeletonBox)).height, 160);
   });
 
-  testWidgets('AC-4.6 organizatörde yer tutucu başlığı Düğün bilgileri', (
+  testWidgets('AC-4.6 organizatörde yer tutucu başlığı Plan özeti', (
     tester,
   ) async {
     await openEventPage(tester, role: UserRole.organizer);
-    expect(find.widgetWithText(AppBar, 'Düğün bilgileri'), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
   });
 
   testWidgets('AC-4.6 ilk belgeye göre görünüm; animasyon tekrar başlamaz', (
     tester,
   ) async {
-    final events = await openEventPage(tester);
+    final events = await openEventPage(tester, settings: true);
     expect(riseValue(tester), 1);
     events.emitDoc(docOf(_event));
     await tester.pump();
@@ -84,27 +103,29 @@ void main() {
     events.emitDoc(docOf(_event.copyWith(archived: true)));
     await tester.pumpAndSettle();
     expect(find.byType(EventSettingsView), findsOneWidget);
-    expect(find.byType(EventInfoView), findsNothing);
+    expect(find.byType(PlanView), findsNothing);
   });
 
-  testWidgets('AC-4.6 arşivli düğün çifte bilgiler görünümüyle açılır', (
+  testWidgets('AC-5.5 ayarlar yolunda ilk belge arşivliyse S07 açılır', (
     tester,
   ) async {
-    final events = await openEventPage(tester);
+    final events = await openEventPage(tester, settings: true);
+    events.docs['d1'] = docOf(_event.copyWith(archived: true));
     events.emitDoc(docOf(_event.copyWith(archived: true)));
     await tester.pumpAndSettle();
-    expect(find.byType(EventInfoView), findsOneWidget);
-    expect(find.widgetWithText(AppBar, 'Düğün bilgileri'), findsOneWidget);
+    expect(find.byType(EventSettingsView), findsNothing);
+    expect(find.byType(PlanView), findsOneWidget);
+    expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
+    expect(stack(tester), ['/dugunler', '/dugunler/d1']);
   });
 
-  testWidgets('AC-4.6 organizatör her zaman bilgiler görünümünü görür', (
-    tester,
-  ) async {
+  testWidgets('AC-5.5 organizatör S07yi dişlisiz görür', (tester) async {
     final events = await openEventPage(tester, role: UserRole.organizer);
     events.emitDoc(docOf(wedding(owner: 'c1')));
     await tester.pumpAndSettle();
-    expect(find.byType(EventInfoView), findsOneWidget);
+    expect(find.byType(PlanView), findsOneWidget);
     expect(find.byType(EventSettingsView), findsNothing);
+    expect(find.byIcon(Icons.settings_outlined), findsNothing);
   });
 
   testWidgets('AC-4.6 önbellekten gelen belge süre kuralı olmadan görünür', (
@@ -113,7 +134,8 @@ void main() {
     final events = await openEventPage(tester);
     events.emitDoc(docOf(_event, cache: true, pending: true));
     await tester.pumpAndSettle();
-    expect(find.byType(EventSettingsView), findsOneWidget);
+    expect(find.byType(PlanView), findsOneWidget);
+    expect(find.byType(EventHeroCard), findsOneWidget);
     await tester.pump(const Duration(seconds: 11));
     await tester.pumpAndSettle();
     expect(find.byType(EventScreen), findsOneWidget);
@@ -180,7 +202,7 @@ void main() {
         await tester.tap(find.widgetWithText(FilledButton, 'Tekrar dene'));
         await tester.pumpAndSettle();
         expect(events.watched.where((w) => w == 'event:d1'), hasLength(2));
-        expect(find.byType(EventSettingsView), findsOneWidget);
+        expect(find.byType(PlanView), findsOneWidget);
       },
     );
   }

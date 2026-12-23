@@ -123,9 +123,13 @@ class BannerCard extends StatelessWidget {
     this.size = BannerSize.hero,
     this.onTap,
     this.semanticsLabel,
+    this.light = CoverLight.evening,
   });
 
   final Season season;
+
+  /// Kapak ışığı (P-5.7).
+  final CoverLight light;
   final String title;
   final bool titleMuted;
 
@@ -159,7 +163,11 @@ class BannerCard extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  CoverImage(season: season, window: CoverWindow.banner),
+                  CoverImage(
+                    season: season,
+                    window: CoverWindow.banner,
+                    light: light,
+                  ),
                   if (label != null)
                     Positioned(
                       left: 10,
@@ -241,19 +249,20 @@ class BannerCard extends StatelessWidget {
   }
 }
 
-/// Liste için büyük kart (P-4.8).
+/// Liste ve S07 için büyük kart (P-4.8, P-5.6). Işık düğünün kimliğinden
+/// seçilir; [onTap] null ise kart dokunulamaz ve düğme olarak okunmaz.
 class EventHeroCard extends StatelessWidget {
   const EventHeroCard({
     super.key,
     required this.item,
     required this.today,
-    required this.onTap,
+    this.onTap,
     this.showOrganizer = true,
   });
 
   final EventItem item;
   final DateTime today;
-  final VoidCallback onTap;
+  final VoidCallback? onTap;
   final bool showOrganizer;
 
   @override
@@ -270,6 +279,7 @@ class EventHeroCard extends StatelessWidget {
         : null;
     return BannerCard(
       season: seasonOf(event.dateKey),
+      light: coverLightOf(event.id),
       title: event.title,
       dateLine: '${formatLongDate(event.dateKey)} · ${event.city}',
       days: days,
@@ -337,6 +347,7 @@ class EventCard extends StatelessWidget {
                     child: CoverImage(
                       season: seasonOf(event.dateKey),
                       window: CoverWindow.thumb,
+                      light: coverLightOf(event.id),
                     ),
                   ),
                 ),

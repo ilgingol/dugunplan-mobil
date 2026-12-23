@@ -7,11 +7,13 @@ import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/domain/auth_repository.dart';
 import 'package:dugunplan/features/account/domain/profile_repository.dart';
 import 'package:dugunplan/features/account/presentation/widgets/account_widgets.dart';
+import 'package:dugunplan/features/plan/presentation/plan_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import '../events/fakes.dart';
+import '../plan/fakes.dart';
 
 /// P-3.12: sahte depolar yalnız testlerde bulunur; Firebase'e bağlanmaz.
 
@@ -201,6 +203,11 @@ Future<FirebaseBootstrap> pumpApp(
   FakeProfileRepository? profiles,
   FakeEventRepository? events,
   FakeOrganizerCodeRepository? codes,
+  FakeBudgetRepository? budgets,
+  FakeGuestRepository? guests,
+  FakeTableRepository? tables,
+  FakeTaskRepository? tasks,
+  Map<PlanSection, PlanOpener>? links,
   DateTime Function()? now,
   Size size = const Size(412, 915),
   double textScale = 1,
@@ -234,6 +241,18 @@ Future<FirebaseBootstrap> pumpApp(
           events ?? FakeEventRepository(),
         ),
         organizerCodeRepositoryProvider.overrideWithValue(codeRepository),
+        // P-5.10: verilmezse sunucudan gelmiş boş veriler ve boş harita.
+        budgetRepositoryProvider.overrideWithValue(
+          budgets ?? FakeBudgetRepository(),
+        ),
+        guestRepositoryProvider.overrideWithValue(
+          guests ?? FakeGuestRepository(),
+        ),
+        tableRepositoryProvider.overrideWithValue(
+          tables ?? FakeTableRepository(),
+        ),
+        taskRepositoryProvider.overrideWithValue(tasks ?? FakeTaskRepository()),
+        planLinksProvider.overrideWithValue(links ?? const {}),
         nowProvider.overrideWithValue(now ?? fixedNow),
         shareTextProvider.overrideWithValue((text) async {
           codeRepository.shared.add(text);

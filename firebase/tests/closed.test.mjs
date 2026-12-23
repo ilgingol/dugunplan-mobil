@@ -1,16 +1,12 @@
-// AC-2.7, AC-4.3: users, events ve organizer_codes dışındaki 13 koleksiyon tamamen kapalıdır.
+// AC-2.7, AC-4.3, AC-5.2: users, events, organizer_codes ve altı planlama
+// koleksiyonu dışındaki 7 koleksiyon tamamen kapalıdır. Planlama
+// koleksiyonlarında yazmanın kapalı olduğu plan.test.mjs'tedir.
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { assertFails } from '@firebase/rules-unit-testing';
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 import { anonymousDb, couple, createEnvironment, seed, verifiedDb } from './helpers.mjs';
 
 const closed = [
-  'budgets',
-  'expenses',
-  'guests',
-  'rsvps',
-  'tables',
-  'tasks',
   'vendors',
   'venues',
   'vendor_services',
@@ -36,8 +32,8 @@ after(async () => {
 });
 
 describe('AC-2.7 kapalı koleksiyonlar', () => {
-  test('13 koleksiyon tanımlıdır', () => {
-    if (closed.length !== 13) throw new Error(`beklenen 13, bulunan ${closed.length}`);
+  test('7 koleksiyon tanımlıdır', () => {
+    if (closed.length !== 7) throw new Error(`beklenen 7, bulunan ${closed.length}`);
   });
 
   for (const name of closed) {

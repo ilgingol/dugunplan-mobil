@@ -24,6 +24,16 @@ abstract final class Palette {
   static const success = Color(0xff3b6d11);
   static const skeleton = Color(0xfff1ebe9);
   static const lockedLine = Color(0xffd9cfd2);
+
+  // P-5.6
+  static const softIcon = Color(0xffb9aeb2);
+  static const soonBox = Color(0xffefeaec);
+  static const nextLine = Color(0xffe6d3b3);
+  static const nextTint = Color(0xfffffbf4);
+  static const dueText = Color(0xff8a5a1e);
+  static const lateLine = Color(0xffebc9c9);
+  static const lateTint = Color(0xfffff7f7);
+  static const declined = Color(0xffc98a8a);
 }
 
 ThemeData buildTheme() {

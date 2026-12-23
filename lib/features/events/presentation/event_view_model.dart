@@ -5,38 +5,41 @@ import 'package:flutter/foundation.dart';
 import '../domain/event_repository.dart';
 import 'event_texts.dart';
 
-enum EventView { settings, info }
-
-/// Düğün sayfasının belge durumu (P-4.6).
+/// Düğün sayfasının belge durumu (P-4.6, P-5.5).
 ///
-/// Görünüm ilk belgeye göre bir kez seçilir. Önbellekten gelen belge hemen
-/// gösterilir. permission-denied, sunucudan "belge yok" veya 10 saniyede
-/// belge gelmemesi [closed] yapar; network ve unknown hata görünümü verir.
+/// Önbellekten gelen belge hemen gösterilir. permission-denied, sunucudan
+/// "belge yok" veya 10 saniyede belge gelmemesi [closed] yapar; network ve
+/// unknown hata görünümü verir. Ayarlar sayfasında ilk belge arşivliyse
+/// [toPlan] olur ve sayfa S07'ye döner.
 class EventViewModel extends ChangeNotifier {
   EventViewModel(
     this._watch, {
-    required this.owner,
+    this.settings = false,
     this.timeout = const Duration(seconds: 10),
   }) {
     _subscribe();
   }
 
   final Stream<EventSnapshot> Function() _watch;
-  final bool owner;
+
+  /// /dugunler/:id/ayarlar ise true.
+  final bool settings;
   final Duration timeout;
 
   EventItem? _item;
-  EventView? _view;
   EventFailure? _failure;
   bool _closed = false;
+  bool _toPlan = false;
   StreamSubscription<EventSnapshot>? _sub;
   Timer? _timer;
   bool _disposed = false;
 
   EventItem? get item => _item;
-  EventView? get view => _view;
   EventFailure? get failure => _failure;
   bool get closed => _closed;
+
+  /// Ayarlar sayfası açılırken düğün zaten arşivliydi.
+  bool get toPlan => _toPlan;
 
   void _notify() {
     if (!_disposed) notifyListeners();
@@ -58,9 +61,11 @@ class EventViewModel extends ChangeNotifier {
       return;
     }
     _timer?.cancel();
-    _view ??= owner && !item.event.archived
-        ? EventView.settings
-        : EventView.info;
+    if (settings && _item == null && item.event.archived) {
+      _toPlan = true;
+      _sub?.cancel();
+      _sub = null;
+    }
     _item = item;
     _failure = null;
     _notify();
