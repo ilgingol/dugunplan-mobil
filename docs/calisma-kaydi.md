@@ -410,3 +410,88 @@ Kullanıcının isteğiyle aynı ajana düzeltilmiş plan bir kez daha inceletti
   Hepsi plana işlendi. P03 testlerinde değişecek satırlar ajanın bildirdiği numaralarla dosyalardan doğrulandı: account_status_test 46 ve 68, motion_test 95, layout_test 50, router_test 83.
 
 Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p04-sonuc"></a>
+
+## 23.12.2026 · P04 uygulama sonuçları
+
+Plan 7f84496 ile koddan önce kaydedildi. Kod kayıtları: 432d21b (P-4.1–P-4.12) ve 4e0eedf (P-4.13 telefon denemesinde bulunan düzeltme). Hiçbir kayıt uzak depoya gönderilmedi.
+
+### Bağımlılık ve gerekçesi
+
+| Paket | Sürüm | Gerekçe |
+| --- | --- | --- |
+| share_plus | 13.3.1 | Organizatör kodunu Android paylaşım penceresiyle göndermek (P-4.1) |
+
+`flutter pub add share_plus` sürümü pub.dev'den çözdü. Paket url_launcher, path_provider ve win32 aileleri gibi geçişli bağımlılıklar getirdi; hepsi pubspec.lock'ta. Eklentinin en düşük Android sürümü 21, uygulamanınki flutter.minSdkVersion olduğu için Android ayarları değişmedi.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler önceki aşamalardaki gibi ASCII yollu geçici kopyada çalıştırıldı; biçimlenen dosyalar projeye geri kopyalandı ve iki kopya karşılaştırıldı.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Son çalıştırmada yalnız yeni kesik çizgi testinin biçimi değişti; projeye geri alındı |
+| `flutter analyze` | Sorun yok (firebase/node_modules varken de) |
+| `flutter test` | 821/821 geçti (P03 sonunda 559). P03 testlerinde yalnız P-4.12'de sayılan satırlar değişti |
+| `npm test` (firebase/) | 101/101 kural testi geçti (P03'te 53) |
+| `flutter test test/events/cover_test.dart --update-goldens` | Dört mevsimin altın görüntüsü üretildi (test/goldens/cover_*.png) |
+| `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` | Başarılı (Gradle 245,6 sn); apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı. APK 4e0eedf'ten önce derlendi |
+
+Kapaklar: test/goldens'teki dört görüntü, P04-kapak.js'in Edge'de çizdiği görüntülerle yan yana karşılaştırıldı. Biçim, renk ve yerleşim aynı. Farklar planda kabul edilen ikisi: bulanıklık şekil başına uygulanıyor ve filtre bölgesi yok. Ekran testleriyle çizilen S05, S06, S21 ve düğün bilgileri görüntüleri de taslakla karşılaştırıldı ve düzen aynı bulundu (test yazı tipi yüzünden orta kalınlıktaki metinler kutu olarak çiziliyor). Kilitli tarih kutusunun kesik çizgisi bu görüntülerde de yoktu, ama bu karşılaştırmada fark edilmedi; telefonda bulundu.
+
+### Uygulama sırasındaki yorumlar
+
+- S06 düğün ayarları formunda alan hataları ilk gönderimden sonra değil, alana yazılınca gösteriliyor (AutovalidateMode.onUserInteraction). Kaydet geçersiz değerde devre dışı olduğu için ayarlarda "ilk gönderim" hiç olmuyor; yeni düğün formunda kural planda yazdığı gibi ilk gönderimden sonradır.
+- Testlerde sahte depoların akışları olayları bir sonraki mikro görevde ilettiği için ekran testleri veriden sonra birkaç kare bekleyerek denetler.
+
+### Samsung A32 (SM-A325F), emülatöre bağlı
+
+Kullanıcı izniyle APK önceki sürümün üzerine kuruldu (aynı imza, kaldırma gerekmedi). Auth ve Firestore emülatörleri bilgisayarda başlatıldı, telefon `adb reverse` ile bağlandı. Proje kimliği yalnız komut satırında kullanıldı, bu kayda yazılmadı.
+
+- Açılışta telefonda P-3.14'teki canlı hesap oturumu açık geldi. Emülatörde o hesabın profili olmadığı için "Profilini tamamla" görünümü açıldı. Profil oluşturulmadan çıkış yapıldı. Ad içeren bu ekran görüntüsü saklanmadı.
+- İki deneme hesabı uygulamadan kaydedildi ve yalnız emülatörde oluştu: cift@ornek.com (Deniz Arslan, yalnız çift) ve organizator@ornek.com (Selin Kaya, organizatör talebiyle). `adb shell input text` Türkçe harf yazamadığı için adlar, başlıklar ve şehirler Türkçe harfsiz seçildi. Doğrulama bağlantıları emülatörün oobCodes yanıtından açıldı. Şifre bu kayda yazılmadı.
+- Organizatör hesabı önce çift olarak açıldı ve S05'i gördü. P-3.13'teki REST biçimiyle users belgesine yalnız role=organizer yazıldı ve requestedRole silindi. Uygulama dokunulmadan S21'e geçti ve kodu kendiliğinden oluşturdu.
+- Girişlerde Samsung Pass şifreyi kaydetmeyi önerdi; "İptal" seçildi, ayar değiştirilmedi.
+- Girişler ve dokunuşlar bilgisayardan `adb shell input` ile yapıldı; sonuçlar ekran görüntüleriyle ve emülatördeki belgelerle denetlendi.
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. S05 boş → Düğün oluştur → başlık, gün, şehir | Geçti. Önizleme yazdıkça güncellendi. "Deniz ile Can", 12 Haziran 2027, Antalya ile S05'te yaz kapaklı büyük kart ve 171 gün kaldı göründü. events belgesi organizatör alanları olmadan yazıldı |
+| 2. Geçmiş gün | Geçti. 1–22 Aralık soluk; 22 ve 14'e dokununca seçim değişmedi |
+| 3. S21 boş, kod, Kopyala | Geçti. Kod (QQB9-NA7T) kendiliğinden oluştu. Kopyala'dan sonra düğmede onay simgesi ve "Kopyalandı" göründü, 2 saniye sonra eski hâline döndü. Panonun içeriği telefonda okunmadı; widget testinde denetlenir |
+| 4. Paylaş | Geçti. Android paylaşım penceresi "DüğünPlan organizatör kodum: QQB9-NA7T" metniyle açıldı ve geri tuşuyla, hiçbir uygulamaya gönderilmeden kapatıldı. Pencerede kişiler göründüğü için ekran görüntüsü silindi |
+| 5. Kod küçük harfle ve tiresiz | Geçti. "qqb9na7t" alanda "QQB9NA7T" oldu, "Selin Kaya · Organizatör" satırı çıktı. Ekleyince "Organizatör eklendi." ve belgede üç organizatör alanı; S05'te "Organizatör: Selin Kaya" |
+| 6. S21'de düğün | Geçti. "Merhaba, Selin" ve "1 düğün sana atandı. En yakını 171 gün sonra."; karta dokununca salt okunur Düğün bilgileri açıldı |
+| 7. Yeni kod al, eski kod | Geçti. İletişim kutusundan sonra yeni kod (QGEE-SY98) geldi, eski kod organizer_codes'tan silindi. Çift eski kodu yazınca "Bu kod etkin bir organizatöre ait değil. Kodu kontrol et." çıktı. Çiftin kod yazabilmesi için düğünde organizatör olmaması gerektiğinden 8. senaryodan sonra yapıldı |
+| 8. Çift organizatörü kaldırır | Tek telefonla şöyle denendi: organizatörün S21'i açıkken çiftin kaldırma işlemi bilgisayardan, çiftin kendi kimlik jetonuyla Firestore emülatörüne gönderildi; istek güvenlik kurallarından geçti ve S21 dokunulmadan boş duruma döndü. Kaldırma düğmesi ayrıca uygulamada çift hesabıyla denendi: "Organizatör kaldırıldı.", kod alanı boş ve belgede üç alan silindi |
+| 9. Başlık değiştirme | Geçti. "Deniz ve Can" yazılınca önizleme güncellendi, Kaydet'ten sonra "Değişiklikler kaydedildi."; belgede başlık değişti |
+| 10. Bağlantı kesikken düğün | İlk denemede `adb reverse --remove-all` açık bağlantıyı kesmedi; düğün hemen emülatöre ulaştı ve etiket çıkmadı. Yönlendirme kaldırılmışken uygulama kapatılıp yeniden açıldı (önbellekten açıldı) ve "Ece ile Arda" oluşturuldu: 10 saniye "Oluşturuluyor", ardından S05'te büyük kartta "Sunucuya gönderilmeyi bekliyor"; belge emülatörde yoktu. Yönlendirme yeniden kurulunca belge 22 saniye içinde emülatöre ulaştı ve etiket kalktı. Uçak modu ve emülatör bayraksız APK kullanılmadı |
+| 11. Arşivle | Geçti. "Düğünü arşivle?" kutusunda Arşivle'den sonra S05'e dönüldü ve "Arşivlenen düğünler (1)" göründü; açılınca kart soluk, dokununca "Bu düğün arşivlendi. Bilgileri değiştirilemez." notlu Düğün bilgileri açıldı |
+| 12. Animasyonları kaldır | Kullanıcı denediğini ve onayladığını bildirdi (asistan gözlemlemedi). Aynı davranış motion_test'te de doğrulanır |
+
+### Telefon denemesinde bulunan ve düzeltilen hata
+
+- Düğün ayarlarındaki kilitli tarih kutusunun kesik çizgili kenarı görünmüyordu. Çizgi kutunun beyaz zemininin altında çiziliyordu ve beyaz kart üstünde kutunun sınırı kayboluyordu. Otomatik testler kutunun varlığını ve boyunu denetliyordu, görünüşünü denetlemiyordu. Çizgi artık zeminin üstünde çiziliyor ve kenardaki pikselleri sayan bir test eklendi; düzeltme geçici kopyada geri alınınca test başarısız oldu (çizgi pikseli 0). Plan metni değişmedi (4e0eedf).
+
+### Ekran görüntüleri ve taslakla karşılaştırma
+
+[P04-S05](ekranlar/P04-S05.png), [P04-S06-yeni](ekranlar/P04-S06-yeni.png), [P04-S06](ekranlar/P04-S06.png), [P04-S21](ekranlar/P04-S21.png). Durum çubuğu ve alt hareket çubuğu kırpıldı; yalnız deneme hesapları ve deneme verileri var. [Taslakla](ekranlar/P04-taslak.png) karşılaştırmada öğelerin sırası, metinler, renkler, kapaklar ve düzen aynı. Farklar ve nedenleri:
+
+- Örnek veriler farklı. S05'te en yakın düğün 20 Mart olduğu için büyük kart ilkbahar kapaklı; taslakta yaz. Taslaktaki büyük kartta organizatör etiketi var, görüntü alınırken atanmış organizatör yoktu. Taslakta S21'de iki düğün, görüntüde bir düğün var.
+- Baş harf dairesinde taslak tek harf (A, S) gösteriyor; uygulama P03'teki baş harf kuralıyla iki harf gösteriyor (DA, SK).
+- Yazı tipi Android sistem yazı tipi ve serif başlık; simgeler Material (taslakta Tabler).
+- Kilit notu taslakta iki satır, telefonda ekran genişliği yüzünden tek satır.
+- P04-S06 görüntüsü kod denetiminden sonra alındı. Sayfa organizatör kartını gösterecek kadar kaydırıldığı için önizleme kartının üstü görünmüyor; alan odaklı olduğu için imleç var ve kod tiresiz yazıldı.
+- P04-S06'da kilitli tarih kutusunun kesik çizgisi yok. Görüntü düzeltmeden önceki APK ile alındı; düzeltme 4e0eedf'tedir.
+
+### Çalıştırılmayanlar
+
+- P-4.14 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Kurallar yüklenene kadar canlı projede düğün oluşturma ve kod işlemleri reddedilir.
+- 4e0eedf'teki düzeltme telefonda ayrıca görülmedi; düzeltmeden sonra APK derlenmedi. Düzeltme piksel testiyle doğrulandı.
+- 8. senaryo iki cihazla yapılmadı; çiftin işlemi kurallardan geçen REST isteğiyle taklit edildi.
+- Release derlemesi ve Android emülatörü (AVD) denenmedi.
+
+### Sonraki aşamaya not
+
+Kullanıcı, çift ile organizatörün birbirini tanımayabileceğini belirtti: çift organizatörü uygulamada bulup bir iletişim bağlantısıyla ulaşmalı, organizatör kodu oradan göndermeli. Kullanıcının kararıyla bu madde P10 Keşfet'in promptları yazılırken eklenecek: organizatörler listelenecek ve iletişim bilgisini kendi isteğiyle gösterecek. Kod yöntemi son adım olarak kalır, P04 değişmez.
