@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../core/theme.dart';
 import 'motion.dart';
@@ -10,12 +11,16 @@ class AccountScaffold extends StatelessWidget {
     this.title,
     this.showBack = false,
     this.animate = true,
+    this.actions,
     required this.children,
   });
 
   final String? title;
   final bool showBack;
   final bool animate;
+
+  /// Başlık çubuğunun sağındaki öğeler (P-4.7).
+  final List<Widget>? actions;
   final List<Widget> children;
 
   @override
@@ -27,7 +32,11 @@ class AccountScaffold extends StatelessWidget {
     return Scaffold(
       appBar: title == null
           ? null
-          : AppBar(title: Text(title!), automaticallyImplyLeading: showBack),
+          : AppBar(
+              title: Text(title!),
+              automaticallyImplyLeading: showBack,
+              actions: actions,
+            ),
       body: SafeArea(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
@@ -84,6 +93,17 @@ class AccountField extends StatefulWidget {
     this.autofillHints,
     this.onChanged,
     this.onSubmitted,
+    this.readOnly = false,
+    this.onTap,
+    this.focusNode,
+    this.textCapitalization = TextCapitalization.none,
+    this.inputFormatters,
+    this.maxLength,
+    this.hintText,
+    this.suffixText,
+    this.autocorrect = true,
+    this.enableSuggestions = true,
+    this.monospace = false,
   });
 
   final String label;
@@ -100,6 +120,23 @@ class AccountField extends StatefulWidget {
   final Iterable<String>? autofillHints;
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
+
+  // P-4.7 isteğe bağlı parametreler; varsayılanlar P03 davranışını korur.
+  final bool readOnly;
+  final GestureTapCallback? onTap;
+  final FocusNode? focusNode;
+  final TextCapitalization textCapitalization;
+  final List<TextInputFormatter>? inputFormatters;
+
+  /// Verilirse sayaç gizlidir.
+  final int? maxLength;
+  final String? hintText;
+  final String? suffixText;
+  final bool autocorrect;
+  final bool enableSuggestions;
+
+  /// Kod alanı: monospace 15 sp, harf aralığı 1.
+  final bool monospace;
 
   @override
   State<AccountField> createState() => _AccountFieldState();
@@ -135,16 +172,32 @@ class _AccountFieldState extends State<AccountField> {
           controller: widget.controller,
           validator: widget.validator,
           obscureText: widget.password && _hidden,
-          enableSuggestions: !widget.password,
-          autocorrect: !widget.password,
+          enableSuggestions: !widget.password && widget.enableSuggestions,
+          autocorrect: !widget.password && widget.autocorrect,
+          readOnly: widget.readOnly,
+          onTap: widget.onTap,
+          focusNode: widget.focusNode,
+          textCapitalization: widget.textCapitalization,
+          inputFormatters: widget.inputFormatters,
+          maxLength: widget.maxLength,
           keyboardType: widget.keyboardType,
           textInputAction: widget.action,
           autofillHints: widget.autofillHints,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onSubmitted,
-          style: const TextStyle(fontSize: 14, color: Palette.ink),
+          style: widget.monospace
+              ? const TextStyle(
+                  fontSize: 15,
+                  fontFamily: 'monospace',
+                  letterSpacing: 1,
+                  color: Palette.ink,
+                )
+              : const TextStyle(fontSize: 14, color: Palette.ink),
           decoration: InputDecoration(
             constraints: const BoxConstraints(minHeight: 48),
+            hintText: widget.hintText,
+            suffixText: widget.suffixText,
+            counterText: widget.maxLength == null ? null : '',
             prefixIcon: ExcludeSemantics(child: Icon(widget.icon, size: 20)),
             helperText: widget.helper,
             errorText: widget.errorText,
@@ -168,8 +221,13 @@ class _AccountFieldState extends State<AccountField> {
   );
 }
 
-Widget _busyChild(String label, String busyLabel, bool busy, Color color) =>
-    busy
+Widget _busyChild(
+  String label,
+  String busyLabel,
+  bool busy,
+  Color color, [
+  IconData? icon,
+]) => busy
     ? Row(
         mainAxisSize: MainAxisSize.min,
         children: [
@@ -181,7 +239,16 @@ Widget _busyChild(String label, String busyLabel, bool busy, Color color) =>
           Flexible(child: Text(busyLabel)),
         ],
       )
-    : Text(label, textAlign: TextAlign.center);
+    : icon == null
+    ? Text(label, textAlign: TextAlign.center)
+    : Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Icon(icon, size: 18),
+          const SizedBox(width: 8),
+          Flexible(child: Text(label, textAlign: TextAlign.center)),
+        ],
+      );
 
 /// Birincil düğme; işlem sürerken göstergeli ve %85 opak (P-3.6, P-3.7).
 class PrimaryButton extends StatelessWidget {
@@ -191,12 +258,16 @@ class PrimaryButton extends StatelessWidget {
     required this.onPressed,
     this.busy = false,
     this.busyLabel = '',
+    this.icon,
   });
 
   final String label;
   final String busyLabel;
   final bool busy;
   final VoidCallback? onPressed;
+
+  /// Metnin solunda 18 dp simge (P-4.7).
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) => FilledButton(
@@ -207,7 +278,7 @@ class PrimaryButton extends StatelessWidget {
             disabledForegroundColor: Colors.white,
           )
         : null,
-    child: _busyChild(label, busyLabel, busy, Colors.white),
+    child: _busyChild(label, busyLabel, busy, Colors.white, icon),
   );
 }
 
@@ -219,12 +290,16 @@ class SecondaryButton extends StatelessWidget {
     required this.onPressed,
     this.busy = false,
     this.busyLabel = '',
+    this.icon,
   });
 
   final String label;
   final String busyLabel;
   final bool busy;
   final VoidCallback? onPressed;
+
+  /// Metnin solunda 18 dp simge (P-4.7).
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) => OutlinedButton(
@@ -234,6 +309,7 @@ class SecondaryButton extends StatelessWidget {
       busyLabel,
       busy,
       Palette.burgundy.withValues(alpha: .5),
+      icon,
     ),
   );
 }
@@ -280,10 +356,13 @@ class ErrorBox extends StatelessWidget {
 
 /// Bilgi ve başarı notu; ekran okuyucuya duyurulur.
 class InfoNote extends StatelessWidget {
-  const InfoNote(this.text, {super.key, this.live = true});
+  const InfoNote(this.text, {super.key, this.live = true, this.icon});
 
   final String text;
   final bool live;
+
+  /// Solda 18 dp, metin renginde simge (P-4.7).
+  final IconData? icon;
 
   @override
   Widget build(BuildContext context) => Semantics(
@@ -296,10 +375,29 @@ class InfoNote extends StatelessWidget {
       ),
       child: Padding(
         padding: const EdgeInsets.all(12),
-        child: Text(
-          text,
-          style: const TextStyle(fontSize: 14, color: Palette.noteText),
-        ),
+        child: icon == null
+            ? Text(
+                text,
+                style: const TextStyle(fontSize: 14, color: Palette.noteText),
+              )
+            : Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  ExcludeSemantics(
+                    child: Icon(icon, size: 18, color: Palette.noteText),
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      text,
+                      style: const TextStyle(
+                        fontSize: 14,
+                        color: Palette.noteText,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
       ),
     ),
   );

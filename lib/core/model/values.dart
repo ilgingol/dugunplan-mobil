@@ -9,6 +9,9 @@ abstract final class Values {
   static final _phone = RegExp(r'^\+?[0-9]{10,15}$');
   static final _whitespace = RegExp(r'\s');
   static final _listingId = RegExp(r'^[A-Za-z0-9]+$');
+  static final _organizerCode = RegExp(
+    r'^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$',
+  );
 
   /// YYYY-MM-DD biçiminde ve takvimde gerçek bir gün.
   static String dateKey(String collection, String field, String value) {
@@ -85,6 +88,14 @@ abstract final class Values {
       );
     }
     return checked;
+  }
+
+  /// Organizatör kodu (P-4.2): 0, 1, I, L ve O içermeyen alfabeden 8 karakter.
+  static String organizerCode(String collection, String field, String value) {
+    if (!_organizerCode.hasMatch(value)) {
+      throw ModelException(collection, field, 'geçersiz organizatör kodu');
+    }
+    return value;
   }
 
   static int integer(

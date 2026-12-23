@@ -1,8 +1,11 @@
 rules_version = '2';
 
 // DüğünPlan Firestore güvenlik kuralları.
-// P02: yalnız users koleksiyonu açılır (P-2.7, P-2.10). Açıkça izin verilmeyen
-// her yol kapalıdır. Diğer 14 koleksiyonun kuralları kendi modülünde eklenir.
+// P02: users koleksiyonu (P-2.7, P-2.10).
+// P04: events ve organizer_codes (P-4.3). Çift düğününü oluşturur, düzenler,
+// arşivler ve organizatörünü onun güncel koduyla atar; organizatör atandığı
+// düğünü yalnız okur. Açıkça izin verilmeyen her yol kapalıdır. Diğer 13
+// koleksiyonun kuralları kendi modülünde eklenir.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -83,6 +86,125 @@ service cloud.firestore {
         && request.resource.data.active is bool
         && (!('requestedRole' in changedKeys())
           || !('requestedRole' in request.resource.data));
+    }
+
+    // --- P04 (P-4.3) ---
+
+    function myProfile() {
+      return get(userPath(request.auth.uid)).data;
+    }
+
+    // Doğrulanmış, profili var ve etkin.
+    function activeProfile() {
+      return verified()
+        && exists(userPath(request.auth.uid))
+        && myProfile().active == true;
+    }
+
+    function myRole() {
+      return myProfile().role;
+    }
+
+    // Kırpılmış, uzunluğu aralıkta metin.
+    function validText(value, min, max) {
+      return value is string
+        && value == value.trim()
+        && value.size() >= min
+        && value.size() <= max;
+    }
+
+    function validDateKey(value) {
+      return value is string
+        && value.matches('^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])$');
+    }
+
+    // 0, 1, I, L ve O içermeyen alfabeden 8 karakter.
+    function validCode(value) {
+      return value is string
+        && value.matches('^[23456789ABCDEFGHJKMNPQRSTUVWXYZ]{8}$');
+    }
+
+    function codePath(code) {
+      return /databases/$(database)/documents/organizer_codes/$(code);
+    }
+
+    function organizerFields() {
+      return ['organizerUid', 'organizerName', 'organizerCode'];
+    }
+
+    // Organizatör alanları değişmiyorsa denetlenmez. Değişiyorsa ya üçü birden
+    // kaldırılır ya da kod güncel, organizatöre ait, adı koddaki adla aynı ve
+    // organizatör etkin olmalıdır.
+    function organizerChangeValid() {
+      let next = request.resource.data;
+      return !changedKeys().hasAny(organizerFields())
+        || !next.keys().hasAny(organizerFields())
+        || (next.keys().hasAll(organizerFields())
+          && validCode(next.organizerCode)
+          && next.organizerUid != request.auth.uid
+          && exists(codePath(next.organizerCode))
+          && get(codePath(next.organizerCode)).data.uid == next.organizerUid
+          && get(codePath(next.organizerCode)).data.displayName == next.organizerName
+          && exists(userPath(next.organizerUid))
+          && get(userPath(next.organizerUid)).data.role == 'organizer'
+          && get(userPath(next.organizerUid)).data.active == true);
+    }
+
+    match /events/{eventId} {
+      // Sahip veya atanmış organizatör okur. Liste sorguları ownerUid ya da
+      // organizerUid koşuluyla yapılır.
+      allow get, list: if activeProfile()
+        && (resource.data.ownerUid == request.auth.uid
+          || (resource.data.organizerUid == request.auth.uid
+            && myRole() == 'organizer'));
+
+      // Çift kendi adına, organizatörsüz ve arşivsiz düğün oluşturur.
+      allow create: if activeProfile()
+        && myRole() == 'couple'
+        && request.resource.data.keys().hasAll(['ownerUid', 'title', 'dateKey', 'city', 'archived'])
+        && request.resource.data.keys().hasOnly(['ownerUid', 'title', 'dateKey', 'city', 'archived'])
+        && request.resource.data.ownerUid == request.auth.uid
+        && validText(request.resource.data.title, 2, 80)
+        && validText(request.resource.data.city, 2, 40)
+        && validDateKey(request.resource.data.dateKey)
+        && request.resource.data.archived == false;
+
+      // Sahip, arşivlenmemiş düğünde başlığı, şehri ve organizatörü değiştirir
+      // veya düğünü arşivler. Sahip ve gün değişmez; arşiv tek yönlüdür.
+      allow update: if activeProfile()
+        && myRole() == 'couple'
+        && resource.data.ownerUid == request.auth.uid
+        && resource.data.archived == false
+        && changedKeys().hasOnly(['title', 'city', 'archived', 'organizerUid', 'organizerName', 'organizerCode'])
+        && validText(request.resource.data.title, 2, 80)
+        && validText(request.resource.data.city, 2, 40)
+        && request.resource.data.archived is bool
+        && organizerChangeValid();
+
+      allow delete: if false;
+    }
+
+    match /organizer_codes/{code} {
+      // Kodu bilen okur; organizatör yalnız kendi kodlarını listeler.
+      allow get: if activeProfile();
+      allow list: if activeProfile() && resource.data.uid == request.auth.uid;
+
+      allow create: if activeProfile()
+        && myRole() == 'organizer'
+        && validCode(code)
+        && request.resource.data.keys().hasAll(['uid', 'displayName'])
+        && request.resource.data.keys().hasOnly(['uid', 'displayName'])
+        && request.resource.data.uid == request.auth.uid
+        && request.resource.data.displayName == myProfile().displayName;
+
+      // Yalnız ad, organizatörün güncel adına eşitlenir.
+      allow update: if activeProfile()
+        && myRole() == 'organizer'
+        && resource.data.uid == request.auth.uid
+        && changedKeys().hasOnly(['displayName'])
+        && request.resource.data.displayName == myProfile().displayName;
+
+      allow delete: if activeProfile() && resource.data.uid == request.auth.uid;
     }
 
     // Diğer her yol kapalı.

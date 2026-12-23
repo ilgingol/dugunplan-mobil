@@ -43,7 +43,10 @@ void main() {
   testWidgets('AC-3.11 hesap pasif yapılınca görünüm kendiliğinden değişir', (
     tester,
   ) async {
-    final profiles = await openWith(tester, snap(appUser()));
+    final profiles = await openWith(
+      tester,
+      snap(appUser(role: UserRole.vendor)),
+    );
     expect(find.byType(ProfileScreen), findsOneWidget);
     profiles.emit(snap(appUser(active: false)));
     await tester.pumpAndSettle();
@@ -65,7 +68,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(profiles.watched, ['u1', 'u1']);
     expect(find.text('DüğünPlan'), findsOneWidget, reason: 'profileLoading');
-    profiles.emit(snap(appUser()));
+    profiles.emit(snap(appUser(role: UserRole.vendor)));
     await tester.pumpAndSettle();
     expect(find.byType(ProfileScreen), findsOneWidget);
   });

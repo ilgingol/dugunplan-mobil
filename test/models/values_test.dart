@@ -83,9 +83,33 @@ void main() {
   });
 
   group('AC-2.5 koleksiyonlar', () {
-    test('15 farklı koleksiyon adı tanımlıdır', () {
-      expect(Collections.all.toSet(), hasLength(15));
+    test('16 farklı koleksiyon adı tanımlıdır', () {
+      expect(Collections.all.toSet(), hasLength(16));
     });
+  });
+
+  group('AC-4.2 organizatör kodu', () {
+    test('alfabeden 8 karakter kabul edilir', () {
+      expect(Values.organizerCode('t', 'f', '7K3Q9XMP'), '7K3Q9XMP');
+      expect(Values.organizerCode('t', 'f', '23456789'), '23456789');
+    });
+
+    for (final value in [
+      '7K3Q9XM',
+      '7K3Q9XMPA',
+      '7k3q9xmp',
+      '7K3Q-9XMP',
+      '0K3Q9XMP',
+      '1K3Q9XMP',
+      'IK3Q9XMP',
+      'LK3Q9XMP',
+      'OK3Q9XMP',
+      '',
+    ]) {
+      test('"$value" reddedilir', () {
+        expect(() => Values.organizerCode('t', 'f', value), throwsModel);
+      });
+    }
   });
 
   group('AC-2.5 hata mesajı', () {

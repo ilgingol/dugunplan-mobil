@@ -1,11 +1,10 @@
-// AC-2.7: users dışındaki 14 koleksiyon P02'de tamamen kapalıdır.
+// AC-2.7, AC-4.3: users, events ve organizer_codes dışındaki 13 koleksiyon tamamen kapalıdır.
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { assertFails } from '@firebase/rules-unit-testing';
 import { collection, deleteDoc, doc, getDoc, getDocs, setDoc } from 'firebase/firestore';
 import { anonymousDb, couple, createEnvironment, seed, verifiedDb } from './helpers.mjs';
 
 const closed = [
-  'events',
   'budgets',
   'expenses',
   'guests',
@@ -37,8 +36,8 @@ after(async () => {
 });
 
 describe('AC-2.7 kapalı koleksiyonlar', () => {
-  test('14 koleksiyon tanımlıdır', () => {
-    if (closed.length !== 14) throw new Error(`beklenen 14, bulunan ${closed.length}`);
+  test('13 koleksiyon tanımlıdır', () => {
+    if (closed.length !== 13) throw new Error(`beklenen 13, bulunan ${closed.length}`);
   });
 
   for (const name of closed) {

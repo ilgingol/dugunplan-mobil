@@ -11,6 +11,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../events/fakes.dart';
+
 /// P-3.12: sahte depolar yalnız testlerde bulunur; Firebase'e bağlanmaz.
 
 AuthUser authUser({
@@ -190,11 +192,16 @@ class FakeProfileRepository implements ProfileRepository {
   }
 }
 
-/// Hazır Firebase ile uygulamayı açar.
+/// Hazır Firebase ile uygulamayı açar. P-4.12: düğün ve kod depoları
+/// verilmezse sunucudan boş düğün listesi ve u1'in tek kodunu veren sahteler,
+/// saat verilmezse sabit saat kullanılır.
 Future<FirebaseBootstrap> pumpApp(
   WidgetTester tester, {
   required FakeAuthRepository auth,
   FakeProfileRepository? profiles,
+  FakeEventRepository? events,
+  FakeOrganizerCodeRepository? codes,
+  DateTime Function()? now,
   Size size = const Size(412, 915),
   double textScale = 1,
   bool disableAnimations = false,
@@ -214,6 +221,7 @@ Future<FirebaseBootstrap> pumpApp(
   });
   final bootstrap = FirebaseBootstrap(initializer: () async {});
   await bootstrap.start();
+  final codeRepository = codes ?? FakeOrganizerCodeRepository();
   await tester.pumpWidget(
     DugunPlanApp(
       bootstrap: bootstrap,
@@ -222,6 +230,14 @@ Future<FirebaseBootstrap> pumpApp(
         profileRepositoryProvider.overrideWithValue(
           profiles ?? FakeProfileRepository(),
         ),
+        eventRepositoryProvider.overrideWithValue(
+          events ?? FakeEventRepository(),
+        ),
+        organizerCodeRepositoryProvider.overrideWithValue(codeRepository),
+        nowProvider.overrideWithValue(now ?? fixedNow),
+        shareTextProvider.overrideWithValue((text) async {
+          codeRepository.shared.add(text);
+        }),
       ],
     ),
   );

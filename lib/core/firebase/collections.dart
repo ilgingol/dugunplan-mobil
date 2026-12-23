@@ -1,4 +1,4 @@
-/// docs/04-database-design.md içindeki 15 üst düzey koleksiyon (P-2.5).
+/// docs/04-database-design.md içindeki 16 üst düzey koleksiyon (P-2.5, P-4.2).
 abstract final class Collections {
   static const users = 'users';
   static const events = 'events';
@@ -15,6 +15,7 @@ abstract final class Collections {
   static const bookings = 'bookings';
   static const payments = 'payments';
   static const reviews = 'reviews';
+  static const organizerCodes = 'organizer_codes';
 
   static const all = [
     users,
@@ -32,5 +33,6 @@ abstract final class Collections {
     bookings,
     payments,
     reviews,
+    organizerCodes,
   ];
 }

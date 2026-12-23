@@ -1,0 +1,372 @@
+import 'dart:async';
+
+import 'package:dugunplan/app/router.dart';
+import 'package:dugunplan/app/session.dart';
+import 'package:dugunplan/features/account/domain/app_user.dart';
+import 'package:dugunplan/features/account/presentation/account_status_view.dart';
+import 'package:dugunplan/features/account/presentation/profile_screen.dart';
+import 'package:dugunplan/features/account/presentation/register_screen.dart';
+import 'package:dugunplan/features/account/presentation/verify_email_screen.dart';
+import 'package:dugunplan/features/events/presentation/event_form_screen.dart';
+import 'package:dugunplan/features/events/presentation/event_screen.dart';
+import 'package:dugunplan/features/events/presentation/events_screen.dart';
+import 'package:dugunplan/features/events/presentation/organizer_panel_screen.dart';
+import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+
+import '../account/fakes.dart';
+import 'fakes.dart';
+
+GoRouter routerOf(WidgetTester tester) =>
+    GoRouter.of(tester.element(find.byType(Navigator).first));
+
+/// Yığındaki sayfaların yolları, alttan üste.
+List<String> stack(WidgetTester tester) => [
+  for (final match in routerOf(
+    tester,
+  ).routerDelegate.currentConfiguration.matches)
+    match.matchedLocation,
+];
+
+Future<FakeProfileRepository> openAs(
+  WidgetTester tester,
+  UserRole role, {
+  bool cache = false,
+  FakeEventRepository? events,
+}) async {
+  final profiles = FakeProfileRepository()
+    ..initial = snap(appUser(role: role), cache: cache);
+  await pumpApp(
+    tester,
+    auth: FakeAuthRepository(authUser()),
+    profiles: profiles,
+    events: events,
+  );
+  return profiles;
+}
+
+Future<void> openProfileFromStart(WidgetTester tester) async {
+  await tester.tap(find.byType(InitialsButton));
+  await tester.pumpAndSettle();
+  expect(find.byType(ProfileScreen), findsOneWidget);
+}
+
+void main() {
+  group('AC-4.6 redirectFor rol satırları', () {
+    const paths = [
+      '/',
+      '/giris',
+      '/kayit',
+      '/dogrulama',
+      '/durum',
+      '/profil',
+      '/dugunler',
+      '/dugunler/yeni',
+      '/dugunler/abc',
+      '/dugunler/',
+      '/dugunler/a/b',
+      '/organizator',
+      '/organizator/abc',
+      '/organizator/',
+      '/organizator/a/b',
+      '/bilinmeyen',
+    ];
+    const allowed = {
+      UserRole.couple: {
+        '/profil',
+        '/dugunler',
+        '/dugunler/yeni',
+        '/dugunler/abc',
+      },
+      UserRole.organizer: {'/profil', '/organizator', '/organizator/abc'},
+      UserRole.vendor: {'/profil'},
+      UserRole.admin: {'/profil'},
+      null: {'/profil'},
+    };
+    const targets = {
+      UserRole.couple: '/dugunler',
+      UserRole.organizer: '/organizator',
+      UserRole.vendor: '/profil',
+      UserRole.admin: '/profil',
+      null: '/profil',
+    };
+    for (final role in allowed.keys) {
+      test('${role?.name ?? 'null'} rolü', () {
+        for (final path in paths) {
+          final result = redirectFor(
+            SessionStatus.active,
+            registering: false,
+            location: path,
+            role: role,
+          );
+          expect(
+            result,
+            allowed[role]!.contains(path) ? isNull : targets[role],
+            reason: path,
+          );
+        }
+      });
+    }
+
+    test('çift /organizator, organizatör /dugunler/yeni açamaz', () {
+      expect(
+        redirectFor(
+          SessionStatus.active,
+          registering: false,
+          location: Paths.organizer,
+          role: UserRole.couple,
+        ),
+        Paths.events,
+      );
+      expect(
+        redirectFor(
+          SessionStatus.active,
+          registering: false,
+          location: Paths.newEvent,
+          role: UserRole.organizer,
+        ),
+        Paths.organizer,
+      );
+    });
+
+    test('rol yalnız active durumunda kullanılır', () {
+      expect(
+        redirectFor(
+          SessionStatus.inactive,
+          registering: false,
+          location: Paths.events,
+          role: UserRole.couple,
+        ),
+        Paths.status,
+      );
+    });
+
+    test('yol yardımcıları', () {
+      expect(Paths.event('d1'), '/dugunler/d1');
+      expect(Paths.organizerEvent('d1'), '/organizator/d1');
+      expect(startPathOf(UserRole.couple), '/dugunler');
+      expect(startPathOf(UserRole.organizer), '/organizator');
+      expect(startPathOf(UserRole.vendor), '/profil');
+      expect(startPathOf(UserRole.admin), '/profil');
+      expect(startPathOf(null), '/profil');
+    });
+  });
+
+  group('AC-4.6 başlangıç sayfaları', () {
+    testWidgets('çift S05, organizatör S21, tedarikçi ve yönetici S04', (
+      tester,
+    ) async {
+      await openAs(tester, UserRole.couple);
+      expect(find.byType(EventsScreen), findsOneWidget);
+      expect(stack(tester), ['/dugunler']);
+    });
+
+    testWidgets('organizatör S21 ile açılır', (tester) async {
+      await openAs(tester, UserRole.organizer);
+      expect(find.byType(OrganizerPanelScreen), findsOneWidget);
+      expect(stack(tester), ['/organizator']);
+    });
+
+    for (final role in [UserRole.vendor, UserRole.admin]) {
+      testWidgets('${role.name} S04 ile açılır, geri düğmesi yok', (
+        tester,
+      ) async {
+        await openAs(tester, role);
+        expect(find.byType(ProfileScreen), findsOneWidget);
+        expect(stack(tester), ['/profil']);
+        expect(find.byType(BackButton), findsNothing);
+      });
+    }
+
+    for (final role in [UserRole.couple, UserRole.organizer]) {
+      testWidgets('${role.name} S04 baş harf düğmesiyle açılır, geri döner', (
+        tester,
+      ) async {
+        await openAs(tester, role);
+        final start = stack(tester).single;
+        await openProfileFromStart(tester);
+        expect(find.byType(BackButton), findsOneWidget);
+        expect(stack(tester), [start, '/profil']);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(stack(tester), [start]);
+      });
+    }
+  });
+
+  group('AC-4.6 geri tuşu S05e döner', () {
+    testWidgets('yeni düğün sayfasından', (tester) async {
+      await openAs(tester, UserRole.couple);
+      await tester.tap(find.text('Düğün oluştur'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EventFormScreen), findsOneWidget);
+      expect(stack(tester), ['/dugunler', '/dugunler/yeni']);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler']);
+      expect(find.byType(EventsScreen), findsOneWidget);
+    });
+
+    testWidgets('düğün sayfasından', (tester) async {
+      final event = wedding();
+      await openAs(
+        tester,
+        UserRole.couple,
+        events: FakeEventRepository(
+          owned: listOf([event]),
+          docs: {'d1': docOf(event)},
+        ),
+      );
+      await tester.tap(find.text('Ayşe ile Mert'));
+      await tester.pumpAndSettle();
+      expect(find.byType(EventScreen), findsOneWidget);
+      expect(stack(tester), ['/dugunler', '/dugunler/d1']);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler']);
+    });
+
+    testWidgets('organizatör düğün sayfasından S21e döner', (tester) async {
+      final event = wedding(owner: 'c1');
+      await openAs(
+        tester,
+        UserRole.organizer,
+        events: FakeEventRepository(
+          assigned: listOf([event]),
+          docs: {'d1': docOf(event)},
+        ),
+      );
+      await tester.tap(find.text('Ayşe ile Mert'));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator', '/organizator/d1']);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+    });
+  });
+
+  group('AC-4.6 rol değişimi', () {
+    testWidgets('S04 açıkken couple → organizer', (tester) async {
+      final profiles = await openAs(tester, UserRole.couple);
+      await openProfileFromStart(tester);
+      profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(OrganizerPanelScreen), findsOneWidget);
+    });
+
+    testWidgets('S04 açıkken couple → vendor', (tester) async {
+      final profiles = await openAs(tester, UserRole.couple);
+      await openProfileFromStart(tester);
+      profiles.emit(snap(appUser(role: UserRole.vendor)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/profil']);
+      expect(find.byType(BackButton), findsNothing);
+    });
+
+    testWidgets('S21 → S04 açıkken organizer → couple', (tester) async {
+      final profiles = await openAs(tester, UserRole.organizer);
+      await openProfileFromStart(tester);
+      profiles.emit(snap(appUser()));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler']);
+      expect(find.byType(EventsScreen), findsOneWidget);
+    });
+
+    testWidgets('vendor S04teyken rol couple olunca S05 açılır', (
+      tester,
+    ) async {
+      final profiles = await openAs(tester, UserRole.vendor);
+      profiles.emit(snap(appUser()));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler']);
+    });
+
+    testWidgets('/dugunler/yeni açıkken rol değişince yalnız S21 kalır', (
+      tester,
+    ) async {
+      final profiles = await openAs(tester, UserRole.couple);
+      await tester.tap(find.text('Düğün oluştur'));
+      await tester.pumpAndSettle();
+      profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(EventFormScreen), findsNothing);
+    });
+
+    testWidgets('/dugunler/:id açıkken rol değişince yalnız S04 kalır', (
+      tester,
+    ) async {
+      final event = wedding();
+      final profiles = await openAs(
+        tester,
+        UserRole.couple,
+        events: FakeEventRepository(
+          owned: listOf([event]),
+          docs: {'d1': docOf(event)},
+        ),
+      );
+      await tester.tap(find.text('Ayşe ile Mert'));
+      await tester.pumpAndSettle();
+      profiles.emit(snap(appUser(role: UserRole.admin)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/profil']);
+      expect(find.byType(EventScreen), findsNothing);
+    });
+
+    testWidgets('önbellekten gelen rolden sonra sunucudan farklı rol', (
+      tester,
+    ) async {
+      final profiles = await openAs(tester, UserRole.couple, cache: true);
+      expect(stack(tester), ['/dugunler']);
+      profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+    });
+
+    testWidgets('active → inactive → farklı rolle active', (tester) async {
+      final profiles = await openAs(tester, UserRole.couple);
+      profiles.emit(snap(appUser(active: false)));
+      await tester.pumpAndSettle();
+      expect(find.byType(AccountStatusView), findsOneWidget);
+      profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+    });
+
+    testWidgets('ad değişikliği yığını değiştirmez', (tester) async {
+      final profiles = await openAs(tester, UserRole.couple);
+      await openProfileFromStart(tester);
+      profiles.emit(snap(appUser(name: 'Ayşe Kaya')));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler', '/profil']);
+    });
+  });
+
+  testWidgets('AC-4.6 kayıt sürerken S02 açık kalır', (tester) async {
+    final auth = FakeAuthRepository();
+    final profiles = FakeProfileRepository();
+    await pumpApp(tester, auth: auth, profiles: profiles);
+    await tester.tap(find.text('Hesap oluştur'));
+    await tester.pumpAndSettle();
+    final gate = Completer<void>();
+    profiles.gates['create'] = gate;
+    await tester.enterText(field('Ad'), 'Ayşe Yılmaz');
+    await tester.enterText(field('E-posta'), 'ayse@ornek.com');
+    await tester.enterText(field('Şifre'), 'abcdefg1');
+    await tester.enterText(field('Şifre tekrarı'), 'abcdefg1');
+    await tester.pump();
+    final button = find.widgetWithText(FilledButton, 'Hesap oluştur');
+    await tester.ensureVisible(button);
+    await tester.tap(button);
+    await tester.pump();
+    await tester.pump();
+    expect(find.byType(RegisterScreen), findsOneWidget);
+    expect(stack(tester), ['/giris', '/kayit']);
+    gate.complete();
+    await tester.pumpAndSettle();
+    expect(find.byType(VerifyEmailScreen), findsOneWidget);
+  });
+}

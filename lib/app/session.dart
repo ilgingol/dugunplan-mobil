@@ -4,12 +4,17 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
 import '../features/account/data/firebase_auth_repository.dart';
 import '../features/account/data/firestore_profile_repository.dart';
 import '../features/account/domain/app_user.dart';
 import '../features/account/domain/auth_repository.dart';
 import '../features/account/domain/profile_repository.dart';
+import '../features/events/data/firestore_event_repository.dart';
+import '../features/events/data/firestore_organizer_code_repository.dart';
+import '../features/events/domain/event_repository.dart';
+import '../features/events/domain/organizer_code_repository.dart';
 import 'bootstrap.dart';
 
 /// P-3.5 oturum durumları.
@@ -264,6 +269,25 @@ final authRepositoryProvider = Provider<AuthRepository>((ref) {
 
 final profileRepositoryProvider = Provider<ProfileRepository>(
   (ref) => FirestoreProfileRepository(FirebaseFirestore.instance),
+);
+
+/// P-4.5 düğün ve organizatör kodu depoları; testler sahteleriyle değiştirir.
+final eventRepositoryProvider = Provider<EventRepository>(
+  (ref) => FirestoreEventRepository(FirebaseFirestore.instance),
+);
+
+final organizerCodeRepositoryProvider = Provider<OrganizerCodeRepository>(
+  (ref) => FirestoreOrganizerCodeRepository(FirebaseFirestore.instance),
+);
+
+/// Şimdiki zaman; testler sabit saat verir.
+final nowProvider = Provider<DateTime Function()>((ref) => DateTime.now);
+
+/// Android paylaşım penceresini metinle açar (P-4.1).
+final shareTextProvider = Provider<Future<void> Function(String text)>(
+  (ref) => (text) async {
+    await SharePlus.instance.share(ShareParams(text: text));
+  },
 );
 
 final sessionProvider = Provider<SessionController>((ref) {

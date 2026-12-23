@@ -19,6 +19,11 @@ abstract final class Palette {
   static const chipBox = Color(0xfff3e7d4);
   static const selectedBox = Color(0xfffbf4f6);
   static const divider = Color(0xfff0e8ea);
+
+  // P-4.7
+  static const success = Color(0xff3b6d11);
+  static const skeleton = Color(0xfff1ebe9);
+  static const lockedLine = Color(0xffd9cfd2);
 }
 
 ThemeData buildTheme() {

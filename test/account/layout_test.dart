@@ -1,4 +1,5 @@
 import 'package:dugunplan/app/coast.dart';
+import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/domain/profile_repository.dart';
 import 'package:dugunplan/features/account/presentation/login_screen.dart';
 import 'package:dugunplan/features/account/presentation/widgets/account_widgets.dart';
@@ -47,7 +48,8 @@ final Map<String, _View> _views = {
     s,
     x,
     auth: FakeAuthRepository(authUser()),
-    profiles: FakeProfileRepository()..initial = snap(appUser()),
+    profiles: FakeProfileRepository()
+      ..initial = snap(appUser(role: UserRole.vendor)),
   ),
   'Hesap etkin değil': (t, s, x) => _open(
     t,

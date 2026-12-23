@@ -4,6 +4,7 @@ import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/domain/profile_repository.dart';
 import 'package:dugunplan/features/account/presentation/profile_screen.dart';
 import 'package:dugunplan/features/account/presentation/widgets/account_widgets.dart';
+import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -20,6 +21,12 @@ Future<FakeProfileRepository> openProfile(
     auth: FakeAuthRepository(authUser()),
     profiles: profiles,
   );
+  // P-4.12: çift S05'ten, organizatör S21'den baş harf düğmesiyle S04'ü açar.
+  final role = (profile ?? appUser()).role;
+  if (role == UserRole.couple || role == UserRole.organizer) {
+    await tester.tap(find.byType(InitialsButton));
+    await tester.pumpAndSettle();
+  }
   expect(find.byType(ProfileScreen), findsOneWidget);
   return profiles;
 }

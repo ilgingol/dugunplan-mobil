@@ -1,5 +1,6 @@
 import 'package:dugunplan/app/router.dart';
 import 'package:dugunplan/app/session.dart';
+import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/presentation/account_status_view.dart';
 import 'package:dugunplan/features/account/presentation/login_screen.dart';
 import 'package:dugunplan/features/account/presentation/profile_screen.dart';
@@ -80,7 +81,8 @@ void main() {
     'AC-3.5 girişten ve çıkıştan sonra geri tuşu önceki sayfaya dönmez',
     (tester) async {
       final auth = FakeAuthRepository();
-      final profiles = FakeProfileRepository()..initial = snap(appUser());
+      final profiles = FakeProfileRepository()
+        ..initial = snap(appUser(role: UserRole.vendor));
       await pumpApp(tester, auth: auth, profiles: profiles);
       auth.emit(authUser());
       await tester.pumpAndSettle();

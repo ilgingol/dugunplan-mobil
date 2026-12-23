@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:dugunplan/app/coast.dart';
+import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/account/presentation/login_screen.dart';
 import 'package:dugunplan/features/account/presentation/profile_screen.dart';
 import 'package:dugunplan/features/account/presentation/register_screen.dart';
@@ -92,7 +93,8 @@ void main() {
   });
 
   testWidgets('AC-3.7 S04 animasyonu 650 ms içinde biter', (tester) async {
-    final profiles = FakeProfileRepository()..initial = snap(appUser());
+    final profiles = FakeProfileRepository()
+      ..initial = snap(appUser(role: UserRole.vendor));
     await pumpApp(
       tester,
       auth: FakeAuthRepository(authUser()),

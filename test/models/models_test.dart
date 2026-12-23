@@ -7,6 +7,7 @@ import 'package:dugunplan/features/budget/domain/expense.dart';
 import 'package:dugunplan/features/catalog/domain/vendor.dart';
 import 'package:dugunplan/features/catalog/domain/vendor_service.dart';
 import 'package:dugunplan/features/catalog/domain/venue.dart';
+import 'package:dugunplan/features/events/domain/organizer_code.dart';
 import 'package:dugunplan/features/events/domain/wedding_event.dart';
 import 'package:dugunplan/features/guests/domain/guest.dart';
 import 'package:dugunplan/features/guests/domain/rsvp.dart';
@@ -41,6 +42,8 @@ final cases = <ModelCase>[
     valid: {
       'ownerUid': 'uid1',
       'organizerUid': 'uid2',
+      'organizerName': 'Selin Kaya',
+      'organizerCode': '7K3Q9XMP',
       'title': 'Ayşe ve Can',
       'dateKey': '2027-06-12',
       'city': 'İzmir',
@@ -211,6 +214,13 @@ final cases = <ModelCase>[
     requiredFields: ['vendorUid', 'eventId', 'rating', 'text', 'visible'],
     read: (id, d) => Review.fromMap(id, d).toMap(),
   ),
+  ModelCase(
+    name: Collections.organizerCodes,
+    id: '7K3Q9XMP',
+    valid: {'uid': 'uid2', 'displayName': 'Selin Kaya'},
+    requiredFields: ['uid', 'displayName'],
+    read: (id, d) => OrganizerCode.fromMap(id, d).toMap(),
+  ),
 ];
 
 ModelCase caseOf(String name) => cases.firstWhere((c) => c.name == name);
@@ -233,7 +243,7 @@ void expectAccepted(String name, String field, Object? value) =>
     expect(readWith(name, field, value)[field], value);
 
 void main() {
-  test('AC-2.6 15 koleksiyonun her biri için model vardır', () {
+  test('AC-2.6 16 koleksiyonun her biri için model vardır', () {
     expect(cases.map((c) => c.name).toSet(), Collections.all.toSet());
   });
 
@@ -244,6 +254,8 @@ void main() {
       (Collections.users, 'displayName', 2, 60),
       (Collections.events, 'title', 2, 80),
       (Collections.events, 'city', 2, 40),
+      (Collections.events, 'organizerName', 2, 60),
+      (Collections.organizerCodes, 'displayName', 2, 60),
       (Collections.expenses, 'note', 1, 200),
       (Collections.guests, 'name', 1, 80),
       (Collections.tables, 'label', 1, 30),
@@ -336,6 +348,37 @@ void main() {
   group('AC-2.6 ilişki ve durum kuralları', () {
     test('düğün sahibi organizatör olamaz', () {
       expectRejected(Collections.events, 'organizerUid', 'uid1');
+    });
+
+    test('AC-4.2 organizatör alanları üçü birlikte bulunur', () {
+      final valid = caseOf(Collections.events).valid;
+      for (final missing in [
+        ['organizerUid'],
+        ['organizerName'],
+        ['organizerCode'],
+        ['organizerUid', 'organizerName'],
+        ['organizerUid', 'organizerCode'],
+        ['organizerName', 'organizerCode'],
+      ]) {
+        final data = Map.of(valid)..removeWhere((k, _) => missing.contains(k));
+        expect(
+          () => WeddingEvent.fromMap('dugun1', data),
+          throwsModel,
+          reason: '$missing eksik',
+        );
+      }
+    });
+
+    test('AC-4.2 geçersiz organizatör kodu reddedilir', () {
+      expectRejected(Collections.events, 'organizerCode', '7K3Q-9XMP');
+      expectRejected(Collections.events, 'organizerCode', '0K3Q9XMP');
+    });
+
+    test('AC-4.2 organizer_codes belge kimliği kod biçiminde olmalı', () {
+      final valid = caseOf(Collections.organizerCodes).valid;
+      for (final id in ['7k3q9xmp', '7K3Q9XM', 'OK3Q9XMP', 'kod1']) {
+        expect(() => OrganizerCode.fromMap(id, valid), throwsModel);
+      }
     });
 
     test('telefon isteğe bağlıdır ve boşlukları silinir', () {

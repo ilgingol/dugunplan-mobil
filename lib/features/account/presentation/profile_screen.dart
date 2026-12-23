@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../app/session.dart';
 import '../../../core/theme.dart';
 import '../domain/account_rules.dart';
+import '../domain/app_user.dart';
 import 'account_controller.dart';
 import 'profile_view_model.dart';
 import 'texts.dart';
@@ -48,6 +49,9 @@ class _ProfileScreenState extends ConsumerState<ProfileScreen> {
           nameError(_name.text) == null;
       return AccountScaffold(
         title: 'Profil',
+        // P-4.6: çift ve organizatör S04'e başlangıç sayfasından gelir.
+        showBack:
+            shown.role == UserRole.couple || shown.role == UserRole.organizer,
         children: [
           const SizedBox(height: 8),
           InitialsAvatar(shown.displayName),
