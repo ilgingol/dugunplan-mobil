@@ -694,3 +694,7 @@ Onaylanan [taslakla](ekranlar/P05-taslak.png) yan yana karşılaştırıldı. D�
 - 8. senaryo (Animasyonları kaldır) yapılmadı.
 - Telefonda emülatör APK'sı kurulu kaldı. Canlı sürüme dönerken önce kullanıcının onayıyla uygulama verisi temizlenmelidir.
 - P-5.12 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
+
+### Canlı sürüme dönüş
+
+Denemeden sonra kullanıcı kendi hesabıyla girmek istedi. Kullanıcının onayıyla `flutter build apk --debug` (emülatör bayrağı yok, b703d37'deki kod) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. Bu sürüm canlıda P05'in yeni koleksiyonlarını okumaz, çünkü bölümler "Yakında"dır; P-5.12'deki kurallar yüklenmeden de çalışır. Emülatörler ve `adb reverse` yönlendirmeleri kapatıldı.
