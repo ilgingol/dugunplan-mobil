@@ -2,7 +2,7 @@
 
 Çiftler düğünlerini planlar, organizatörler kendilerine atanan etkinlikleri takip eder, tedarikçiler teklif verir. Yönetici rol taleplerini ve yorumları denetler.
 
-**Durum** — P05 · Plan özeti ekranı (S07): düğüne dokununca açılan büyük kart, dört bölüm kartı (bölüm ekranları gelene kadar "Yakında") ve yalnız çiftin gördüğü Düğün ayarları dişlisi; bütçe, davetli, masa ve görev okuma kuralları; kapaklarda sabah, akşamüstü ve gece ışıkları. 963 Dart testi ve 147 kural testi geçti; P05'in telefon denemesi henüz yapılmadı ve P05 kuralları canlı projeye yüklenmedi. P04'te düğünlerim, düğün formu, organizatör kodu ve organizatör paneli (S05, S06, S21), P03'te giriş, kayıt, e-posta doğrulama ve profil ekranları (S01–S04) yapıldı; ikisi de Samsung A32'de denendi ve kuralları kullanıcı onayıyla canlı projeye yüklendi. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter, arka uç Firebase Authentication ve Cloud Firestore.
+**Durum** — P05 · Plan özeti ekranı (S07): düğüne dokununca açılan büyük kart, dört bölüm kartı (bölüm ekranları gelene kadar "Yakında") ve yalnız çiftin gördüğü Düğün ayarları dişlisi; bütçe, davetli, masa ve görev okuma kuralları; kapaklarda sabah, akşamüstü ve gece ışıkları. 963 Dart testi ve 147 kural testi geçti; Samsung A32'de emülatöre bağlı yedi senaryo denendi. P05 kuralları canlı projeye henüz yüklenmedi. P04'te düğünlerim, düğün formu, organizatör kodu ve organizatör paneli (S05, S06, S21), P03'te giriş, kayıt, e-posta doğrulama ve profil ekranları (S01–S04) yapıldı; ikisi de Samsung A32'de denendi ve kuralları kullanıcı onayıyla canlı projeye yüklendi. Hedef platform Android, geliştirme dili Dart, arayüz çatısı Flutter, arka uç Firebase Authentication ve Cloud Firestore.
 
 ## Nereden başlamalı?
 

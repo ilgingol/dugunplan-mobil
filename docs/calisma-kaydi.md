@@ -653,3 +653,44 @@ P-5.10'da sayılanlar dışında P04 testi değişmedi.
 - Bölümlerin dolu, boş, hata ve bekleme hâlleri bu aşamada telefonda zaten görülemez; otomatik testlerle doğrulandı.
 - P-5.12 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
 - Release derlemesi ve Android emülatörü (AVD) denenmedi.
+
+<a id="p05-telefon"></a>
+
+## 23.12.2026 · P05 telefon denemesi (P-5.11)
+
+Önceki bölümde "yapılmadı" diye yazılan telefon denemesi, kullanıcı telefonu bağlayınca aynı gün yapıldı. Önceki bölüm değiştirilmedi. Denenen APK, 9a3ee40'tan önce b82b52b'deki kodla derlenen emülatör APK'sıdır.
+
+### Samsung A32 (SM-A325F), emülatöre bağlı
+
+- Telefonda P-4.14'teki canlı APK ve kullanıcının canlı oturumu vardı. Kullanıcının onayıyla `adb shell pm clear com.ilgingol.yeni.dugunplan` çalıştırıldı (Success), ardından `adb install -r` ile emülatör APK'sı kuruldu (Success, aynı imza). Canlı projede hiçbir şey silinmedi.
+- Auth ve Firestore emülatörleri bilgisayarda `firebase emulators:start --only auth,firestore --project <proje-kimliği>` ile başlatıldı; telefon `adb reverse tcp:9099 tcp:9099` ve `adb reverse tcp:8085 tcp:8085` ile bağlandı. Proje kimliği komutta google-services.json'dan okundu ve çıktıda gizlendi.
+- Emülatör her başlatmada boş açıldığı için iki deneme hesabı (cift@ornek.com, Deniz Arslan, çift; organizator@ornek.com, Selin Kaya, organizatör) ve üç örnek düğün, scratchpad'deki bir Python betiğiyle emülatörün REST arayüzüne (yönetici jetonu "owner") yazıldı. Örnek düğünlerin kimlikleri üç ışığı da gösterecek biçimde seçildi. Şifre kayda yazılmadı. Canlı projeye veri yazılmadı.
+- Betik organizatör kodunu ilk seferde tireli yazdı; uygulama geçersiz belgeyi atladığı için organizatörlü düğün S05'te görünmedi. Kod emülatörde tiresiz biçime düzeltilince düğün göründü. Bu, uygulamanın bozuk belgeyi atlama kuralının beklenen davranışıdır; uygulama kodunda değişiklik gerekmedi.
+- Girişler ve dokunuşlar bilgisayardan `adb shell input` ile yapıldı. İlk girişte telefona yazılan şifre hatalı gitti ("E-posta veya şifre hatalı."); ikinci denemede şifre göster düğmesiyle doğru yazıldığı görüldü ve giriş yapıldı. Sonuçlar ekran görüntüleriyle ve emülatördeki belgelerle denetlendi.
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. Çift: S05 → karta dokun → S07 | Geçti. Büyük kart S05'teki ile aynı gece ışığında, dört "Yakında" kartı ve dişli göründü. `adb shell screenrecord` kaydında sayfa geçişinden sonra bölüm kartlarının yukarıdan aşağı birer birer belirdiği görüldü; durum değişmeden giriş tekrar oynamadı |
+| 2. Yakında kartlarına dokunma | Geçti. Dört karta dokunmadan önceki ve sonraki ekran görüntüleri piksel piksel aynı; hiçbir şey açılmadı |
+| 3. Dişli → ayarlar → geri → geri | Geçti. Dişli "Düğün ayarları"nı açtı; geri tuşuyla S07'ye, ikinci geride S05'e dönüldü |
+| 4. Ayarlarda başlık değiştirme | Geçti. "Ece ile Arda" → "Ece ve Arda", "Değişiklikler kaydedildi."; geri dönünce S07'deki ve S05'teki büyük kart yeni başlığı gösterdi |
+| 5. Organizatör: S21 → karta dokun → S07 | Geçti. Dişli yok; "Düğün bilgilerini yalnız çift değiştirebilir." notu büyük kartın altında |
+| 6. Arşivle | Geçti. Ayarlarda "Düğünü arşivle?" kutusunda Arşivle'den sonra S07'ye dönüldü; "Bu düğün arşivlendi. Plan yalnız görüntülenebilir." notu kartın üstünde, dişli yok. S05'te "Arşivlenen düğünler (1)" |
+| 7. Farklı günlerle düğünler ve ışıklar | Geçti. S05'teki ışıklar: Zeynep ile Kaan (30 Aralık 2026, kış) sabah; Ece ve Arda (17 Nisan 2027, ilkbahar) gece; Deniz ile Can (12 Haziran 2027, yaz) sabah; Ada ile Mert (9 Ekim 2027, sonbahar) akşamüstü. Zeynep ile Kaan uygulamadan oluşturuldu: S06 önizlemesi ve S05 aynı sabah ışığını gösterdi. Deniz ile Can S05, S21 ve organizatörün S07'sinde; Ece ve Arda S05, S07 ve ayarlar önizlemesinde aynı ışıktaydı. Her düğünün ışığı emülatördeki kimliğinden FNV-1a ile hesaplanan ışıkla aynı |
+| 8. Animasyonları kaldır | Yapılmadı; kullanıcı ayarı bu denemede açmadı. Aynı davranış motion_test'te doğrulanır |
+
+### Ekran görüntüleri ve taslakla karşılaştırma
+
+[P05-S07](ekranlar/P05-S07.png) (çift), [P05-S07-organizator](ekranlar/P05-S07-organizator.png) ve [P05-S05](ekranlar/P05-S05.png) durum çubuğu kırpılıp 540×1138 olarak kaydedildi. Görüntülerde yalnız deneme adları var. P05-S05 arşivlemeden önce alındı; dört düğün üç ışığı gösterir.
+
+Onaylanan [taslakla](ekranlar/P05-taslak.png) yan yana karşılaştırıldı. Düzen, kart biçimi, dişli, notların yeri, "Yakında" etiketi ve kapak ışıkları aynı. Farklar:
+
+- Taslaktaki ana örneklerde bölümler dolu; telefonda bölümler "Yakında"dır, çünkü bölüm ekranları P06–P09'dadır (planda bilinen fark).
+- Taslaktaki "Yakında" kartlarının %85 opaklığı uygulanmadı; P-5.6'daki karşıtlık kararı.
+- Taslaktaki örnek adlar ve tarihler farklı; telefonda deneme verisi kullanıldı.
+
+### Çalıştırılmayanlar
+
+- 8. senaryo (Animasyonları kaldır) yapılmadı.
+- Telefonda emülatör APK'sı kurulu kaldı. Canlı sürüme dönerken önce kullanıcının onayıyla uygulama verisi temizlenmelidir.
+- P-5.12 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
