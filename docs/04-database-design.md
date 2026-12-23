@@ -1,11 +1,12 @@
 # 04 — Firestore veri modeli
 
-Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış anahtarlar metin, tutarlar tam sayı kuruş (1 ile 10.000.000.000 arası), tarihler yerel takvim günü (YYYY-MM-DD, Türkiye), işlem zamanları sunucu Timestamp değeridir. Soru işareti isteğe bağlı alanı gösterir. Kimlikler ve durumlar istemciden geldiğinde kurallar tarafından doğrulanır.
+Planlanan 16 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış anahtarlar metin, tutarlar tam sayı kuruş (1 ile 10.000.000.000 arası), tarihler yerel takvim günü (YYYY-MM-DD, Türkiye), işlem zamanları sunucu Timestamp değeridir. Soru işareti isteğe bağlı alanı gösterir. Kimlikler ve durumlar istemciden geldiğinde kurallar tarafından doğrulanır.
 
 | Koleksiyon | Kimlik ve temel alanlar | İlişki ve kullanım |
 |---|---|---|
 | users | uid, displayName, role, requestedRole?, active (bool) | Auth uid ile bire bir. S04, S22 |
-| events | id, ownerUid, organizerUid?, title, dateKey, city, archived (bool) | İki kullanıcı ilişkisi. S05, S06, S21 |
+| events | id, ownerUid, organizerUid?, organizerName?, organizerCode?, title, dateKey, city, archived (bool) | İki kullanıcı ilişkisi. Organizatör alanları üçü birlikte bulunur veya bulunmaz. S05, S06, S21 |
+| organizer_codes | code (belge kimliği), uid, displayName | Organizatörün çifte paylaştığı 8 karakterlik kod. Kimlik 23456789ABCDEFGHJKMNPQRSTUVWXYZ alfabesindendir; ekranda 7K3Q-9XMP biçiminde gösterilir. S06, S21 |
 | budgets | eventId, targetKurus | Her düğüne en fazla bir hedef. S08 |
 | expenses | id, eventId, category, amountKurus, note? | Düğünün birden çok gideri. S08, S09 |
 | guests | id, eventId, name, phone?, tableId? | Kişi bir düğüne ve en fazla bir masaya bağlıdır. S10–S12 |
@@ -24,7 +25,7 @@ Planlanan 15 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 
 - S15 için venues ve vendor_services belgelerinde priceKurus isteğe bağlıdır. Varsa pozitif tam sayı kuruştur. Yoksa fiyat teklif yoluyla belirlenir. Rezervasyonda kabul edilen teklif bedeli esas alınır.
 
-- Kullanıcılar kendi rollerini belirleyemez. Bir organizatör yalnız etkinse ve rolü uygunsa atanır. Düğün sahibi ve gün değişmez. Arşivde planlama yazmaları kapanır.
+- Kullanıcılar kendi rollerini belirleyemez. Bir organizatör yalnız etkinse ve rolü uygunsa, kendi güncel koduyla atanır. Yeni kod alınınca eski kod silinir; önceki atamalar kalır. [P-4.3](../prompts/04-dugun.md#p-43) Düğün sahibi ve gün değişmez. Arşivde planlama yazmaları kapanır.
 - Gider pozitif olmalı. Bütçe özeti yalnız giderleri toplar. Ödeme kaydını ikinci kez gider sayma.
 - Misafir, yanıt ve masa aynı etkinliğe ait olmalı. Masa değişirken iki masa ve misafir bağlantısını tek işlemde değiştir. Yanıt olumsuza dönerse koltuğu aynı işlemde boşalt. Kapasiteyi ve karşılıklı bağlantıları kurallarda da kontrol et.
 - Teklifin hedefi yalnız venues veya vendor_services olabilir. İlanın sahibi vendorUid ile eşleşir. Talep → fiyat verildi → kabul veya ret. Kabul ile rezervasyon birlikte kaydedilir. slotId, ilan türü, sabit biçimli ilan kimliği ve günden oluşur. Aynı gün için ikinci kayıt reddedilir. İptal edilen gün kilitli kalır.

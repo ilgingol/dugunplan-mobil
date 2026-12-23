@@ -14,6 +14,10 @@ S04 profil okuma ve ad güncelleme için doğrulanmış ve etkin hesap gerekir. 
 - Profil canlı dinlenir. Hesap pasif yapılırsa veya rol değişirse uygulama durumu hemen değişir; önceki özel veri bırakılır.
 - Kayıt sırasında profil yazılamazsa hesap doğrulandıktan sonra profil tamamlama formu açılır.
 
+## Organizatör ataması
+
+Çift organizatörü e-postayla veya listeden seçemez. Organizatör kendi panelindeki 8 karakterlik kodu çifte kendisi gönderir. Kod başkasına iletilirse organizatör yeni kod alarak sonraki atamaları durdurabilir; var olan bir atamadan kendini çıkarması P04 kapsamı dışındadır. Çift kodu yazınca organizatörün adını görür ve onu düğününe ekler. Kurallar kodun o organizatöre ait ve güncel olduğunu, organizatörün rolünü, etkinliğini ve adını denetler. Bir kodu yalnız onu bilen okuyabilir; organizatör yalnız kendi kodlarını listeleyebilir. Organizatör yeni kod alırsa eski kod çalışmaz.
+
 ## İşlem matrisi
 
 Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı olduğunu gösterir. Yetkiler doğrulanmış, etkin hesap gerektirir. Çift için kendi düğünü, organizatör için atanmış düğün, tedarikçi için kendi işi esas alınır.
@@ -21,7 +25,8 @@ Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı 
 | Veri | Çift | Organizatör | Tedarikçi | Yönetici |
 |---|---|---|---|---|
 | Profil | Kendi R, ad U | Kendi R, ad U | Kendi R, ad U | R, yönetici olmayanlarda rol ve etkinlik U, rol talebini silme |
-| Düğün | CRU, arşivle | R | — | — |
+| Düğün | CRU, arşivle, organizatör ekle veya kaldır | R | — | — |
+| Organizatör kodu | Kodla tek belge R | Kodla tek belge R, kendi kodlarını listeleme, kendi kodunda C, ad U, D | Kodla tek belge R | Kodla tek belge R |
 | Bütçe | CRU | CRU | — | — |
 | Gider, davetli, yanıt, masa, görev | CRUD | CRUD | — | — |
 | Aktif katalog | R | R | R ve kendi işletme/ilanında CRU | R |
@@ -37,5 +42,6 @@ Oluşturma (C), okuma (R), güncelleme (U), silme (D). Çizgi erişimin kapalı 
 3. Organizatörün ataması kaldırılır. Yeni okuma ve güncelleme reddedilir. Ekranda önceki düğün kalmaz.
 4. Tedarikçi kendi teklifinden eventId öğrenir. Konuk telefonlarını ve ödeme kayıtlarını yine okuyamaz.
 5. Başka bir çiftin düğünü için görev ekleme, güncelleme ve silme ayrı ayrı reddedilir. Sahibi aynı işlemleri etkin düğünde yapabilir.
+6. Organizatör yeni kod alır. Çift eski kodla organizatör ekleyemez. Kod sahibi olmayan biri, etkin olmayan veya rolü organizatör olmayan biri düğüne eklenemez.
 
 Her modülde olumlu ve olumsuz kurallar Firestore emülatöründe sınanır. Liste sorguları da tek belge okumaları kadar sıkı olmalıdır. Açıkça izin verilmeyen her işlem kapalı kalır.

@@ -368,3 +368,45 @@ Kullanıcı açık onay verdi. Kullanıcı terminalde `firebase login` ile kendi
 | Türkçe baş harf | Noktasız ı ile başlayan ad için baş harf dairesinde "I" görüldü |
 
 Canlı projede artık profil oluşturma ve okuma, emülatörde denenen kurallarla çalışıyor. Kullanıcının e-postası ve proje kimliği bu kayda yazılmadı.
+
+## 23.12.2026 · P04 planı
+
+[P04 promptları ve kabul kriterleri](../prompts/04-dugun.md) koddan önce yazıldı. Ekran taslağı dört sürümde kullanıcıya gösterildi. 1. sürüm düz kartlardan oluşuyordu. 2. sürümde kullanıcının "daha estetik olsun" isteğiyle kart kapakları, öne çıkan düğün, kemerli boş ekran çizimi, canlı önizleme, baş harf düğmesi ve arşiv bölümü eklendi. Kullanıcı fotoğraf sordu. Gerçek fotoğraf üretilemeyeceği, çiftin fotoğraf yüklemesinin Firebase Storage ve ücretli plan gerektireceği anlatıldı. Kullanıcının isteğiyle 3. sürümde mevsime göre değişen, kodla çizilmiş göl ve düğün kemeri manzaraları yapıldı; kullanıcı bu sürümü seçti. Organizatör ataması için üç yol karşılaştırıldı: uzun kullanıcı kimliğini kod olarak paylaşmak, kısa organizatör kodu ve listeden seçmek. Kullanıcı kısa kodu onayladı. Her düğünün tek organizatörü olması, bir organizatörün birden çok düğünle çalışabilmesi kararı da kullanıcıyla verildi. 4. sürüm kısa kodu ve çiftin organizatörün adını görmesini gösterdi; onaylanan [taslak](ekranlar/P04-taslak.png) bu sürümdür. Kayıttan önce taslağın yer tutucusundaki parıltı animasyonu kaldırıldı, çünkü animasyonlar döngü yapmaz.
+
+Kapakların her uygulamada aynı çıkması için taslaktaki çizim [P04-kapak.js](ekranlar/P04-kapak.js) dosyasına ayrıldı. SVG'deki S komutları açık C eğrilerine çevrildi. Rastgele doku filtresi, tohumlu üreteçle konan noktalarla değiştirildi. Üreteç tohumları çizim sırasına değil mevsime bağlandı. Uygulamadaki çizici bu dosyayı aynı sayılarla izler. Organizatör kodu için organizer_codes, 16. koleksiyon olarak eklendi; docs/01, 02, 03, 04, 05 ve 06 buna göre güncellendi.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana yalnız AGENTS.md, docs/01–06, prompts/README.md, prompts/03–04, taslak, kapak dosyası ve mevcut kodla incelettirildi; ajan dosya değiştirmedi. Ajan 24 bulgu bildirdi (1 engelleyici, 10 önemli, 13 küçük). Koda ilişkin iddiaları test/account/fakes.dart, profile_test, motion_test, layout_test, account_status_test, router.dart ve account_widgets.dart okunarak doğrulandı.
+
+- **Engelleyici:** Çiftin başlangıç sayfası S05 olunca S04'ü doğrudan açan beş P03 test dosyası bozulacaktı, oysa plan "değişmez" diyordu. Değişecek P03 testleri ve nasıl değişecekleri P-4.12'de tek tek yazıldı.
+- **Rol değişimi:** P03 yönlendiricisi yalnız en üstteki sayfaya baktığından, S05 → S04 açıkken rol değişirse eski rolün sayfası yığında kalıyordu. Ajan bütün yığının denetlenmesini önerdi. Bu öneri, P03'teki "kayıt sürerken S02 açık kalır" davranışını bozacağı için uygulanmadı. Onun yerine rol değişince yeni rolün başlangıç sayfasının go ile açılması yazıldı. Bu kural, tedarikçiden çifte geçişte S05'e hiç ulaşılamaması durumunu da kapsar.
+- **Diğer önemli bulgular:** Bu bulgular şu belirsizlikleri gösteriyordu:
+  - P03 parçalarında gerekli parametreler (tarih alanı, simgeli düğme, başlık çubuğu eylemi) yoktu.
+  - Sağlayıcıların, saatin ve paylaşım işlevinin yeri ve adı belirsizdi.
+  - Düğün sayfası belge gelmeden ne göstereceğini ve 10 saniye kuralının önbellekle nasıl işleyeceğini belirtmiyordu.
+  - Kod denetiminin ağ hatası ve eski sonuçları tanımsızdı.
+  - Kuralın denetlediği ad ile istemcinin yazdığı adın kaynağı farklıydı.
+  - Kod kartının yükleniyor ve hata durumları tanımsızdı.
+  - Testlerde eksikler vardı.
+  - SVG çevirisinin bazı anlamları açık değildi: geçiş birimleri, yay yönü, filtre bölgesi, yuvarlama.
+
+  Hepsi plana yazıldı. Örneğin kural artık düğüne yazılan adı kod belgesindeki adla karşılaştırıyor. Başkasının kodlarını listeleme reddediliyor. Şekil başına bulanıklık ve filtre bölgesi kabul edilen iki çizim farkı olarak belirtildi.
+- **Küçük bulgular:** Sıralama eşitliği, önizleme metinleri, yer tutucu ölçüleri, yeni renkler, kesik çizgi ölçüsü, tarih seçici değerleri, işlem deneme döngüsü ve telefon senaryosu 10'da uçak modunun yasaklanması da plana işlendi.
+
+
+Kullanıcının isteğiyle aynı ajana düzeltilmiş plan bir kez daha incelettirildi. Ajan rol değişimi için seçilen yolu doğru buldu ve P-4.12'deki P03 test listesinin eksiksiz olduğunu, listede olmayan P03 testlerinin etkilenmediğini bildirdi. Engelleyici bulgu yoktu; 1 önemli ve 11 küçük eksik bildirdi:
+- **Önemli:** Hata görünümü dikeyde ortalanmış yazılmıştı. Oysa P03 iskeleti içeriği üste yaslar. Hata görünümü, P03'teki durum görünümü gibi üste yaslı yapıldı.
+- **Küçük:** Şu eksikler bildirildi:
+  - P03 testlerinde değişecek satırlar adıyla belirtilmemişti.
+  - Sahte kod deposunun varsayılan davranışı belirsizdi.
+  - Rol değişimi için ek testler gerekiyordu.
+  - Düğün sayfasında görünüm değişince giriş animasyonu yeniden oynayabilirdi.
+  - Kod denetiminin yetki hatası metni yoktu.
+  - Sonradan gelen kodun ne yapacağı ve üst üste kod oluşturma belirsizdi.
+  - Paylaşım metni yapıştırılınca kod alana geçmiyordu.
+  - Yeniden kullanılamayacak InitialsAvatar listedeydi.
+  - docs/06 matrisinde kod listeleme eksikti.
+  - İlk turdaki bir bulgunun farklı yolla işlendiği belirtilmemişti.
+
+  Hepsi plana işlendi. P03 testlerinde değişecek satırlar ajanın bildirdiği numaralarla dosyalardan doğrulandı: account_status_test 46 ve 68, motion_test 95, layout_test 50, router_test 83.
+
+Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.

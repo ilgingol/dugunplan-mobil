@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>DüğünPlan P04 ekran taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Taslak simgeleri internetten yüklenir (Tabler Icons). Uygulama yalnız yerleşik Material simgelerini kullanır. Kapak çizimleri bu sayfada SVG ile çizilir; uygulamada kodla (CustomPainter) çizilecek, resim dosyası yok. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+body{margin:0;background:#efe9e6;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#282428}
+header{padding:16px 20px 4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;font-weight:500;margin:0 8px 0 0}
+h2{font-size:16px;font-weight:500;margin:8px 20px 12px}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:22px;padding:0 20px 26px;max-width:1300px}
+.ph{background:#FCF9F6;border:1px solid #d9cfd2;border-radius:28px;overflow:hidden;font-size:13px;line-height:1.45;min-height:600px;position:relative}
+.bar{padding:14px 16px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
+.bar .sp{flex:1}
+.av{width:32px;height:32px;border-radius:50%;background:#652E42;color:#fff;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-size:15px;font-weight:400}
+.bd{padding:2px 16px 18px}
+.card{background:#fff;border:1px solid #ECE3E6;border-radius:16px;padding:12px}
+.lb{font-size:12px;color:#652E42;margin:8px 0 3px}
+.in{background:#F6F1EF;border-radius:12px;height:38px;display:flex;align-items:center;gap:8px;padding:0 10px;color:#5e5559}
+.in i{color:#8A6F78;font-size:17px}
+.ro{background:#fff;border:1px dashed #d9cfd2}
+.er{border:1.5px solid #A32D2D}
+.et{color:#A32D2D;font-size:12px;margin-top:3px}
+.hint{color:#6B6266;font-size:12px;margin-top:3px}
+.pb{background:#652E42;color:#fff;border-radius:24px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-weight:500}
+.ob{border:1px solid #652E42;color:#652E42;border-radius:24px;height:40px;display:flex;align-items:center;justify-content:center;gap:8px;margin-top:10px;font-weight:500}
+.tb{color:#652E42;font-weight:500}.mu{color:#6B6266}
+.c{text-align:center}
+.cap{text-align:center;font-size:13px;color:#6B6266;margin-top:8px}
+.ser{font-family:Georgia,serif;color:#652E42}
+/* öne çıkan kart */
+.hero{background:#fff;border:1px solid #ECE3E6;border-radius:20px;overflow:hidden;margin-top:6px}
+.ban{position:relative;height:104px;line-height:0;overflow:hidden}
+.ban.sm{height:78px}
+.ban svg{display:block}
+.ban .chip{position:absolute;left:10px;top:10px;margin:0;line-height:1.45;background:rgba(255,255,255,.9)}
+.hb{display:flex;gap:10px;align-items:center;padding:12px 14px}
+.hb .tx{flex:1;min-width:0}
+.ht{font-family:Georgia,serif;font-size:18px;color:#652E42;line-height:1.25}
+.cd{flex:none;text-align:center;border-left:1px solid #F0E8EA;padding-left:12px;line-height:1.1}
+.cd b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:400;color:#652E42}
+.cd span{font-size:11px;color:#6B6266}
+/* küçük kart */
+.ev{background:#fff;border:1px solid #ECE3E6;border-radius:16px;padding:10px 12px;margin-top:10px;display:flex;gap:12px;align-items:center}
+.th{width:48px;height:58px;flex:none;border-radius:24px 24px 10px 10px;overflow:hidden;border:1px solid #B88B4C;line-height:0}
+.ev .tx{flex:1;min-width:0}
+.ev .tt{font-size:15px;font-weight:500}
+.cnt{flex:none;text-align:right;line-height:1.1}
+.cnt b{display:block;font-family:Georgia,serif;font-size:19px;font-weight:400;color:#652E42}
+.cnt span{font-size:11px;color:#6B6266}
+.arc{display:flex;align-items:center;gap:8px;color:#6B6266;margin-top:14px;padding:10px 4px 0;border-top:1px solid #F0E8EA}
+.arc .sp{flex:1}
+.chip{display:inline-flex;gap:4px;align-items:center;background:#F3E7D4;color:#6E5226;border-radius:12px;padding:2px 10px;font-size:11px;margin-top:4px}
+.note{background:#F7EFE3;color:#6E5226;border-radius:12px;padding:10px 12px;margin-top:10px}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:14px;letter-spacing:.6px;word-spacing:4px;background:#F6F1EF;border-radius:10px;padding:10px;color:#282428;text-align:center}
+.row2{display:flex;gap:8px}.row2>*{flex:1}
+.sec{font-weight:500;font-size:15px;margin:16px 0 4px}
+.sk{background:#F1EBE9;border-radius:16px;margin-top:10px}
+.dim{background:rgba(40,36,40,.45);position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:16px}
+.dlg{background:#fff;border-radius:22px;padding:18px;width:100%}
+.dg{color:#A32D2D}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:12px;margin-top:8px}
+.cal span{padding:6px 0;border-radius:50%}
+.cal .h{color:#6B6266;font-size:11px}
+.cal .s{background:#652E42;color:#fff}
+.cal .x{color:#c9bfc3}
+.ic{width:64px;height:64px;border-radius:50%;border:1.5px solid #B88B4C;display:flex;align-items:center;justify-content:center;margin:26px auto 12px;color:#652E42;font-size:28px;background:#fff}
+.irow{display:flex;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #F0E8EA}
+.irow:first-child{border-top:0}
+.irow i{color:#8A6F78;font-size:19px}
+.n{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#B88B4C;color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;vertical-align:1px;flex:none}
+.legend{margin:6px 20px 18px;max-width:1260px;background:#fff;border:1px solid #e4dadd;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:10px 22px;font-size:13px;line-height:1.45}
+.legend div{display:flex;gap:8px}
+.seas{display:flex;gap:14px;margin:0 20px 20px;align-items:flex-end;flex-wrap:wrap}
+.seas figure{margin:0;text-align:center;font-size:12px;color:#6B6266}
+.seas .th{width:60px;height:72px;border-radius:30px 30px 12px 12px;margin-bottom:4px}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:18px;padding:0 20px 22px;max-width:1300px}
+.gal figure{margin:0}.big{aspect-ratio:3/2;border-radius:18px;overflow:hidden;line-height:0;border:1px solid #d9cfd2}
+figcaption{font-size:13px;color:#6B6266;text-align:center;margin-top:6px}
+.scode{font-family:ui-monospace,Consolas,monospace;font-size:24px;letter-spacing:3px;text-align:center;color:#282428;background:#F6F1EF;border-radius:12px;padding:12px 0;margin-top:8px}
+.who{display:flex;gap:10px;align-items:center;background:#FBF4F6;border-radius:12px;padding:10px;margin-top:10px}
+.mono{font-family:ui-monospace,Consolas,monospace;letter-spacing:1.5px}
+</style></head><body>
+<header><h1>DüğünPlan · P04 düğün ekranları taslağı</h1><span class="mu">Kullanıcının onayladığı taslak. Ölçü ve metinlerde P04 promptları geçerlidir. Kapaklar P04-kapak.js ile çizilir. Ekranlardaki küçük numaralar aşağıdaki maddelere karşılık gelir.</span></header>
+
+<div class="legend">
+<div><span class="n">1</span><span><b>Kapak resmi:</b> Her düğün kartında ışıklı, sisli, derinliği olan bir göl manzarası ve çiçekli bir düğün kemeri var. Fotoğraf değil; bu projede çizilmiş bir resim.</span></div>
+<div><span class="n">2</span><span><b>Mevsime göre resim:</b> Resim düğün gününün mevsimine göre değişir: ilkbaharda çiçek açmış ağaç, yazda gün batımı ve selviler, sonbaharda turuncu ağaçlar, kışta karlı dağlar ve çamlar. Çift bir şey seçmez; resim tarihten belirlenir.</span></div>
+<div><span class="n">3</span><span><b>Öne çıkan düğün:</b> En yakın düğün büyük kartta; kalan gün büyük rakamla, haftanın günüyle birlikte yazılır.</span></div>
+<div><span class="n">4</span><span><b>Boş ekranlar:</b> Yuvarlak simge yerine giriş ekranındaki kemerli çizim ve yüzükler.</span></div>
+<div><span class="n">5</span><span><b>Canlı önizleme:</b> Yeni düğün formunda kart, yazdıkça listede görüneceği hâliyle güncellenir.</span></div>
+<div><span class="n">6</span><span><b>Kısa organizatör kodu:</b> Organizatörün 8 karakterlik bir kodu var (7K3Q-9XMP gibi). Çift kodu yazınca organizatörün adını görür ve doğru kişiyse ekler. Kodu organizatör paylaştığı için onay onda kalır. Paylaş düğmesi şu metni gönderir: “DüğünPlan organizatör kodum: 7K3Q-9XMP”.</span></div>
+<div><span class="n">7</span><span><b>Baş harf:</b> Sağ üstteki genel simge yerine profildeki gibi adının baş harfi; dokununca profil açılır.</span></div>
+<div><span class="n">8</span><span><b>Arşiv bölümü:</b> Arşivlenen düğünler listeyi kalabalıklaştırmaz; altta kapalı bir bölümde durur.</span></div>
+</div>
+
+<h2><span class="n">1</span> <span class="n">2</span> Kapak resimleri</h2>
+<div class="gal">
+<figure><div class="big" data-s="ilkbahar" data-k="big"></div><figcaption>İlkbahar · Mart–Mayıs</figcaption></figure>
+<figure><div class="big" data-s="yaz" data-k="big"></div><figcaption>Yaz · Haziran–Ağustos</figcaption></figure>
+<figure><div class="big" data-s="sonbahar" data-k="big"></div><figcaption>Sonbahar · Eylül–Kasım</figcaption></figure>
+<figure><div class="big" data-s="kis" data-k="big"></div><figcaption>Kış · Aralık–Şubat</figcaption></figure>
+</div>
+
+<h2>Ekranlar</h2>
+<div class="g">
+
+<!-- S05 liste -->
+<div><div class="ph"><div class="bar">Düğünlerim<span class="sp"></span><span class="n">7</span><span class="av">A</span></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"><span class="chip"><i class="ti ti-user-check"></i>Organizatör: Selin Kaya</span></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="ev"><div class="th" data-s="sonbahar" data-k="th"></div><div class="tx"><div class="tt">Nişan töreni</div><div class="mu">4 Eylül 2027 · Ankara</div></div><div class="cnt"><b>255</b><span>gün</span></div></div>
+<div class="arc"><i class="ti ti-archive"></i><span class="sp">Arşivlenen düğünler (1)</span><span class="n">8</span><i class="ti ti-chevron-down"></i></div>
+<div class="pb" style="margin-top:16px"><i class="ti ti-plus"></i>Düğün oluştur</div>
+</div></div><div class="cap"><span class="n">1</span> <span class="n">2</span> <span class="n">3</span> S05 Düğünlerim (çift)</div></div>
+
+<!-- S05 boş -->
+<div><div class="ph"><div class="bar">Düğünlerim<span class="sp"></span><span class="av">A</span></div><div class="bd c">
+<div data-k="arch" data-s="yaz" style="margin-top:18px"></div>
+<div class="ser" style="font-size:20px;margin-top:8px">İlk düğününü oluştur</div>
+<div class="mu" style="margin-top:6px;font-size:14px">Başlığı, tarihi ve şehri girerek planlamaya başla.</div>
+<div class="pb" style="margin-top:20px"><i class="ti ti-plus"></i>Düğün oluştur</div>
+</div></div><div class="cap"><span class="n">4</span> S05 boş liste</div></div>
+
+<!-- S06 yeni -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Yeni düğün</div><div class="bd">
+<div class="mu" style="font-size:12px;margin:0 0 2px 4px">Önizleme</div>
+<div class="hero" style="margin-top:0"><div class="ban sm" data-s="yaz" data-k="ban"></div>
+<div class="hb" style="padding:10px 12px"><div class="tx"><div class="ht" style="font-size:16px">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b style="font-size:22px">171</b><span>gün kaldı</span></div></div></div>
+<div class="card" style="margin-top:12px">
+<div class="lb" style="margin-top:0">Başlık</div><div class="in"><i class="ti ti-heart"></i>Ayşe ile Mert'in düğünü</div>
+<div class="lb">Tarih</div><div class="in"><i class="ti ti-calendar"></i>12 Haziran 2027</div>
+<div class="lb">Şehir</div><div class="in"><i class="ti ti-map-pin"></i>İzmir</div>
+</div>
+<div class="note"><i class="ti ti-lock"></i> Düğün tarihi oluşturduktan sonra değiştirilemez.</div>
+<div class="pb">Düğünü oluştur</div>
+</div></div><div class="cap"><span class="n">5</span> S06 Düğün formu (yeni)</div></div>
+
+<!-- S06 ayarlar -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Düğün ayarları</div><div class="bd">
+<div class="hero" style="margin-top:0"><div class="ban sm" data-s="yaz" data-k="ban"></div>
+<div class="hb" style="padding:10px 12px"><div class="tx"><div class="ht" style="font-size:16px">Ayşe ile Mert'in düğünü</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b style="font-size:22px">171</b><span>gün kaldı</span></div></div></div>
+<div class="card" style="margin-top:12px">
+<div class="lb" style="margin-top:0">Başlık</div><div class="in"><i class="ti ti-heart"></i>Ayşe ile Mert'in düğünü</div>
+<div class="lb">Tarih</div><div class="in ro"><i class="ti ti-lock"></i><span style="flex:1">12 Haziran 2027</span><span class="mu" style="font-size:11px">değiştirilemez</span></div>
+<div class="lb">Şehir</div><div class="in"><i class="ti ti-map-pin"></i>İzmir</div>
+<div class="pb" style="opacity:.5">Kaydet</div>
+</div>
+<div class="sec">Organizatör</div>
+<div class="card">
+<div class="lb" style="margin-top:0">Organizatör kodu</div><div class="in"><i class="ti ti-key"></i><span class="mono">7K3Q-9XMP</span></div>
+<div class="hint">8 karakterlik kodu organizatörün kendi panelinden sana gönderir.</div>
+<div class="who"><span class="av" style="width:36px;height:36px">S</span><div style="flex:1"><div style="font-weight:500">Selin Kaya</div><div class="mu" style="font-size:12px">Organizatör</div></div><i class="ti ti-circle-check" style="color:#3B6D11;font-size:20px"></i></div>
+<div class="pb">Organizatör olarak ekle</div>
+</div>
+<div class="tb c dg" style="margin-top:14px"><i class="ti ti-archive"></i> Düğünü arşivle</div>
+</div></div><div class="cap"><span class="n">6</span> S06 Düğün ayarları (sahip): kod yazılınca organizatörün adı görünür</div></div>
+
+<!-- S21 -->
+<div><div class="ph"><div class="bar">Organizatör paneli<span class="sp"></span><span class="av">S</span></div><div class="bd">
+<div class="ser" style="font-size:20px">Merhaba, Selin</div>
+<div class="mu" style="margin-bottom:4px">2 düğün sana atandı. En yakını 171 gün sonra.</div>
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="ev"><div class="th" data-s="kis" data-k="th"></div><div class="tx"><div class="tt">Deniz ile Can</div><div class="mu">5 Şubat 2028 · Muğla</div></div><div class="cnt"><b>409</b><span>gün</span></div></div>
+<div class="card" style="margin-top:14px">
+<div style="display:flex;align-items:center;gap:6px"><span style="font-weight:500;flex:1">Organizatör kodun</span><span class="n">6</span></div>
+<div class="scode">7K3Q-9XMP</div>
+<div class="mu" style="font-size:12px;margin-top:6px">Çift bu kodu yazınca adını görür ve seni düğününe ekleyebilir.</div>
+<div class="row2"><div class="ob"><i class="ti ti-copy"></i>Kopyala</div><div class="ob"><i class="ti ti-share"></i>Paylaş</div></div>
+<div class="tb c" style="margin-top:10px;font-size:12px"><i class="ti ti-refresh"></i> Yeni kod al</div>
+</div>
+</div></div><div class="cap"><span class="n">6</span> S21 Organizatör paneli</div></div>
+
+<!-- S21 boş -->
+<div><div class="ph"><div class="bar">Organizatör paneli<span class="sp"></span><span class="av">S</span></div><div class="bd c">
+<div data-k="arch" data-s="yaz" style="margin-top:6px"></div>
+<div class="ser" style="font-size:19px;margin-top:6px">Henüz sana atanmış düğün yok</div>
+<div class="mu" style="margin:4px 0 12px">Kodunu çiftle paylaş; seni eklediklerinde düğün burada görünür.</div>
+<div class="card" style="text-align:left">
+<div style="display:flex;align-items:center;gap:6px"><span style="font-weight:500;flex:1">Organizatör kodun</span><span class="n">6</span></div>
+<div class="scode">7K3Q-9XMP</div>
+<div class="mu" style="font-size:12px;margin-top:6px">Çift bu kodu yazınca adını görür ve seni düğününe ekleyebilir.</div>
+<div class="row2"><div class="ob"><i class="ti ti-copy"></i>Kopyala</div><div class="ob"><i class="ti ti-share"></i>Paylaş</div></div>
+<div class="tb c" style="margin-top:10px;font-size:12px"><i class="ti ti-refresh"></i> Yeni kod al</div>
+</div>
+</div></div><div class="cap"><span class="n">4</span> <span class="n">6</span> S21 boş liste</div></div>
+
+<!-- Organizatörün gördüğü -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Düğün bilgileri</div><div class="bd">
+<div class="hero" style="margin-top:0"><div class="ban" data-s="yaz" data-k="ban"></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="card" style="margin-top:12px;padding:4px 12px">
+<div class="irow"><i class="ti ti-calendar"></i><div><div class="mu" style="font-size:12px">Tarih</div><div style="font-size:15px">12 Haziran 2027, Cumartesi</div></div></div>
+<div class="irow"><i class="ti ti-map-pin"></i><div><div class="mu" style="font-size:12px">Şehir</div><div style="font-size:15px">İzmir</div></div></div>
+</div>
+<div class="note">Düğün bilgilerini yalnız çift değiştirebilir. Planlama ekranları sonraki aşamalarda eklenecek.</div>
+</div></div><div class="cap">Organizatörün gördüğü düğün (salt okunur)</div></div>
+</div>
+
+<h2>Ara durumlar</h2>
+<div class="g">
+
+<div><div class="ph"><div class="bar">Düğünlerim<span class="sp"></span><span class="av">A</span></div><div class="bd">
+<div class="sk" style="height:168px;border-radius:20px;margin-top:6px"></div><div class="sk" style="height:80px"></div>
+<div class="mu c" style="margin-top:14px;font-size:12px">Liste yüklenirken kartların biçiminde yer tutucular görünür.</div>
+</div></div><div class="cap">1. Yükleniyor (S05)</div></div>
+
+<div><div class="ph"><div class="bar">Düğünlerim<span class="sp"></span><span class="av">A</span></div><div class="bd c">
+<div class="ic"><i class="ti ti-wifi-off"></i></div>
+<div style="font-size:15px">Düğünler yüklenemedi.</div>
+<div class="mu" style="margin-top:4px">İnternet bağlantısı yok. Bağlantını kontrol edip tekrar dene.</div>
+<div class="pb" style="margin-top:18px">Tekrar dene</div>
+</div></div><div class="cap">2. Hata (S05)</div></div>
+
+<div><div class="ph"><div class="bar">Düğünlerim<span class="sp"></span><span class="av">A</span></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban"><span class="chip"><i class="ti ti-clock"></i>Sunucuya gönderilmeyi bekliyor</span></div>
+<div class="hb"><div class="tx"><div class="ht">Ayşe ile Mert'in düğünü</div><div class="mu">12 Haziran 2027, Cumartesi · İzmir</div></div><div class="cd"><b>171</b><span>gün kaldı</span></div></div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">İnternet zayıfken oluşturulan düğün kesinleşmiş gösterilmez.</div>
+</div></div><div class="cap">3. Bekleyen kayıt (S05)</div></div>
+
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Yeni düğün</div><div class="bd">
+<div class="card">
+<div class="lb" style="margin-top:0">Başlık</div><div class="in"><i class="ti ti-heart"></i>Ayşe ile Mert'in düğünü</div>
+<div class="lb">Tarih</div><div class="in" style="border:2px solid #652E42"><i class="ti ti-calendar"></i>12 Haziran 2027</div>
+<div class="cal"><span class="h">Pt</span><span class="h">Sa</span><span class="h">Ça</span><span class="h">Pe</span><span class="h">Cu</span><span class="h">Ct</span><span class="h">Pz</span>
+<span class="x">31</span><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span class="s">12</span><span>13</span></div>
+<div class="hint">Türkçe takvim açılır; geçmiş bir gün seçilemez.</div>
+</div>
+</div></div><div class="cap">4. Tarih seçimi (S06)</div></div>
+
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Düğün ayarları</div><div class="bd">
+<div class="sec" style="margin-top:4px">Organizatör</div>
+<div class="card">
+<div class="lb" style="margin-top:0">Organizatör kodu</div><div class="in er"><i class="ti ti-key"></i><span class="mono">7K3Q-9XMB</span></div>
+<div class="et">Bu kod etkin bir organizatöre ait değil. Kodu kontrol et.</div>
+<div class="pb" style="opacity:.5">Organizatör olarak ekle</div>
+</div>
+<div class="sec">Organizatör atanmışsa</div>
+<div class="card">
+<div style="display:flex;gap:10px;align-items:center"><span class="av" style="width:36px;height:36px">S</span><div style="flex:1"><div style="font-weight:500">Selin Kaya</div><div class="mu" style="font-size:12px">Bu düğünün organizatörü</div></div></div>
+<div class="ob">Organizatörü kaldır</div>
+</div>
+</div></div><div class="cap">5. Organizatör kodu hatası ve atanmış hâl</div></div>
+
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Düğün ayarları</div><div class="bd"><div class="card"><div class="lb">Başlık</div><div class="in"></div></div></div>
+<div class="dim"><div class="dlg">
+<div style="font-weight:500;font-size:18px">Düğünü arşivle?</div>
+<div class="mu" style="margin-top:8px;font-size:14px">Arşivlenen düğün listende kalır, ama bilgileri değiştirilemez ve planlama yapılamaz.</div>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:18px"><span class="tb">Vazgeç</span><span class="tb dg">Arşivle</span></div>
+</div></div></div><div class="cap">6. Arşivleme onayı</div></div>
+
+<div><div class="ph"><div class="bar">Organizatör paneli<span class="sp"></span><span class="av">S</span></div><div class="bd"><div class="card"><div style="font-weight:500">Organizatör kodun</div><div class="scode">7K3Q-9XMP</div></div></div>
+<div class="dim"><div class="dlg">
+<div style="font-weight:500;font-size:18px">Yeni kod alınsın mı?</div>
+<div class="mu" style="margin-top:8px;font-size:14px">Eski kod artık çalışmaz. Seni daha önce ekleyen çiftlerin düğünleri listende kalır.</div>
+<div style="display:flex;justify-content:flex-end;gap:22px;margin-top:18px"><span class="tb">Vazgeç</span><span class="tb">Yeni kod al</span></div>
+</div></div></div><div class="cap">7. Yeni kod onayı (S21)</div></div>
+</div>
+
+<script src="P04-kapak.js"></script></body></html>

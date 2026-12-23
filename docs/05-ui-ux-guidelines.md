@@ -8,6 +8,10 @@ Sıcak kırık beyaz (#FCF9F6) zeminde koyu bordo (#652E42) DüğünPlan başlı
 
 P03'teki S01–S04 aynı renk ailesini kullanır: kırık beyaz zemin, beyaz form kartları, bordo düğmeler, altın ayrıntılar. S01'in üstünde P01 kıyı çizimi küçük boyutta yer alır ve açılışta bir kez canlanır; diğer ekranlar kısa bir belirmeyle açılır. Animasyon azaltma tercihi açıksa ekranlar hareketsiz açılır. Mesajlar ekranın içinde hata kutusu veya bilgi notu olarak gösterilir. Ölçüler ve renkler [P-3.7](../prompts/03-hesap.md#p-37) içinde, onaylanan görünüm [taslakta](ekranlar/P03-taslak.png).
 
+## Düğün ekranları
+
+P04'teki S05, S06 ve S21 aynı renk ailesini sürdürür. Düğün kartlarının üstünde mevsime göre değişen, kodla çizilmiş bir göl ve düğün kemeri manzarası bulunur: ilkbaharda çiçek açmış ağaç, yazda gün batımı ve selviler, sonbaharda turuncu ağaçlar, kışta karlı dağlar ve çamlar. En yakın düğün büyük kartta kalan gün sayısıyla gösterilir. Boş listelerde kemerli bir çizim ve yüzükler yer alır. Organizatör kodu tek bakışta okunacak biçimde iri ve aralıklı yazılır. Ölçüler ve renkler [P-4.7](../prompts/04-dugun.md#p-47) içinde, onaylanan görünüm [P04 taslağında](ekranlar/P04-taslak.png).
+
 ## Sonraki ekranlar
 
 - Formlarda kalıcı etiket, alan altında düzeltme önerisi ve klavye açıldığında kaydırma sağla. Dokunma hedefi en az 48 dp olsun.

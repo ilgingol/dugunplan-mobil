@@ -71,3 +71,6 @@ P03'ten itibaren DugunPlanApp kendi ProviderScope'unu kurar ve MaterialApp.route
 
 Telefon denemesi canlı projeye yazmaz. Hata ayıklama derlemesi `--dart-define=DUGUNPLAN_EMULATOR=true` ile Auth (9099) ve Firestore (8085) emülatörlerine bağlanır; telefon `adb reverse` ile bilgisayara yönlenir. Şifresiz HTTP izni yalnız debug kaynaklarında ve yalnız 127.0.0.1/localhost içindir. Release derleme her zaman gerçek Firebase'i kullanır.
 
+### Düğün modülü ve role göre başlangıç
+
+P04'ten itibaren etkin hesabın başlangıç sayfası role göre seçilir: çift S05, organizatör S21; tedarikçi ve yönetici kendi sayfaları gelene kadar S04. Rol kesinleşmiş profilden okunur; rol değişince önceki rolün sayfaları yığından çıkar. Düğün ekranları lib/features/events altındadır ve P03'ün ortak arayüz parçalarını taşımadan kullanır. Organizatör ataması organizer_codes koleksiyonundaki 8 karakterlik kodla yapılır; ücretsiz planda sunucu işlevi olmadığı için kodun güncel olduğunu ve organizatörün etkin olduğunu güvenlik kuralları denetler. Kapak resimleri docs/ekranlar/P04-kapak.js tarifine göre CustomPainter ile çizilir; resim dosyası, internet ve ek paket kullanılmaz. Paylaşım için share_plus eklenir. Liste sıralaması istemcide yapıldığı için birleşik indeks gerekmez.
