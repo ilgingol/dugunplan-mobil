@@ -589,3 +589,67 @@ Bulguların hepsi plana işlendi:
 docs/02, 03, 04, 05 ve 06 ile rehber P05'e göre güncellendi. Taslak, taslağın tarayıcı hâli ve kapak dosyası docs/ekranlar/ altına kopyalandı.
 
 Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p05-sonuc"></a>
+
+## 23.12.2026 · P05 uygulama sonuçları
+
+Plan 3d99798 ile koddan önce kaydedildi. Kod kaydı: b82b52b (P-5.1–P-5.10). Hiçbir kayıt uzak depoya gönderilmedi. Telefon denemesi kullanıcının isteğiyle sonraya bırakıldı; bu yüzden P-5.11 tamamlanmadı.
+
+### Bağımlılıklar
+
+Yeni paket eklenmedi; pubspec.yaml ve pubspec.lock değişmedi.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler önceki aşamalardaki gibi ASCII yollu geçici kopyada çalıştırıldı. Proje de aynı komutla biçimlendirildi ve iki kopyanın lib ile test klasörleri karşılaştırıldı; fark yok.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | 14 dosyanın biçimi düzeldi; proje ve geçici kopya aynı |
+| `flutter analyze` | Sorun yok (firebase/node_modules varken de) |
+| `flutter test` | 963/963 geçti (P04 sonunda 821). P01 testleri, P04'ün dört altın görüntüsü ve offline_test değişmedi |
+| `npm ci` ve `npm test` (firebase/) | 147/147 kural testi geçti (P04'te 101). closed.test.mjs 14 testten 8'e indi, çünkü altı planlama koleksiyonu (budgets, expenses, guests, rsvps, tables, tasks) oradan plan.test.mjs'e taşındı; plan.test.mjs 52 test ekledi |
+| `flutter test test/events/cover_test.dart --update-goldens --name "AC-5.7 .* (morning\|night) kapağı referansla"` | Sabah ve gecenin sekiz altın görüntüsü üretildi (test/goldens/cover_*_morning.png, cover_*_night.png); P04'ün dört görüntüsü md5 ile karşılaştırıldı, değişmedi |
+| `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` | Başarılı (Gradle 30,5 sn); apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı. APK b82b52b'deki kodla derlendi, telefona kurulmadı |
+
+Yeni test dosyaları: test/plan/plan_rules_test.dart, data_failure_test.dart, plan_screen_test.dart, layout_test.dart ve motion_test.dart. Ortak kurulum test/plan/plan_helpers.dart'ta, sahte depolar test/plan/fakes.dart'tadır.
+
+Kapaklar: sekiz yeni altın görüntü, P05-kapak.js'in Edge'de 600×400 çizdiği sabah ve gece kapaklarıyla yan yana konup gözle karşılaştırıldı. Biçim, renk, yıldızlar, ay, kemer ışıkları ve yerleşim aynı. Piksel farkının ortalaması 255 üzerinden 0,17–0,41; hiçbir pikselde kanal farkı 40'ı geçmiyor. P04'te kabul edilen iki fark (bulanıklık şekil başına, filtre bölgesi yok) burada da geçerli.
+
+### Uygulama sırasındaki yorumlar
+
+- Dört Firestore deposunun ortak kodu (eventId koşullu sorgu, includeMetadataChanges, bozuk belgenin atlanması, hata çevirisi ve günlük) lib/core/firebase/synced_snapshots.dart'a konuldu. Bu dosya planın Çıktılar listesinde yoktu; yolu lib/core/firebase altında ve Firebase içe aktarması presentation ile domain dışında kaldı.
+- Çubuklar: ilk sürümde açılıştaki çubuklar, giriş denetleyicisi 250 ms'yi geçince başlıyordu. Başlatma bir kare geç işlendiği için çubuklar 650 ms yerine yaklaşık 672 ms'de bitiyordu; motion_test bunu yakaladı. Açılışta görünen çubuklar artık girişle aynı karede başlayan 650 ms'lik bir çubuk saatinin 250–650 ms aralığında dolar. P-5.6'daki tek 600 ms'lik giriş denetleyicisi korundu; sonradan gelen çubuklar kendi 400 ms'lik denetleyicisiyle dolar.
+- Dişlinin anlamsal adı IconButton'un tooltip'iyle verilir. Test, düğümde tooltip "Düğün ayarları" ve düğme işaretini denetler.
+- Sahte depoların akışları olayları bir sonraki mikro görevde ilettiği için ekran testleri veriden sonra birkaç kare bekleyerek denetler (P04'teki gibi).
+
+### P04 testlerinde yapılan değişiklikler
+
+P-5.10'da sayılanlar dışında P04 testi değişmedi.
+
+- test/events/fakes.dart: aynı belge ve liste için çok aboneli akış; iptal sayısı tutulur.
+- test/account/fakes.dart: pumpApp'e budgets, guests, tables, tasks ve links eklendi (varsayılanları sahte depolar ve boş harita).
+- test/events/event_screen_test.dart:
+  - openEventPage'e settings eklendi;
+  - "AC-4.6 belge gelene kadar yer tutucu ve başlık": "Plan özeti" ve 200 dp bekler;
+  - yeni "AC-5.5 ayarlar yolunda belge gelene kadar yer tutucu": "Düğün ayarları" ve 160 dp;
+  - "AC-4.6 organizatörde yer tutucu başlığı Düğün bilgileri" → "AC-4.6 organizatörde yer tutucu başlığı Plan özeti";
+  - "AC-4.6 ilk belgeye göre görünüm; animasyon tekrar başlamaz": settings: true ile açılır;
+  - "AC-4.6 arşivli düğün çifte bilgiler görünümüyle açılır" → "AC-5.5 ayarlar yolunda ilk belge arşivliyse S07 açılır";
+  - "AC-4.6 organizatör her zaman bilgiler görünümünü görür" → "AC-5.5 organizatör S07yi dişlisiz görür";
+  - "AC-4.6 önbellekten gelen belge süre kuralı olmadan görünür" ve iki "AC-4.6 {network, unknown} hatasında hata görünümü ve Tekrar dene" testi: son beklenti plan görünümü.
+- test/events/event_settings_test.dart: openSettings S07'deki dişliyle açar; "Arşivle çağrılır ve sayfa S05e döner" → "Arşivle çağrılır ve sayfa S07ye döner" (arşivli belge yayılır, S07 ve arşiv notu beklenir); "onay 10 saniyede gelmezse de sayfa kapanır": ayarların kalkması ve S07 beklenir.
+- test/events/organizer_panel_test.dart: "karta dokununca bilgiler görünümü açılır" → "karta dokununca plan özeti açılır".
+- test/events/layout_test.dart: "S06 ayarları organizatörsüz", "S06 ayarları organizatörlü" ve "Arşiv iletişim kutusu" dişliyle açılır; "Düğün bilgileri" görünümü çıkarıldı.
+- test/events/cover_test.dart: "AC-4.7 shouldRepaint yalnız mevsim veya pencere değişince" → "AC-5.7 shouldRepaint yalnız mevsim, pencere veya ışık değişince"; yeni testler: dört mevsim × üç ışıkta dört pencere, kartların ve önizlemenin ışığı, sekiz altın görüntü.
+- test/events/router_test.dart: yeni "AC-5.5 ayarlar yolu" grubu (üç test); var olan testler değişmedi.
+- test/events/event_info_test.dart görünümle birlikte kaldırıldı (üç test); beklentileri plan_screen_test'te S07 için sınanır.
+
+### Çalıştırılmayanlar
+
+- P-5.11 telefon senaryoları 1–8 yapılmadı; kullanıcı telefonu bu aşamada bağlamamayı seçti. APK hazır ama kurulmadı, telefondaki uygulama verisi temizlenmedi.
+- docs/ekranlar/P05-S07.png, P05-S07-organizator.png ve P05-S05.png alınmadı; telefon görüntüleri taslakla karşılaştırılmadı. S07'nin açılış hareketi ve kapak ışıkları telefonda görülmedi; yalnız otomatik testlerle ve altın görüntülerle doğrulandı.
+- Bölümlerin dolu, boş, hata ve bekleme hâlleri bu aşamada telefonda zaten görülemez; otomatik testlerle doğrulandı.
+- P-5.12 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
+- Release derlemesi ve Android emülatörü (AVD) denenmedi.
