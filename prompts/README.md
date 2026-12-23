@@ -65,7 +65,7 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-4.11](04-dugun.md#p-411) | S21 Organizatör paneli ve düğün bilgileri | lib/features/events/presentation/organizer_panel_screen.dart, event_info_view.dart | events, organizer_codes | AC-4.11 | test/events/organizer_panel_test.dart, event_info_test.dart | Geçti ([görüntü](../docs/ekranlar/P04-S21.png)) |
 | [P-4.12](04-dugun.md#p-412) | Testler | test/events/, test/models/, test/account/ (P-4.12'de sayılanlar), firebase/tests/ | events, organizer_codes | AC-4.12 | flutter test, npm test | 821/821 ve 101/101 geçti |
 | [P-4.13](04-dugun.md#p-413) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-4.13 | Analiz, test, APK, telefon | [Sonuç](../docs/calisma-kaydi.md#p04-sonuc): 11 senaryo telefonda geçti (8 tek telefonla REST isteğiyle, 10 uygulama yeniden açılarak); 12'yi kullanıcı bildirdi; 1 görünüm hatası düzeltildi |
-| [P-4.14](04-dugun.md#p-414) | Canlı kurallar ve kendi hesaplarıyla deneme (onaya bağlı) | firebase/firestore.rules | events, organizer_codes | AC-4.14 | Kullanıcı denemesi | Yapılmadı; kullanıcı onayı bekleniyor |
+| [P-4.14](04-dugun.md#p-414) | Canlı kurallar ve kendi hesaplarıyla deneme (onaya bağlı) | firebase/firestore.rules | events, organizer_codes | AC-4.14 | Kullanıcı denemesi | [Kurallar yüklendi](../docs/calisma-kaydi.md#p-414-sonuc); kullanıcı kendi çift hesabıyla düğün oluşturdu ve onayladı |
 
 ## Yöntem
 

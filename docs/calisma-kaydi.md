@@ -495,3 +495,44 @@ Kullanıcı izniyle APK önceki sürümün üzerine kuruldu (aynı imza, kaldır
 ### Sonraki aşamaya not
 
 Kullanıcı, çift ile organizatörün birbirini tanımayabileceğini belirtti: çift organizatörü uygulamada bulup bir iletişim bağlantısıyla ulaşmalı, organizatör kodu oradan göndermeli. Kullanıcının kararıyla bu madde P10 Keşfet'in promptları yazılırken eklenecek: organizatörler listelenecek ve iletişim bilgisini kendi isteğiyle gösterecek. Kod yöntemi son adım olarak kalır, P04 değişmez.
+
+<a id="p-414-sonuc"></a>
+
+## 23.12.2026 · P-4.14 canlı kurallar ve kullanıcının kendi hesabı
+
+Kullanıcı canlı kuralların yüklenmesine ve telefona kuruluma ayrı ayrı açık onay verdi. Asistan kullanıcının şifresini görmedi ve girmedi; canlı veritabanına yazmadı.
+
+| Adım | Sonuç |
+| --- | --- |
+| Yüklenecek dosya | firebase/firestore.rules, son değişikliği 432d21b; geçici kopyadaki dosyayla bayt bayt aynı |
+| `npx firebase deploy --only firestore:rules --project <proje-kimliği> --non-interactive` | "Deploy complete". Yalnız Firestore kuralları yüklendi; indeks, başka hizmet veya veri yüklenmedi |
+| Derleyici uyarısı | `[W] 81:26 Unused variable: userId`. P-3.14'te kaydedilen uyarıyla aynı (adminUpdate işlevi); satır numarası P04 eklemeleriyle değişti. Davranışı etkilemez |
+| `flutter build apk --debug` (emülatör bayrağı yok) | Başarılı. İçinde 4e0eedf'teki düzeltme var. apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı |
+| `adb install -r` | Success; P-4.13'teki emülatör APK'sının üzerine kuruldu |
+
+### Kurulumdan sonra çıkan sorun
+
+P-3.14'ten farklı olarak kurulumdan önce telefondaki uygulama verisi temizlenmedi. Bu yüzden iki sorun çıktı:
+
+1. **Eski oturum açık kaldı.** Uygulama, P-4.13'teki emülatör deneme hesabının oturumuyla açıldı. Kullanıcı bu oturumda düğün oluşturdu ve S05'te "Sunucuya gönderilmeyi bekliyor" gördü. Telefon günlüğünde Firestore bağlantıları `UNAUTHENTICATED` ve `INVALID_REFRESH_TOKEN` ile kapanıyordu: emülatör hesabı canlı Auth'ta yok. Düğün canlı projeye ulaşmadı.
+2. **Profil yok görünümü açıldı.** Kullanıcı çıkış yapıp kendi hesabıyla girdi. Giriş başarılıydı, ama "Profilini tamamla" açıldı ve "Profili oluştur" sonuç vermedi.
+   - Asistan durumu telefon ekran görüntüsüyle gördü. Görüntü kişisel bilgi içerdiği için kaydedilmedi ve silindi.
+   - Bu sırada günlükte Firestore hatası yoktu. Neden kesin olarak doğrulanmadı.
+   - Muhtemel neden: emülatör ve canlı proje aynı proje kimliğini kullanıyor, bu yüzden uygulamanın yerel Firestore önbelleği ikisinde ortak. P-4.13 açılışında, kullanıcının canlı oturumu emülatör APK'sında açık geldiğinde, emülatör bu hesabın profili olmadığını bildirmişti. Bu sonuç önbellekte kaldı.
+
+Kullanıcının onayıyla `adb shell pm clear com.ilgingol.yeni.dugunplan` çalıştırıldı (Success). Yalnız telefondaki uygulama verisi silindi: emülatör deneme oturumu, deneme verilerinin önbelleği ve gönderilemeyen düğün. Canlı projede hiçbir şey silinmedi.
+
+### Kullanıcı denemesi
+
+Kullanıcı denediğini ve onayladığını bildirdi (asistan gözlemlemedi):
+- Kendi çift hesabıyla girdi ve düğün oluşturdu.
+- Düğün S05'te doğru başlık, tarih, şehir ve kalan günle göründü.
+- Düğün ayarlarında kilitli tarih kutusunun kesik çizgisi görünüyordu.
+
+Kullanıcı organizatör denemesi yapmadı. Bu adımla P04 sonuçlarındaki iki "çalıştırılmayan" madde kapandı: kurallar yüklendi ve kesik çizgi düzeltmesi telefonda kullanıcı tarafından görüldü.
+
+Canlı projede artık düğün oluşturma, emülatörde denenen kurallarla çalışıyor. Kullanıcının e-postası, kullanıcı kimliği ve proje kimliği bu kayda yazılmadı.
+
+### Sonraki aşamalara not
+
+Emülatör APK'sından sonra emülatör bayraksız APK kurulmadan önce telefondaki uygulama verisi temizlenmeli. Tersi yönde de aynısı geçerli. P-3.14'te bu yapılmıştı, P-4.14'te atlandı.
