@@ -123,7 +123,6 @@ void main() {
         RsvpStatus.declined,
       ]);
       expect(rows.map((r) => r.pending), [true, false, true]);
-      expect(rows.map((r) => r.hasRsvp), [true, false, true]);
     });
 
     test('statusCounts', () {

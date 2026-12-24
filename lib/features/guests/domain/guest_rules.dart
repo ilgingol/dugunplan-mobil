@@ -119,7 +119,6 @@ class GuestRow {
     required this.guest,
     required this.status,
     required this.pending,
-    required this.hasRsvp,
   });
 
   final Synced<Guest> guest;
@@ -127,9 +126,6 @@ class GuestRow {
 
   /// Davetlinin veya yanıtının bekleyen yazması var.
   final bool pending;
-
-  /// Okunan yanıtlarda bu kimlikte belge var.
-  final bool hasRsvp;
 }
 
 /// Bütün davetliler (bekleyenler dahil), Türkçe sırayla.
@@ -146,7 +142,6 @@ List<GuestRow> guestRowsOf(
         pending:
             g.hasPendingWrites ||
             (answers[g.value.id]?.hasPendingWrites ?? false),
-        hasRsvp: answers.containsKey(g.value.id),
       ),
   ];
   rows.sort((a, b) {
