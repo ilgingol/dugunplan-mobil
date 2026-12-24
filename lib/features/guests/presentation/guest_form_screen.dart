@@ -11,6 +11,10 @@ import '../../budget/presentation/budget_view_model.dart';
 import '../../events/presentation/event_texts.dart';
 import '../../events/presentation/event_view_model.dart';
 import '../../events/presentation/widgets/event_widgets.dart';
+import '../../seating/domain/seat_release.dart';
+import '../../seating/domain/seating_rules.dart';
+import '../../seating/presentation/seating_texts.dart';
+import '../../seating/presentation/seating_view_model.dart';
 import '../domain/guest.dart';
 import '../domain/guest_rules.dart';
 import '../domain/rsvp.dart';
@@ -43,6 +47,14 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
     guestId: widget.guestId,
   );
   WriteViewModel _write = WriteViewModel();
+
+  /// P-8.8: koltuk bırakma için masalar; formun hazır olmasını beklemez.
+  late final GuestTablesFeed _tables = GuestTablesFeed(
+    () => ref.read(tableRepositoryProvider).watchTables(widget.eventId),
+  );
+
+  /// Yazma başlamadan çıkan hata (masa bilgisi yok).
+  String? _blocked;
 
   /// "Kaydet ve yenisini ekle"den önceki yazmalar; bildirim sırasında
   /// atılamadıkları için sayfa kapanınca atılır.
@@ -163,6 +175,7 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
     _event.dispose();
     _data.removeListener(_onData);
     _data.dispose();
+    _tables.dispose();
     _write.removeListener(_onWrite);
     _write.dispose();
     for (final w in _oldWrites) {
@@ -183,17 +196,21 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
         _status != _data.latestStatus;
   }
 
-  void _save({required bool andNew}) {
+  String? _tableNameOf(Guest guest) => tableOf(guest, _tables.tables)?.label;
+
+  Future<void> _save({required bool andNew}) async {
     if (_write.busy) return;
     setState(() {
       _submitted = true;
       _added = null;
+      _blocked = null;
     });
     final name = collapse(_name.text);
     final phone = parsePhone(_phone.text);
     if (name.isEmpty || phone.error != null) return;
-    final Guest guest;
+    Guest guest;
     final RsvpStatus? status;
+    SeatRelease? seat;
     final latest = _data.latest;
     if (_editing && latest != null) {
       guest = latest.copyWith(
@@ -204,6 +221,25 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
         clearSide: _side == null,
       );
       status = _status != _data.foundStatus ? _status : null;
+      // P-8.8: Geliyor'dan çıkan masalı davetlinin koltuğu boşalır.
+      if (latest.tableId != null &&
+          _data.foundStatus == RsvpStatus.attending &&
+          _status != RsvpStatus.attending) {
+        if (!_tables.usable) {
+          setState(() => _blocked = SeatingTexts.tablesMissing);
+          return;
+        }
+        final ok = await confirmDialog(
+          context,
+          title: SeatingTexts.unseatTitle,
+          text: SeatingTexts.unseatText(latest.name, _tableNameOf(latest)),
+          confirm: SeatingTexts.unseatConfirm(statusLabel(_status)),
+        );
+        if (!ok || !mounted || _write.busy) return;
+        final current = _data.latest ?? latest;
+        seat = seatReleaseOf(current, _tables.tables);
+        guest = guest.copyWith(clearTableId: true);
+      }
     } else {
       guest = Guest(
         id: _id,
@@ -215,8 +251,11 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
       status = _status;
     }
     _action = andNew ? _Action.saveAndNew : _Action.save;
+    final toSave = guest;
     _write.run(
-      () => ref.read(guestRepositoryProvider).saveGuest(guest, status: status),
+      () => ref
+          .read(guestRepositoryProvider)
+          .saveGuest(toSave, status: status, seat: seat),
     );
   }
 
@@ -224,27 +263,44 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
     if (_write.busy) return;
     final latest = _data.latest;
     if (latest == null) return;
+    final seated = latest.tableId != null;
+    if (seated && !_tables.usable) {
+      setState(() => _blocked = SeatingTexts.tablesMissing);
+      return;
+    }
+    setState(() => _blocked = null);
     final ok = await confirmDialog(
       context,
       title: GuestsTexts.deleteTitle,
-      text: GuestsTexts.deleteText(latest.name),
+      text: seated
+          ? SeatingTexts.deleteSeatedText(latest.name, _tableNameOf(latest))
+          : GuestsTexts.deleteText(latest.name),
       confirm: GuestsTexts.deleteConfirm,
       confirmColor: Palette.error,
     );
     if (!ok || !mounted || _write.busy) return;
+    final current = _data.latest ?? latest;
+    final seat = seatReleaseOf(current, _tables.tables);
     _action = _Action.delete;
     _data.holdGone = true;
     final hasRsvp = _data.hasRsvp;
     _write.run(
       () => ref
           .read(guestRepositoryProvider)
-          .deleteGuest(latest.id, hasRsvp: hasRsvp),
+          .deleteGuest(current.id, hasRsvp: hasRsvp, seat: seat),
     );
   }
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_event, _data, _write, _name, _phone]),
+    listenable: Listenable.merge([
+      _event,
+      _data,
+      _tables,
+      _write,
+      _name,
+      _phone,
+    ]),
     builder: (context, _) {
       final busy = _write.busy;
       return PopScope(
@@ -315,13 +371,14 @@ class _GuestFormScreenState extends ConsumerState<GuestFormScreen> {
     final canSave = !busy && (!_editing || _changed);
     void edited() {
       _write.clearError();
+      if (_blocked != null) setState(() => _blocked = null);
     }
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_write.error != null) ...[
-          ErrorBox(_write.error!),
+        if ((_blocked ?? _write.error) != null) ...[
+          ErrorBox((_blocked ?? _write.error)!),
           const SizedBox(height: 14),
         ],
         if (_added != null) ...[

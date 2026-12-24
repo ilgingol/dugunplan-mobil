@@ -94,9 +94,10 @@ beforeEach(async () => {
   await seed(env, 'rsvps/k3', rsvp({ eventId: 'd3' }));
   await seed(env, 'guests/k4', guest({ eventId: 'd4' }));
   await seed(env, 'rsvps/k4', rsvp({ eventId: 'd4' }));
-  // Kurallar devre dışıyken hazırlanan masalı davetli (P08 yazacak).
+  // Kurallar devre dışıyken hazırlanan masalı davetli ve masası (P-8.9).
   await seed(env, 'guests/m2', guest({ name: 'Masalı Konuk', tableId: 't1' }));
   await seed(env, 'rsvps/m2', rsvp({ status: 'attending' }));
+  await seed(env, 'tables/t1', { eventId: 'd2', label: 'Masa 1', capacity: 8, guestIds: ['m2'] });
   // Yanıtı olmayan (yarım kalmış) davetli.
   await seed(env, 'guests/y2', guest({ name: 'Yanıtsız Konuk' }));
 });
@@ -250,10 +251,12 @@ describe('AC-7.3 güncelleme', () => {
     await assertFails(updateDoc(ref, { status: deleteField() }));
   });
 
-  test('masalı davetlinin yanıtı Gelmiyor yapılamaz; diğerleri yapılabilir', async () => {
+  test('masalı davetlinin yanıtı Gelmiyor veya Bekliyor yapılamaz', async () => {
+    // P-8.9: koltuk yalnız Geliyor yanıtlı davetliye aittir (P-8.3).
     const db = verifiedDb(env, 'ayse');
     await assertFails(updateDoc(doc(db, 'rsvps', 'm2'), { status: 'declined' }));
-    await assertSucceeds(updateDoc(doc(db, 'rsvps', 'm2'), { status: 'pending' }));
+    await assertFails(updateDoc(doc(db, 'rsvps', 'm2'), { status: 'pending' }));
+    await assertSucceeds(updateDoc(doc(db, 'rsvps', 'm2'), { status: 'attending' }));
   });
 
   test('başkası, doğrulanmamış ve oturumsuz kullanıcı güncelleyemez', async () => {

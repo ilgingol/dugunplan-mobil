@@ -207,6 +207,20 @@ void main() {
       expect((r.tableCount, r.attending, r.seated), (1, 0, 0));
       expect(r.hasPending, isTrue);
     });
+
+    test('P-8.1: sahipsiz tableId ve bekleyen masaya bağlı davetli yerleşmiş '
+        'sayılmaz', () {
+      final r = seatingOf(
+        [s1(table('t1')), s(table('t2'), pending: true)],
+        [
+          s1(guest('g1', table: 't1')),
+          s1(guest('g2', table: 'silinmis')),
+          s1(guest('g3', table: 't2')),
+        ],
+        [s1(rsvp('g1', yes)), s1(rsvp('g2', yes)), s1(rsvp('g3', yes))],
+      );
+      expect((r.attending, r.seated), (3, 1));
+    });
   });
 
   group('AC-5.3 tasksOf', () {

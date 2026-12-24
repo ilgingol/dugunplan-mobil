@@ -1,7 +1,8 @@
 // Planlama koleksiyonlarının okuma kuralları: AC-5.2. Sahip ve atanmış
 // organizatör okur; diğer herkes reddedilir. Yazmalar kendi modülünde açılır:
 // budgets ve expenses P06'da (budget.test.mjs), guests ve rsvps P07'de
-// (guests.test.mjs); tables ve tasks için yazmalar kapalıdır.
+// (guests.test.mjs), tables P08'de (tables.test.mjs); tasks için yazmalar
+// kapalıdır.
 import { after, before, beforeEach, describe, test } from 'node:test';
 import { assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
 import {
@@ -151,9 +152,9 @@ for (const [name, sample] of Object.entries(samples)) {
       await assertFails(getDoc(doc(db, name, 'hic')));
     });
 
-    // P-6.9: giderlerin, P-7.9: davetli ve yanıtların yazma kuralları kendi
-    // dosyalarındadır.
-    test('sahip ve organizatör oluşturamaz, güncelleyemez, silemez', { skip: ['expenses', 'guests', 'rsvps'].includes(name) }, async () => {
+    // P-6.9: giderlerin, P-7.9: davetli ve yanıtların, P-8.9: masaların yazma
+    // kuralları kendi dosyalarındadır.
+    test('sahip ve organizatör oluşturamaz, güncelleyemez, silemez', { skip: ['expenses', 'guests', 'rsvps', 'tables'].includes(name) }, async () => {
       for (const uid of ['ayse', 'selin']) {
         const db = verifiedDb(env, uid);
         await assertFails(setDoc(doc(db, name, 'yeni'), sample('d2')));

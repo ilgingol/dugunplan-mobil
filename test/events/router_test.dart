@@ -16,6 +16,8 @@ import 'package:dugunplan/features/events/presentation/organizer_panel_screen.da
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
 import 'package:dugunplan/features/guests/presentation/guest_form_screen.dart';
 import 'package:dugunplan/features/guests/presentation/guests_screen.dart';
+import 'package:dugunplan/features/seating/presentation/seating_screen.dart';
+import 'package:dugunplan/features/seating/presentation/table_form_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
@@ -23,6 +25,7 @@ import 'package:go_router/go_router.dart';
 import '../account/fakes.dart';
 import '../budget/budget_helpers.dart' show fillBudget, openBudgetPage;
 import '../guests/guests_helpers.dart' show fillGuests, openGuestsPage;
+import '../seating/seating_helpers.dart' show fillSeating, openSeatingPage;
 import 'fakes.dart';
 
 GoRouter routerOf(WidgetTester tester) =>
@@ -662,6 +665,105 @@ void main() {
       expect(stack(tester), ['/organizator']);
       expect(find.byType(GuestsScreen), findsNothing);
       expect(find.byType(GuestFormScreen), findsNothing);
+    });
+  });
+
+  group('AC-8.4 masa yolları', () {
+    String? target(String location, UserRole? role) => redirectFor(
+      SessionStatus.active,
+      registering: false,
+      location: location,
+      role: role,
+    );
+
+    test('yollar', () {
+      expect(Paths.seating('d1'), '/dugunler/d1/masalar');
+      expect(Paths.newTable('d1'), '/dugunler/d1/masalar/yeni');
+      expect(Paths.table('d1', 't1'), '/dugunler/d1/masalar/t1');
+      expect(Paths.organizerSeating('d1'), '/organizator/d1/masalar');
+      expect(Paths.organizerNewTable('d1'), '/organizator/d1/masalar/yeni');
+      expect(Paths.organizerTable('d1', 't1'), '/organizator/d1/masalar/t1');
+    });
+
+    test('çifte yalnız /dugunler altındaki masa yolları izinli', () {
+      for (final path in [
+        '/dugunler/abc/masalar',
+        '/dugunler/abc/masalar/yeni',
+        '/dugunler/abc/masalar/t1',
+      ]) {
+        expect(target(path, UserRole.couple), isNull, reason: path);
+        expect(target(path, UserRole.organizer), Paths.organizer, reason: path);
+        expect(target(path, UserRole.vendor), Paths.profile, reason: path);
+        expect(target(path, UserRole.admin), Paths.profile, reason: path);
+        expect(target(path, null), Paths.profile, reason: path);
+      }
+      for (final path in [
+        '/dugunler//masalar',
+        '/dugunler/abc/masalar/',
+        '/dugunler/abc/masalar/t1/x',
+        '/dugunler/abc/masalarx',
+      ]) {
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+      }
+    });
+
+    test('organizatöre yalnız /organizator altındaki masa yolları izinli', () {
+      for (final path in [
+        '/organizator/abc/masalar',
+        '/organizator/abc/masalar/yeni',
+        '/organizator/abc/masalar/t1',
+      ]) {
+        expect(target(path, UserRole.organizer), isNull, reason: path);
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+        expect(target(path, UserRole.vendor), Paths.profile, reason: path);
+      }
+      expect(
+        target('/organizator/abc/masalar/t1/x', UserRole.organizer),
+        Paths.organizer,
+      );
+    });
+
+    testWidgets('S07 → S12 → masa formu yığını ve geri tuşu', (tester) async {
+      await openSeatingPage(tester, open: 't1', prepare: fillSeating);
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/masalar',
+        '/dugunler/d1/masalar/t1',
+      ]);
+      expect(find.byType(TableFormScreen), findsOneWidget);
+      final route = ModalRoute.of(
+        tester.element(find.byType(TableFormScreen)),
+      )!;
+      expect((route as PageRoute<void>).fullscreenDialog, isTrue);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.byType(SeatingScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler', '/dugunler/d1']);
+    });
+
+    testWidgets('organizatör S21 → S07 → S12 → yeni masa yığını', (
+      tester,
+    ) async {
+      await openSeatingPage(tester, role: UserRole.organizer, open: 'new');
+      expect(stack(tester), [
+        '/organizator',
+        '/organizator/d1',
+        '/organizator/d1/masalar',
+        '/organizator/d1/masalar/yeni',
+      ]);
+    });
+
+    testWidgets('masa formu açıkken rol değişince yalnız yeni başlangıç '
+        'kalır', (tester) async {
+      final b = await openSeatingPage(tester, open: 'new');
+      b.profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(SeatingScreen), findsNothing);
+      expect(find.byType(TableFormScreen), findsNothing);
     });
   });
 }

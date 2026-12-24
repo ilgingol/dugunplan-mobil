@@ -40,11 +40,25 @@ void openGuests(BuildContext context, String eventId) {
   if (path != null) context.push(path);
 }
 
-/// Açılmış bölümler (P-6.4, P-7.4). Sonraki modüller kendi satırını ekler:
-/// P08 tables, P09 tasks.
+/// S12'yi oturumdaki rolün yolunda açar (P-8.4); rol yoksa bir şey yapmaz.
+void openSeating(BuildContext context, String eventId) {
+  final role = ProviderScope.containerOf(
+    context,
+    listen: false,
+  ).read(sessionProvider).state.shown?.role;
+  final path = switch (role) {
+    UserRole.couple => Paths.seating(eventId),
+    UserRole.organizer => Paths.organizerSeating(eventId),
+    _ => null,
+  };
+  if (path != null) context.push(path);
+}
+
+/// Açılmış bölümler (P-6.4, P-7.4, P-8.4). P09 tasks satırını ekler.
 const Map<PlanSection, PlanOpener> defaultPlanLinks = {
   PlanSection.budget: openBudget,
   PlanSection.guests: openGuests,
+  PlanSection.tables: openSeating,
 };
 
 /// Bölüm haritası. Haritada bulunmayan bölüm "Yakında" görünür, dokunulamaz

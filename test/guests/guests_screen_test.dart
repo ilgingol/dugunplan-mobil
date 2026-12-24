@@ -10,6 +10,8 @@ import 'package:dugunplan/features/guests/presentation/guests_screen.dart';
 import 'package:dugunplan/features/guests/presentation/widgets/envelope.dart';
 import 'package:dugunplan/features/guests/presentation/widgets/guest_widgets.dart';
 import 'package:dugunplan/features/guests/presentation/widgets/status_sheet.dart';
+import 'package:dugunplan/features/seating/domain/seat_release.dart';
+import 'package:dugunplan/features/seating/domain/seating_table.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -52,11 +54,12 @@ Future<void> _pickFilter(WidgetTester tester, String name) async {
 
 void main() {
   group('AC-7.4 S07 bağlantısı', () {
-    testWidgets('Katılım kartı S10\'u çiftin yolunda açar; Masa düzeni ve '
-        'Sıradaki iş Yakında kalır', (tester) async {
+    testWidgets('Katılım kartı S10\'u çiftin yolunda açar; Sıradaki iş '
+        'Yakında kalır', (tester) async {
       await openGuestsPage(tester, planOnly: true);
       expect(find.text('Henüz davetli yok.'), findsOneWidget);
-      expect(find.text('Yakında'), findsNWidgets(2));
+      // P-8.9: Masa düzeni P08'de açıldı.
+      expect(find.text('Yakında'), findsOneWidget);
       await tester.tap(find.text('Katılım'));
       await tester.pumpAndSettle();
       expect(find.byType(GuestsScreen), findsOneWidget);
@@ -552,6 +555,140 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(StatusSheet), findsNothing);
       expect(fab, findsNothing);
+    });
+  });
+
+  group('AC-8.8 masa bağlantısı', () {
+    void prepare(GuestSetup b) {
+      b.guests.guests.initial = values([
+        konuk('k1', 'Ayşe Yılmaz', side: GuestSide.bride, table: 't1'),
+        konuk('k2', 'Burak Demir', table: 'silinmis'),
+        konuk('k3', 'Işık Can'),
+      ]);
+      b.guests.rsvps.initial = values([
+        rsvp('k1', RsvpStatus.attending),
+        rsvp('k2', RsvpStatus.attending),
+        rsvp('k3', RsvpStatus.attending),
+      ]);
+      b.tables.tables.initial = values([
+        SeatingTable(
+          id: 't1',
+          eventId: 'd1',
+          label: 'Aile',
+          capacity: 8,
+          guestIds: const ['k1'],
+        ),
+      ]);
+    }
+
+    Finder option(String status) => find.descendant(
+      of: find.byType(StatusSheet),
+      matching: find.widgetWithText(SheetOption, status),
+    );
+
+    Future<GuestSetup> openSheet(
+      WidgetTester tester,
+      String name, {
+      void Function(GuestSetup b)? extra,
+    }) async {
+      final b = await openGuestsPage(
+        tester,
+        prepare: (b) {
+          prepare(b);
+          extra?.call(b);
+        },
+      );
+      await tester.tap(_rowChip(name));
+      await tester.pumpAndSettle();
+      return b;
+    }
+
+    testWidgets('satırda masa adı ve anlamsal etiketi; sahipsiz tableId '
+        'adsız', (tester) async {
+      final semantics = tester.ensureSemantics();
+      await openGuestsPage(tester, prepare: prepare);
+      expect(find.text('Gelin tarafı · Aile'), findsOneWidget);
+      expect(
+        find.bySemanticsLabel('Ayşe Yılmaz, Gelin tarafı, Aile, Geliyor'),
+        findsOneWidget,
+      );
+      expect(find.bySemanticsLabel('Burak Demir, Geliyor'), findsOneWidget);
+      semantics.dispose();
+    });
+
+    testWidgets('masa akışı hatasında ekran değişmez', (tester) async {
+      final b = await openGuestsPage(tester, prepare: prepare);
+      b.tables.tables.fail(DataFailure.unknown);
+      await tester.pumpAndSettle();
+      expect(find.byType(GuestRowTile), findsNWidgets(3));
+      expect(find.textContaining('yüklenemedi'), findsNothing);
+    });
+
+    testWidgets('masalı davetlide onay: Vazgeç yazmaz; onayda seat ile '
+        'setStatus', (tester) async {
+      final b = await openSheet(tester, 'Ayşe Yılmaz');
+      await tester.tap(option('Gelmiyor'));
+      await tester.pumpAndSettle();
+      expect(find.text('Masadan çıkarılsın mı?'), findsOneWidget);
+      expect(
+        find.text('“Ayşe Yılmaz” için ayrılan koltuk (Aile) boşalacak.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(b.guests.writes, isEmpty);
+      expect(find.byType(StatusSheet), findsOneWidget);
+      await tester.tap(option('Gelmiyor'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Gelmiyor yap'));
+      await tester.pump();
+      expect(b.guests.lastWrite.args, ('d1', 'k1', RsvpStatus.declined));
+      expect(b.guests.lastWrite.seat, const SeatRelease('t1'));
+    });
+
+    testWidgets('Geliyor\'a dokunmada ve masasız davetlide onay yok', (
+      tester,
+    ) async {
+      final b = await openSheet(tester, 'Işık Can');
+      await tester.tap(option('Bekliyor'));
+      await tester.pump();
+      expect(find.text('Masadan çıkarılsın mı?'), findsNothing);
+      expect(b.guests.lastWrite.seat, isNull);
+    });
+
+    testWidgets('sahipsiz tableId\'de SeatRelease(null)', (tester) async {
+      final b = await openSheet(tester, 'Burak Demir');
+      await tester.tap(option('Bekliyor'));
+      await tester.pumpAndSettle();
+      expect(
+        find.text('“Burak Demir” için ayrılan koltuk boşalacak.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Bekliyor yap'));
+      await tester.pump();
+      expect(b.guests.lastWrite.seat, const SeatRelease(null));
+    });
+
+    testWidgets('masa akışı gelmemişken ve hata vermişken onay açılmaz, '
+        'yazılmaz', (tester) async {
+      final b = await openSheet(
+        tester,
+        'Ayşe Yılmaz',
+        extra: (b) => b.tables.tables.initial = null,
+      );
+      await tester.tap(option('Gelmiyor'));
+      await tester.pumpAndSettle();
+      expect(find.text('Masadan çıkarılsın mı?'), findsNothing);
+      expect(
+        find.text('Masa bilgisi yüklenemedi. Biraz sonra tekrar dene.'),
+        findsOneWidget,
+      );
+      b.tables.tables.fail(DataFailure.network);
+      await tester.pumpAndSettle();
+      await tester.tap(option('Bekliyor'));
+      await tester.pumpAndSettle();
+      expect(find.text('Masadan çıkarılsın mı?'), findsNothing);
+      expect(b.guests.writes, isEmpty);
     });
   });
 }

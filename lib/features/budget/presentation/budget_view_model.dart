@@ -9,9 +9,15 @@ import 'budget_texts.dart';
 /// dolunca [done] olur; hata olursa [error] dolar ve tekrar denenebilir.
 /// İşlem sürerken ikinci çağrı yok sayılır.
 class WriteViewModel extends ChangeNotifier {
-  WriteViewModel({this.ackTimeout = const Duration(seconds: 10)});
+  WriteViewModel({
+    this.ackTimeout = const Duration(seconds: 10),
+    this.errorText = writeErrorText,
+  });
 
   final Duration ackTimeout;
+
+  /// Hata metni; P-8.7 ve P-8.8 permissionDenied için kendi metnini verir.
+  final String Function(Object error) errorText;
 
   bool _busy = false;
   bool _done = false;
@@ -48,7 +54,7 @@ class WriteViewModel extends ChangeNotifier {
       await write();
       if (!_done) _done = true;
     } catch (e) {
-      if (!_done) error = writeErrorText(e);
+      if (!_done) error = errorText(e);
     } finally {
       _timer?.cancel();
       _busy = false;

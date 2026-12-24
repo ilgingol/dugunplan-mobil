@@ -6,6 +6,8 @@ import 'package:dugunplan/features/guests/domain/rsvp.dart';
 import 'package:dugunplan/features/guests/presentation/guest_form_screen.dart';
 import 'package:dugunplan/features/guests/presentation/guests_screen.dart';
 import 'package:dugunplan/features/guests/presentation/widgets/guest_widgets.dart';
+import 'package:dugunplan/features/seating/domain/seat_release.dart';
+import 'package:dugunplan/features/seating/domain/seating_table.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -309,6 +311,16 @@ void main() {
         rsvp('k1', RsvpStatus.attending),
         rsvp('k2', RsvpStatus.attending),
       ]);
+      // P-8.9: k2'nin masası.
+      b.tables.tables.initial = values([
+        SeatingTable(
+          id: 't1',
+          eventId: 'd1',
+          label: 'Aile',
+          capacity: 8,
+          guestIds: const ['k2'],
+        ),
+      ]);
     }
 
     testWidgets('ilk değerler; Kaydet yalnız değişiklikte etkin; ipucu ve '
@@ -364,13 +376,82 @@ void main() {
       expect(find.byType(GuestsScreen), findsOneWidget);
     });
 
-    testWidgets('yanıt değişince yazılır; tableId korunur', (tester) async {
+    testWidgets('P-8.9: masalı davetlinin yanıtı Geliyor\'dan çıkınca onaydan '
+        'sonra koltuk boşalır', (tester) async {
       final b = await openGuestsPage(tester, open: 'k2', prepare: prepare);
       await _tapVisible(tester, _response('Bekliyor'));
       await _tapVisible(tester, _save);
+      await tester.pumpAndSettle();
+      expect(find.text('Masadan çıkarılsın mı?'), findsOneWidget);
+      expect(
+        find.text('“Mert Kaya” için ayrılan koltuk (Aile) boşalacak.'),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Bekliyor yap'));
+      await tester.pump();
+      final (guest, status) = _saved(b);
+      expect(guest.tableId, isNull);
+      expect(status, RsvpStatus.pending);
+      expect(b.guests.lastWrite.seat, const SeatRelease('t1'));
+    });
+
+    testWidgets('P-8.9: Vazgeç\'te yazılmaz; yalnız ad değişince tableId '
+        'korunur', (tester) async {
+      final b = await openGuestsPage(tester, open: 'k2', prepare: prepare);
+      await _tapVisible(tester, _response('Gelmiyor'));
+      await _tapVisible(tester, _save);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Vazgeç'));
+      await tester.pumpAndSettle();
+      expect(b.guests.writes, isEmpty);
+      await _tapVisible(tester, _response('Geliyor'));
+      await tester.enterText(find.byType(TextField).first, 'Mert Kaya Er');
+      await _tapVisible(tester, _save);
+      await tester.pump();
       final (guest, status) = _saved(b);
       expect(guest.tableId, 't1');
-      expect(status, RsvpStatus.pending);
+      expect(status, isNull);
+      expect(b.guests.lastWrite.seat, isNull);
+    });
+
+    testWidgets('P-8.9: masa akışı görüntü vermemişse yazılmaz ve hata '
+        'görünür', (tester) async {
+      final b = await openGuestsPage(
+        tester,
+        open: 'k2',
+        prepare: (b) {
+          prepare(b);
+          b.tables.tables.initial = null;
+        },
+      );
+      await _tapVisible(tester, _response('Gelmiyor'));
+      await _tapVisible(tester, _save);
+      await tester.pumpAndSettle();
+      expect(find.text('Masadan çıkarılsın mı?'), findsNothing);
+      expect(
+        find.text('Masa bilgisi yüklenemedi. Biraz sonra tekrar dene.'),
+        findsOneWidget,
+      );
+      expect(b.guests.writes, isEmpty);
+    });
+
+    testWidgets('P-8.9: masalı davetli silinirken koltuk boşalır', (
+      tester,
+    ) async {
+      final b = await openGuestsPage(tester, open: 'k2', prepare: prepare);
+      await _tapVisible(tester, _delete);
+      await tester.pumpAndSettle();
+      expect(
+        find.text(
+          '“Mert Kaya” ve yanıtı silinecek; ayrılan koltuk (Aile) boşalacak. '
+          'Bu işlem geri alınamaz.',
+        ),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Sil'));
+      await tester.pump();
+      expect(b.guests.lastWrite.args, ('k2', true));
+      expect(b.guests.lastWrite.seat, const SeatRelease('t1'));
     });
 
     testWidgets('yanıt akışı davetliden sonra gelirken form bekler ve gerçek '

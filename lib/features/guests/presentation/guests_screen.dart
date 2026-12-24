@@ -16,7 +16,11 @@ import '../../plan/domain/plan_rules.dart';
 import '../../plan/presentation/plan_links.dart';
 import '../../plan/presentation/plan_view_model.dart';
 import '../../plan/presentation/widgets/plan_widgets.dart';
+import '../../seating/domain/seating_rules.dart';
+import '../../seating/presentation/seating_texts.dart';
+import '../../seating/presentation/seating_view_model.dart';
 import '../domain/guest_rules.dart';
+import '../domain/rsvp.dart';
 import 'guests_texts.dart';
 import 'guests_view_model.dart';
 import 'widgets/envelope.dart';
@@ -50,6 +54,11 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen>
     guests: () => ref.read(guestRepositoryProvider),
     tables: () => ref.read(tableRepositoryProvider),
     tasks: () => ref.read(taskRepositoryProvider),
+  );
+
+  /// P-8.8: masa adları ve koltuk bırakma; ekranın hazır olmasını beklemez.
+  late final GuestTablesFeed _tables = GuestTablesFeed(
+    () => ref.read(tableRepositoryProvider).watchTables(widget.eventId),
   );
   final _filter = GuestsFilter();
   final _search = TextEditingController();
@@ -129,16 +138,43 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen>
 
   bool get _archived => _event.item?.event.archived ?? false;
 
+  String? _tableNameOf(GuestRow row) =>
+      tableOf(row.guest.value, _tables.tables)?.label;
+
   void _openSheet(GuestRow row) {
     final id = row.guest.value.id;
+    GuestRow? current() =>
+        _rows().where((r) => r.guest.value.id == id).firstOrNull;
+    // Koltuk yalnız Geliyor yanıtlı davetliye aittir (P-8.3).
+    bool frees(RsvpStatus status) =>
+        status != RsvpStatus.attending &&
+        current()?.guest.value.tableId != null;
     showStatusSheet(
       context,
       changes: Listenable.merge([_data, _event]),
-      rowOf: () => _rows().where((r) => r.guest.value.id == id).firstOrNull,
+      rowOf: current,
       archived: () => _archived || _event.closed || _event.failure != null,
-      save: (status) => ref
-          .read(guestRepositoryProvider)
-          .setStatus(widget.eventId, id, status),
+      blockReason: (status) =>
+          frees(status) && !_tables.usable ? SeatingTexts.tablesMissing : null,
+      confirm: (status) async {
+        final r = current();
+        if (r == null || !frees(status)) return true;
+        return confirmDialog(
+          context,
+          title: SeatingTexts.unseatTitle,
+          text: SeatingTexts.unseatText(r.guest.value.name, _tableNameOf(r)),
+          confirm: SeatingTexts.unseatConfirm(statusLabel(status)),
+        );
+      },
+      save: (status) {
+        final guest = current()?.guest.value;
+        final seat = guest != null && frees(status)
+            ? seatReleaseOf(guest, _tables.tables)
+            : null;
+        return ref
+            .read(guestRepositoryProvider)
+            .setStatus(widget.eventId, id, status, seat: seat);
+      },
       onEdit: () => _openGuest(id),
     );
   }
@@ -148,6 +184,7 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen>
     _event.removeListener(_onEvent);
     _event.dispose();
     _data.dispose();
+    _tables.dispose();
     _filter.dispose();
     _search.dispose();
     _envelopePlayed.dispose();
@@ -158,7 +195,7 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen>
 
   @override
   Widget build(BuildContext context) => ListenableBuilder(
-    listenable: Listenable.merge([_event, _data, _filter, _search]),
+    listenable: Listenable.merge([_event, _data, _tables, _filter, _search]),
     builder: (context, _) {
       final view = _view();
       return AccountScaffold(
@@ -307,6 +344,7 @@ class _GuestsScreenState extends ConsumerState<GuestsScreen>
               rows: shown,
               onOpen: writable ? (r) => _openGuest(r.guest.value.id) : null,
               onStatus: writable ? _openSheet : null,
+              tableNameOf: _tableNameOf,
             ),
           ],
         ),

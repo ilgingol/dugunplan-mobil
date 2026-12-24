@@ -9,6 +9,7 @@ import 'package:dugunplan/features/guests/domain/guest.dart';
 import 'package:dugunplan/features/guests/domain/guest_repository.dart';
 import 'package:dugunplan/features/guests/domain/rsvp.dart';
 import 'package:dugunplan/features/plan/presentation/plan_links.dart';
+import 'package:dugunplan/features/seating/domain/seat_release.dart';
 import 'package:dugunplan/features/seating/domain/seating_table.dart';
 import 'package:dugunplan/features/seating/domain/table_repository.dart';
 import 'package:dugunplan/features/tasks/domain/plan_task.dart';
@@ -151,10 +152,13 @@ class FakeBudgetRepository implements BudgetRepository {
 
 /// Sahte depodaki bekleyen yazma (P-6.9).
 class PendingWrite {
-  PendingWrite(this.kind, this.args);
+  PendingWrite(this.kind, this.args, {this.seat});
 
   final String kind;
   final Object args;
+
+  /// P-8.9: davetli yazmalarındaki koltuk bırakma; args biçimi değişmez.
+  final SeatRelease? seat;
   final _completer = Completer<void>();
 
   Future<void> get future => _completer.future;
@@ -185,26 +189,36 @@ class FakeGuestRepository implements GuestRepository {
   @override
   String newGuestId() => 'n${++_ids}';
 
-  Future<void> _write(String kind, Object args) {
-    final write = PendingWrite(kind, args);
+  Future<void> _write(String kind, Object args, [SeatRelease? seat]) {
+    final write = PendingWrite(kind, args, seat: seat);
     writes.add(write);
     return write.future;
   }
 
   /// args: (Guest, RsvpStatus?)
   @override
-  Future<void> saveGuest(Guest guest, {RsvpStatus? status}) =>
-      _write('save', (guest, status));
+  Future<void> saveGuest(
+    Guest guest, {
+    RsvpStatus? status,
+    SeatRelease? seat,
+  }) => _write('save', (guest, status), seat);
 
   /// args: (eventId, guestId, status)
   @override
-  Future<void> setStatus(String eventId, String guestId, RsvpStatus status) =>
-      _write('status', (eventId, guestId, status));
+  Future<void> setStatus(
+    String eventId,
+    String guestId,
+    RsvpStatus status, {
+    SeatRelease? seat,
+  }) => _write('status', (eventId, guestId, status), seat);
 
   /// args: (guestId, hasRsvp)
   @override
-  Future<void> deleteGuest(String guestId, {required bool hasRsvp}) =>
-      _write('delete', (guestId, hasRsvp));
+  Future<void> deleteGuest(
+    String guestId, {
+    required bool hasRsvp,
+    SeatRelease? seat,
+  }) => _write('delete', (guestId, hasRsvp), seat);
 }
 
 class FakeTableRepository implements TableRepository {
@@ -213,6 +227,56 @@ class FakeTableRepository implements TableRepository {
   @override
   Stream<SyncedList<SeatingTable>> watchTables(String eventId) =>
       tables.watch(eventId);
+
+  // P-8.9: yazmalar ack() veya fail() çağrılana kadar bekler.
+  final writes = <PendingWrite>[];
+  int _ids = 0;
+
+  PendingWrite get lastWrite => writes.last;
+
+  Future<void> _write(String kind, Object args) {
+    final write = PendingWrite(kind, args);
+    writes.add(write);
+    return write.future;
+  }
+
+  @override
+  String newTableId() => 't${++_ids}';
+
+  /// args: SeatingTable
+  @override
+  Future<void> createTable(SeatingTable table) => _write('create', table);
+
+  /// args: (tableId, label, capacity)
+  @override
+  Future<void> updateTable(
+    String tableId, {
+    required String label,
+    required int capacity,
+  }) => _write('update', (tableId, label, capacity));
+
+  /// args: (tableId, guestIds)
+  @override
+  Future<void> seatGuests(String tableId, List<String> guestIds) =>
+      _write('seat', (tableId, List<String>.of(guestIds)));
+
+  /// args: (guestId, fromTableId, toTableId)
+  @override
+  Future<void> moveGuest(
+    String guestId, {
+    required String fromTableId,
+    required String toTableId,
+  }) => _write('move', (guestId, fromTableId, toTableId));
+
+  /// args: (guestId, tableId)
+  @override
+  Future<void> unseatGuest(String guestId, String tableId) =>
+      _write('unseat', (guestId, tableId));
+
+  /// args: (tableId, guestIds)
+  @override
+  Future<void> deleteTable(String tableId, List<String> guestIds) =>
+      _write('delete', (tableId, List<String>.of(guestIds)));
 }
 
 class FakeTaskRepository implements TaskRepository {

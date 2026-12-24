@@ -11,6 +11,10 @@ import 'guest_widgets.dart';
 /// Yanıt penceresi (P-7.7). [rowOf] davetlinin güncel satırını verir;
 /// satır kalkarsa (silinirse) veya [archived] true olursa pencere kapanır.
 /// [changes] bu değerler değişince uyarır.
+///
+/// P-8.8: [blockReason] yazmayı engelleyen hata metnini verir (masa bilgisi
+/// yok); [confirm] koltuk boşalacaksa onay ister ve false dönerse hiçbir şey
+/// yazılmaz.
 Future<void> showStatusSheet(
   BuildContext context, {
   required Listenable changes,
@@ -18,6 +22,8 @@ Future<void> showStatusSheet(
   required bool Function() archived,
   required Future<void> Function(RsvpStatus status) save,
   required VoidCallback onEdit,
+  String? Function(RsvpStatus status)? blockReason,
+  Future<bool> Function(RsvpStatus status)? confirm,
 }) => showModalBottomSheet<void>(
   context: context,
   isScrollControlled: true,
@@ -36,6 +42,8 @@ Future<void> showStatusSheet(
     archived: archived,
     save: save,
     onEdit: onEdit,
+    blockReason: blockReason,
+    confirm: confirm,
   ),
 );
 
@@ -47,6 +55,8 @@ class StatusSheet extends StatefulWidget {
     required this.archived,
     required this.save,
     required this.onEdit,
+    this.blockReason,
+    this.confirm,
   });
 
   final Listenable changes;
@@ -54,6 +64,8 @@ class StatusSheet extends StatefulWidget {
   final bool Function() archived;
   final Future<void> Function(RsvpStatus status) save;
   final VoidCallback onEdit;
+  final String? Function(RsvpStatus status)? blockReason;
+  final Future<bool> Function(RsvpStatus status)? confirm;
 
   @override
   State<StatusSheet> createState() => _StatusSheetState();
@@ -63,6 +75,8 @@ class _StatusSheetState extends State<StatusSheet> {
   final _write = WriteViewModel();
   RsvpStatus? _target;
   bool _closed = false;
+  bool _asking = false;
+  String? _blocked;
   late GuestRow? _row = widget.rowOf();
 
   @override
@@ -98,12 +112,22 @@ class _StatusSheetState extends State<StatusSheet> {
     });
   }
 
-  void _select(RsvpStatus status) {
+  Future<void> _select(RsvpStatus status) async {
     final row = _row;
-    if (row == null || _write.busy) return;
+    if (row == null || _write.busy || _asking) return;
     if (status == row.status) {
       _close();
       return;
+    }
+    final blocked = widget.blockReason?.call(status);
+    setState(() => _blocked = blocked);
+    if (blocked != null) return;
+    final ask = widget.confirm;
+    if (ask != null) {
+      _asking = true;
+      final ok = await ask(status);
+      _asking = false;
+      if (!ok || !mounted || _closed || _write.busy) return;
     }
     _target = status;
     _write.run(() => widget.save(status));
@@ -145,9 +169,9 @@ class _StatusSheetState extends State<StatusSheet> {
                 GuestsTexts.sheetHint,
                 style: TextStyle(fontSize: 13, color: Palette.muted),
               ),
-              if (_write.error != null) ...[
+              if ((_blocked ?? _write.error) != null) ...[
                 const SizedBox(height: 12),
-                ErrorBox(_write.error!),
+                ErrorBox((_blocked ?? _write.error)!),
               ],
               const SizedBox(height: 16),
               for (var i = 0; i < statusOrder.length; i++) ...[

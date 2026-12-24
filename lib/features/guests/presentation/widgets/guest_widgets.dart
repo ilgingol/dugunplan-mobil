@@ -102,7 +102,7 @@ class GuestSummaryHero extends StatelessWidget {
             Row(
               children: [
                 Expanded(
-                  child: _HeroBox(
+                  child: HeroBox(
                     count: s.attending,
                     color: Palette.heroYes,
                     text: GuestsTexts.heroAttending,
@@ -110,7 +110,7 @@ class GuestSummaryHero extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _HeroBox(
+                  child: HeroBox(
                     count: s.pending,
                     color: Palette.card.withValues(alpha: .55),
                     text: GuestsTexts.heroPending,
@@ -118,7 +118,7 @@ class GuestSummaryHero extends StatelessWidget {
                 ),
                 const SizedBox(width: 8),
                 Expanded(
-                  child: _HeroBox(
+                  child: HeroBox(
                     count: s.declined,
                     color: Palette.heroNo,
                     text: GuestsTexts.heroDeclined,
@@ -137,15 +137,17 @@ class GuestSummaryHero extends StatelessWidget {
   }
 }
 
-class _HeroBox extends StatelessWidget {
-  const _HeroBox({
+/// Özet kartı kutusu (P-7.5); renk kutusu isteğe bağlıdır (P-8.5).
+class HeroBox extends StatelessWidget {
+  const HeroBox({
+    super.key,
     required this.count,
-    required this.color,
+    this.color,
     required this.text,
   });
 
   final int count;
-  final Color color;
+  final Color? color;
   final String text;
 
   @override
@@ -173,15 +175,17 @@ class _HeroBox extends StatelessWidget {
             Row(
               mainAxisSize: MainAxisSize.min,
               children: [
-                Container(
-                  width: 8,
-                  height: 8,
-                  decoration: BoxDecoration(
-                    color: color,
-                    borderRadius: BorderRadius.circular(2),
+                if (color != null) ...[
+                  Container(
+                    width: 8,
+                    height: 8,
+                    decoration: BoxDecoration(
+                      color: color,
+                      borderRadius: BorderRadius.circular(2),
+                    ),
                   ),
-                ),
-                const SizedBox(width: 5),
+                  const SizedBox(width: 5),
+                ],
                 Text(text, style: TextStyle(fontSize: 12, color: _white85)),
               ],
             ),
@@ -529,9 +533,13 @@ class GuestRowTile extends StatelessWidget {
     required this.row,
     required this.onOpen,
     required this.onStatus,
+    this.tableName,
   });
 
   final GuestRow row;
+
+  /// Davetlinin masasının adı (P-8.8); masasızsa null.
+  final String? tableName;
 
   /// null: yazılamaz.
   final VoidCallback? onOpen;
@@ -542,11 +550,12 @@ class GuestRowTile extends StatelessWidget {
     final g = row.guest.value;
     final side = g.side == null ? null : sideLabel(g.side!);
     final phone = g.phone == null ? null : formatPhone(g.phone!);
-    final detail = [?side, ?phone].join(' · ');
+    final detail = [?side, ?tableName, ?phone].join(' · ');
     final status = statusLabel(row.status);
     final label = [
       g.name,
       ?side,
+      ?tableName,
       status,
       if (row.pending) GuestsTexts.pendingLabel,
     ].join(', ');
@@ -648,9 +657,13 @@ class GuestListCard extends StatelessWidget {
     required this.rows,
     required this.onOpen,
     required this.onStatus,
+    this.tableNameOf,
   });
 
   final List<GuestRow> rows;
+
+  /// Satırın masa adı (P-8.8).
+  final String? Function(GuestRow row)? tableNameOf;
 
   /// null: yazılamaz.
   final ValueChanged<GuestRow>? onOpen;
@@ -690,6 +703,7 @@ class GuestListCard extends StatelessWidget {
           row: r,
           onOpen: onOpen == null ? null : () => onOpen!(r),
           onStatus: onStatus == null ? null : () => onStatus!(r),
+          tableName: tableNameOf?.call(r),
         ),
       );
     }

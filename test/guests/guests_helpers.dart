@@ -20,6 +20,9 @@ class GuestSetup {
   final UserRole role;
   final events = FakeEventRepository();
   final guests = FakeGuestRepository();
+
+  /// P-8.9: S10 ve S11 masaları da dinler.
+  final tables = FakeTableRepository();
   final profiles = FakeProfileRepository();
 
   bool get organizer => role == UserRole.organizer;
@@ -111,6 +114,7 @@ Future<GuestSetup> openGuestsPage(
     profiles: b.profiles,
     events: b.events,
     guests: b.guests,
+    tables: b.tables,
     links: defaultPlanLinks,
     size: size,
     textScale: textScale,

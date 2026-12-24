@@ -127,9 +127,17 @@ SeatingSummary seatingOf(
   List<Synced<Rsvp>> rsvps,
 ) {
   final statuses = _statuses(guests, rsvps);
+  // P-8.1: tableId'si okunmuş ve onaylı bir masayı göstermeyen (sahipsiz)
+  // davetli yerleşmiş sayılmaz.
+  final confirmed = {
+    for (final t in tables)
+      if (!t.hasPendingWrites) t.value.id,
+  };
   var seated = 0;
   for (final g in guests) {
-    if (g.hasPendingWrites || g.value.tableId == null) continue;
+    final tableId = g.value.tableId;
+    if (g.hasPendingWrites || tableId == null) continue;
+    if (!confirmed.contains(tableId)) continue;
     if (statuses[g.value.id] == RsvpStatus.attending) seated++;
   }
   return SeatingSummary(

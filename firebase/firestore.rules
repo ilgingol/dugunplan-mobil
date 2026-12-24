@@ -12,6 +12,10 @@ rules_version = '2';
 // arşivli düğünde yazma kapalı (P-6.3).
 // P07: guests ve rsvps için sahibin ve atanmış organizatörün yazması; davetli
 // ve yanıtı birlikte oluşur ve silinir; arşivli düğünde yazma kapalı (P-7.3).
+// P08: tables için sahibin ve atanmış organizatörün yazması; davetlinin
+// tableId'si ile masanın guestIds listesi aynı toplu yazmada değişir; kapasite
+// ve karşılıklı bağlantı denetlenir; koltuk yalnız Geliyor yanıtlı davetliye
+// aittir; arşivli düğünde yazma kapalı (P-8.3).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -298,7 +302,8 @@ service cloud.firestore {
         && validText(data.name, 1, 80)
         && (!('phone' in data.keys())
           || (data.phone is string && data.phone.matches('^[+]?[0-9]{10,15}$')))
-        && (!('side' in data.keys()) || data.side in ['bride', 'groom', 'both']);
+        && (!('side' in data.keys()) || data.side in ['bride', 'groom', 'both'])
+        && (!('tableId' in data.keys()) || data.tableId is string);
     }
 
     function validRsvp() {
@@ -309,15 +314,40 @@ service cloud.firestore {
         && data.status in ['pending', 'attending', 'declined'];
     }
 
-    // Masalı davetlinin yanıtı olumsuza çevrilemez (docs/04); koltuğu
-    // boşaltan yazma P08'dedir.
+    // Koltuk yalnız Geliyor yanıtlı davetliye aittir (P-8.3): koltuklu
+    // davetlinin yanıtı, koltuk aynı yazmada boşalmadıkça Geliyor dışına
+    // çevrilemez.
     function seatAllows(id) {
-      return request.resource.data.status != 'declined'
+      return request.resource.data.status == 'attending'
         || getAfter(guestPath(id)).data.get('tableId', null) == null;
     }
 
+    // --- P08 (P-8.3) ---
+
+    function tablePath(id) {
+      return /databases/$(database)/documents/tables/$(id);
+    }
+
+    // Eski masa davetliyi artık tutmuyor (masa silinmiş de olabilir).
+    function seatFreed(gid, t) {
+      return t == null
+        || !existsAfter(tablePath(t))
+        || !(gid in getAfter(tablePath(t)).data.guestIds);
+    }
+
+    // Yeni masa aynı düğündedir, davetliyi listesinde tutar ve davetlinin
+    // yanıtı Geliyor'dur.
+    function seatTaken(gid, t) {
+      return t == null
+        || (existsAfter(tablePath(t))
+          && getAfter(tablePath(t)).data.eventId == request.resource.data.eventId
+          && gid in getAfter(tablePath(t)).data.guestIds
+          && existsAfter(rsvpPath(gid))
+          && getAfter(rsvpPath(gid)).data.status == 'attending');
+    }
+
     // Davetli yanıtıyla aynı toplu yazmada oluşur; yanıtı olan davetli
-    // yanıtıyla birlikte silinir. tableId P08'de yazılır.
+    // yanıtıyla birlikte silinir. tableId yalnız masasıyla birlikte değişir.
     match /guests/{id} {
       allow get, list: if canReadEvent(resource.data.eventId);
       allow create: if canWriteEvent(request.resource.data.eventId)
@@ -328,10 +358,12 @@ service cloud.firestore {
       allow update: if canWriteEvent(resource.data.eventId)
         && request.resource.data.eventId == resource.data.eventId
         && validGuest()
-        && request.resource.data.get('tableId', null)
-          == resource.data.get('tableId', null);
+        && (request.resource.data.get('tableId', null)
+            == resource.data.get('tableId', null)
+          || (seatFreed(id, resource.data.get('tableId', null))
+            && seatTaken(id, request.resource.data.get('tableId', null))));
       allow delete: if canWriteEvent(resource.data.eventId)
-        && resource.data.get('tableId', null) == null
+        && seatFreed(id, resource.data.get('tableId', null))
         && !existsAfter(rsvpPath(id));
     }
 
@@ -351,9 +383,58 @@ service cloud.firestore {
         && !existsAfter(guestPath(id));
     }
 
+    function validTable() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['eventId', 'label', 'capacity', 'guestIds'])
+        && data.keys().hasAll(['eventId', 'label', 'capacity', 'guestIds'])
+        && data.eventId is string
+        && validText(data.label, 1, 30)
+        && data.capacity is int
+        && data.capacity >= 1
+        && data.capacity <= 30
+        && data.guestIds is list
+        && data.guestIds.size() <= data.capacity
+        && data.guestIds.toSet().size() == data.guestIds.size();
+    }
+
+    function seatedHere(gid, tid) {
+      return existsAfter(guestPath(gid))
+        && getAfter(guestPath(gid)).data.get('tableId', null) == tid;
+    }
+
+    function leftHere(gid, tid) {
+      return !existsAfter(guestPath(gid))
+        || getAfter(guestPath(gid)).data.get('tableId', null) != tid;
+    }
+
+    // Bir yazmada en çok 5 kişi eklenir veya 1 kişi çıkarılır; eklenen her
+    // kişi masayı, çıkarılan kişi başka yeri gösterir (belge erişim sınırı).
+    function seatChangeValid(id) {
+      let added = request.resource.data.guestIds.removeAll(resource.data.guestIds);
+      let removed = resource.data.guestIds.removeAll(request.resource.data.guestIds);
+      return ((added.size() == 0 && removed.size() <= 1)
+          || (removed.size() == 0 && added.size() <= 5))
+        && (removed.size() == 0 || leftHere(removed[0], id))
+        && (added.size() <= 0 || seatedHere(added[0], id))
+        && (added.size() <= 1 || seatedHere(added[1], id))
+        && (added.size() <= 2 || seatedHere(added[2], id))
+        && (added.size() <= 3 || seatedHere(added[3], id))
+        && (added.size() <= 4 || seatedHere(added[4], id));
+    }
+
+    // Masa boş oluşur; kişiler yalnız tableId'leriyle aynı toplu yazmada
+    // eklenir ve çıkarılır. Silinirken oturanların tableId'sini uygulama aynı
+    // yazmada kaldırır (kural 30 kişiye tek tek bakamaz).
     match /tables/{id} {
       allow get, list: if canReadEvent(resource.data.eventId);
-      allow create, update, delete: if false;
+      allow create: if canWriteEvent(request.resource.data.eventId)
+        && validTable()
+        && request.resource.data.guestIds.size() == 0;
+      allow update: if canWriteEvent(resource.data.eventId)
+        && request.resource.data.eventId == resource.data.eventId
+        && validTable()
+        && seatChangeValid(id);
+      allow delete: if canWriteEvent(resource.data.eventId);
     }
 
     match /tasks/{id} {

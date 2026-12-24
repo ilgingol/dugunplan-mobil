@@ -16,6 +16,8 @@ import '../features/events/presentation/events_screen.dart';
 import '../features/events/presentation/organizer_panel_screen.dart';
 import '../features/guests/presentation/guest_form_screen.dart';
 import '../features/guests/presentation/guests_screen.dart';
+import '../features/seating/presentation/seating_screen.dart';
+import '../features/seating/presentation/table_form_screen.dart';
 import 'app.dart';
 import 'session.dart';
 
@@ -55,6 +57,16 @@ abstract final class Paths {
       '$organizer/$id/davetliler/yeni';
   static String organizerGuest(String id, String guestId) =>
       '$organizer/$id/davetliler/$guestId';
+
+  // P-8.4
+  static String seating(String id) => '$events/$id/masalar';
+  static String newTable(String id) => '$events/$id/masalar/yeni';
+  static String table(String id, String tableId) =>
+      '$events/$id/masalar/$tableId';
+  static String organizerSeating(String id) => '$organizer/$id/masalar';
+  static String organizerNewTable(String id) => '$organizer/$id/masalar/yeni';
+  static String organizerTable(String id, String tableId) =>
+      '$organizer/$id/masalar/$tableId';
 }
 
 /// Rolün başlangıç sayfası (P-4.6).
@@ -109,13 +121,15 @@ String? redirectFor(
             _isDetail(location, Paths.events) ||
             _isSettings(location) ||
             _isSection(location, Paths.events, 'butce') ||
-            _isSection(location, Paths.events, 'davetliler'),
+            _isSection(location, Paths.events, 'davetliler') ||
+            _isSection(location, Paths.events, 'masalar'),
       UserRole.organizer =>
         location == Paths.organizer ||
             location == Paths.profile ||
             _isDetail(location, Paths.organizer) ||
             _isSection(location, Paths.organizer, 'butce') ||
-            _isSection(location, Paths.organizer, 'davetliler'),
+            _isSection(location, Paths.organizer, 'davetliler') ||
+            _isSection(location, Paths.organizer, 'masalar'),
       _ => location == Paths.profile,
     };
     return allowed ? null : startPathOf(role);
@@ -286,6 +300,7 @@ class AppRouter {
       ),
       ..._budgetRoutes(Paths.events),
       ..._guestRoutes(Paths.events),
+      ..._seatingRoutes(Paths.events),
       GoRoute(
         path: Paths.organizer,
         pageBuilder: (context, state) =>
@@ -293,6 +308,7 @@ class AppRouter {
       ),
       ..._budgetRoutes(Paths.organizer),
       ..._guestRoutes(Paths.organizer),
+      ..._seatingRoutes(Paths.organizer),
       GoRoute(
         path: '${Paths.organizer}/:id',
         pageBuilder: (context, state) => _pushed(
@@ -361,6 +377,38 @@ class AppRouter {
         GuestFormScreen(
           eventId: state.pathParameters['id']!,
           guestId: state.pathParameters['guestId'],
+        ),
+      ),
+    ),
+  ];
+
+  /// S12 ve masa formu (P-8.4): üst düzey rotalar; 'yeni', ':tableId'den
+  /// önce.
+  List<GoRoute> _seatingRoutes(String base) => [
+    GoRoute(
+      path: '$base/:id/masalar',
+      pageBuilder: (context, state) => _pushed(
+        context,
+        state,
+        SeatingScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/masalar/yeni',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        TableFormScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/masalar/:tableId',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        TableFormScreen(
+          eventId: state.pathParameters['id']!,
+          tableId: state.pathParameters['tableId'],
         ),
       ),
     ),
