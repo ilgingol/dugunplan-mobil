@@ -1211,3 +1211,13 @@ Eşzamanlı atama telefonda denenmedi; P-8.9'daki kural testiyle sınandı (iki 
 - Senaryo 12 (Animasyonları kaldır).
 - P-8.11 canlı kurallar kullanıcının onayını bekliyor.
 - Telefon deneme sürümünde kaldı; canlı sürüme dönüş kullanıcının onayını bekliyor. Asistanın başlattığı emülatörler ve adb yönlendirmeleri açık.
+
+<a id="p08-donus"></a>
+
+## 24.12.2026 · Telefonun canlı sürüme dönüşü (P08 sonrası)
+
+Kullanıcının onayıyla ("Evet, döndür") telefon canlı sürüme döndürüldü. `flutter build apk --debug` (emülatör bayrağı yok, 75da05f'deki kod) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. `adb reverse --remove-all` ile yönlendirmeler kaldırıldı.
+
+Asistanın başlattığı emülatör komutu durduruldu. Firestore emülatörünün Java süreci bununla kapanmadı (8085 ve 9150 açık kaldı); sürecin bu çalıştırmaya ait olduğu komut satırı ve başlama zamanıyla doğrulandıktan sonra o da durduruldu ve portların kapandığı denetlendi.
+
+Canlı kurallarda tables yazmaları ve P08'in guests kuralları henüz yok (P-8.11 onay bekliyor). Bu yüzden canlı uygulamada S12 açılır ve okur, ama masa eklemek ve yerleştirmek yetki hatası verir. Kullanıcının canlı hesabıyla deneme yapılmadı.
