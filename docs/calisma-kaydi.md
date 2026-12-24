@@ -1010,3 +1010,11 @@ S07'deki Katılım kartının yığılmış çubuğu (P-5.6'daki StackedBar) dav
 - Senaryo 10 (Animasyonları kaldır).
 - P-7.11 canlı kurallar kullanıcının onayını bekliyor.
 - Telefon deneme sürümünde kaldı; canlı sürüme dönüş kullanıcının onayını bekliyor. Asistanın başlattığı emülatörler ve adb yönlendirmeleri açık.
+
+<a id="p513-plan"></a>
+
+## 24.12.2026 · P-5.13 planı
+
+P07'nin telefon denemesinde bulunan S07 Katılım çubuğu sorunu için kullanıcı düzeltme istedi ("Evet, düzelt"). Kaydedilmiş P-5.6 değiştirilmeden düzeltme [P-5.13](../prompts/05-plan-ozeti.md#p-513) ve AC-5.13 olarak koddan önce yazıldı; rehbere satırı eklendi. Değişiklik tek bir parçanın çizimiyle sınırlı olduğu için kör inceleme yapılmadı.
+
+Uygulama kodu ve testler bu kayıtta değişmedi.

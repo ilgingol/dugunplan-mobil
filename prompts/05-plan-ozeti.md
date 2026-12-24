@@ -651,6 +651,19 @@
 - Sonuç ve yüklenen kural dosyasının Git kaydı çalışma kaydına yazılır. Asistanın görmediği adımlar kullanıcının bildirdiği olarak yazılır.
 ```
 
+<a id="p-513"></a>
+
+### P-5.13 — Düzeltme: yığılmış çubuğun parçaları
+
+P07'nin telefon denemesinde görüldü: S07'deki Katılım kartında davetli varken yığılmış çubuk boş görünür, sayılar ve renk açıklamaları doğrudur. P-5.6'daki çubuk kuralı (8 dp yükseklik, parçalar sırasıyla ve aralıksız) değişmez; yalnız parçaların çizimi düzeltilir. P05'teki denemede davetli olmadığı için görülmemişti.
+
+```text
+- StackedBar'daki her parça çubuğun 8 dp yüksekliğini doldurur (Row'da CrossAxisAlignment.stretch); genişlikler sayılarla orantılıdır, aralık yoktur, sayısı 0 olan parça gösterilmez.
+- Büyüme hareketi, renkler, köşe, zemin ve anlamsal kurallar P-5.6'daki gibidir.
+- test/plan/layout_test.dart: S07 dolu görünümde yığılmış çubuğun her parçası 8 dp yüksektir ve parça genişlikleri sayılarla orantılıdır (ör. 3 geliyor, 1 bekliyor, 1 gelmiyor için 3:1:1); parçaların toplam genişliği çubuğun genişliğine eşittir.
+- Kayıtta telefonda S07'nin Katılım kartı yeniden görülür ve görüntüsü kullanıcıya gönderilir.
+```
+
 ## Teknik gereksinimler ve iş kuralları
 
 - **Okuma:**
@@ -686,6 +699,7 @@
 - **AC-5.10** (P-5.10 · flutter test ve npm test): Bütün testler geçer. P01 testleri, altın görüntüleri ve offline_test değişmemiştir. P04 testlerinde yalnız P-5.10'da adıyla sayılan değişiklikler vardır ve kayıtta tek tek listelenmiştir.
 - **AC-5.11** (P-5.11 · Kaydı ve ekran görüntülerini incele): Analiz temiz. APK imzası projedeki anahtarla aynı. Sekiz senaryonun sonucu ayrı yazılmış. Taslakla farklar listelenmiş, yapılmayanlar belirtilmiş. Kayıtta proje kimliği yok.
 - **AC-5.12** (P-5.12 · Kaydı incele): Onay varsa yalnız Firestore kuralları yüklenmiş ve kullanıcı denemesi yazılmış; onay yoksa "yapılmadı" yazılmış.
+- **AC-5.13** (P-5.13 · layout_test'i çalıştır): Yığılmış çubuğun her parçası 8 dp yüksektir; genişlikleri sayılarla orantılıdır ve toplamları çubuğun genişliğine eşittir. Telefonda S07'nin Katılım kartında renkli parçalar görünür.
 
 ## Kapsam Dışı
 
