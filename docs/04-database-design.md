@@ -34,6 +34,7 @@ Planlanan 16 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 - Metin: baştaki ve sondaki boşluk kırpılır, uzunluk kırpılmış metinde ölçülür ve metin kırpılmış kaydedilir. users kuralı displayName alanının kırpılmış olmasını ister. Dart tarafında uzunluk String.length ile ölçülür.
 - İsteğe bağlı alan Map'te yoksa veya null ise yok sayılır, boşsa yazılmaz. expenses.note varsa 1–200 karakterdir. Telefonda boşluk, sekme ve satır sonu dahil bütün boşluk karakterleri silinir, ardından isteğe bağlı + ile 10–15 rakam kalır.
 - guests.side varsa bride (gelin tarafı), groom (damat tarafı) veya both (ortak) değeridir. [P-7.1](../prompts/07-davetliler.md#p-71)
+- Koltuk yalnız "Geliyor" (attending) yanıtlı davetliye aittir; yanıt başka bir değere dönerse veya davetli silinirse koltuk aynı işlemde boşalır. Masaya ekleme ve çıkarma guestIds üzerinde arrayUnion ve arrayRemove ile yazılır; bir yazmada en çok 5 kişi eklenir veya 1 kişi çıkarılır. Masa silinirken oturanların tableId alanı aynı işlemde kaldırılır; silinmiş masaya işaret eden tableId masasız sayılır. tables.label düğünde tekrar etmez (istemci denetimi). [P-8.3](../prompts/08-masa-duzeni.md#p-83)
 - Teklifte priceKurus priced ve accepted durumunda zorunlu, requested, rejected ve declined durumunda isteğe bağlıdır.
 
 ## Sorgu ve test planı

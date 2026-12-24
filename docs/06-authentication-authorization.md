@@ -51,3 +51,5 @@ Her modülde olumlu ve olumsuz kurallar Firestore emülatöründe sınanır. Lis
 P06'da bütçe hedefi ve giderler için sahibin ve atanmış organizatörün yazması açılır (bütçe CRU, gider CRUD); arşivli düğünde yazmalar kapalıdır.
 
 P07'de davetli ve yanıt için sahibin ve atanmış organizatörün yazması açılır (CRUD); davetli ve yanıtı birlikte oluşur ve silinir, arşivli düğünde yazmalar kapalıdır.
+
+P08'de masa için sahibin ve atanmış organizatörün yazması açılır (CRUD); davetlinin masası ile masanın kişi listesi aynı işlemde değişir, arşivli düğünde yazmalar kapalıdır.

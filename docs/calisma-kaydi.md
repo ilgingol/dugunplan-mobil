@@ -1066,3 +1066,39 @@ Kullanıcının kendi hesabıyla denemesi (davetli ekleme, yanıt değiştirme, 
 ### Kullanıcı denemesi
 
 Kullanıcı, kendi hesabıyla davetliler bölümüne baktığını ve çalıştığını bildirdi ("baktim calisiyor"). Asistan bu denemeyi gözlemlemedi; hangi işlemlerin denendiği ayrıca söylenmedi, ekran görüntüsü veya kayıt yok. Bununla P-7.11 tamamlandı.
+
+<a id="p08-plan"></a>
+
+## 24.12.2026 · P08 planı
+
+[P08 promptları ve kabul kriterleri](../prompts/08-masa-duzeni.md) koddan önce yazıldı. P06 ve P07'nin kayıtları uzak depoya henüz gönderilmedi; kullanıcı göndermeyi bekletip P08'e geçmek istedi.
+
+Ekran taslağı kullanıcıyla iki sürümde konuşuldu:
+
+- İlk sürümde S12 plan ve liste görünümü, masa penceresi, kişi ekleme, masa formu, taşıma, boş ekran, S07'deki Masa düzeni kartı ve davetlilerle bağlantı gösterildi; boş ekrandaki çizimin hareketi GIF olarak verildi. Masalar düz daire ve noktalarla çizilmişti. Görsel masa planı ve boş ekran çizimi, kullanıcının daha önce "unutma" dediği iki fikirdir.
+- Kullanıcı masaların şeklini beğenmedi ("masalar kötü olmuş şekli"). İkinci sürümde arkalıklı ve masaya dönük sandalyeler, krem örtülü masa, dolu yerlerde tabak ve ortada çiçek çizildi; masa adı çizimin altına alındı. Kullanıcı ikinci sürümü onayladı ("Uygun, promptları yaz").
+- Onaylanan taslak [P08-taslak.png](ekranlar/P08-taslak.png) ve hareket [P08-masa.gif](ekranlar/P08-masa.gif) olarak kaydedildi. Taslağın tarayıcı dosyası yerel yazı tipi ve dosya yolları içerdiği için kaydedilmedi.
+
+Plan yazılırken verilen kararlar (asistanın önerisi; promptta gerekçesiyle yazılı):
+
+- Koltuk yalnız "Geliyor" yanıtlı davetliye aittir; yanıt Bekliyor'a da dönse koltuk boşalır. P07'nin kuralı yalnız Gelmiyor'u engelliyordu.
+- Masa ekleme ve çıkarma arrayUnion ve arrayRemove ile yazılır; kurallar sonucun kapasiteyi aşmamasını ve iki taraflı bağlantıyı denetler. docs/02'deki "10 kişilik masada 9 kişi varken iki eşzamanlı atamadan en fazla biri" örneği kural testinde sınanır.
+- Firestore kurallarının belge erişim sınırı yüzünden bir yerleştirmede en çok 5 kişi vardır.
+- Kurallar masanın silinmesini oturanlara bakmadan kabul eder; uygulama oturanları aynı yazmada masasız yapar. Silinmiş masaya işaret eden tableId masasız sayılır; bunun için P05'teki seatingOf bir noktada değişir (mevcut P05 testleri değişmeden geçer).
+- docs/02'de S13 Görevler olduğu için masa formu ayrı ekran kimliği almaz ("S12 masa formu").
+- Kullanıcının yazdığı adlara Türkçe ek eklenmez; taslaktaki "Masa 2'ye kişi ekle" ve "Ayşe Yılmaz'ı taşı" başlıkları ad alt satırda olacak biçimde değişti.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi. Ajan yalnız AGENTS.md, docs/01–06, prompts/README.md, prompts/00, 05, 07 ve 08, taslak ve mevcut kodla çalıştı; dosya değiştirmedi. Önerilen kuralların Firestore kural dilinde geçerli olduğunu, belge erişim sayılarının sınır içinde kaldığını ve P-8.2 ile P-8.8'deki bütün yazmaların kurallardan geçtiğini bildirdi. 12 bulgu bildirdi: 1 engelleyici, 3 önemli, 8 küçük. Koda ilişkin iddialar guest_form_test.dart, fakes.dart, guest_widgets.dart ve docs/04 okunarak doğrulandı.
+
+Bulguların hepsi plana işlendi:
+
+- **Engelleyici:** guest_form_test'teki "yanıt değişince yazılır; tableId korunur" testi yeni onay kuralıyla çelişiyordu ve değişen testler listesinde yoktu. Listeye eklendi; yeni beklenti yazıldı.
+- **Önemli:**
+  - Sahte depoda seat bilgisinin args demetine eklenmesi P07'nin birçok testini bozardı. seat, PendingWrite'ta ayrı alan oldu; args değişmez.
+  - Masalar bilinmeden koltuk bırakma kararı, silinmiş masaya yazmaya çalışıp bütün yazmayı düşürebilirdi. Masa akışı gelmemişse veya hata vermişse koltuk bırakan işlemler yazılmaz ve açık bir metin görünür.
+  - docs/04 son koltuk için iki paralel istek ve yarım kayıt denetimi istiyor. Kural testi Promise.allSettled ile aynı anda gönderme ve yarım kayıt denetimiyle yazıldı.
+- **Küçük:** GuestsErrorCard'ın zaten ad aldığı (değişiklik maddesi silindi); GuestAvatar'ın 38 dp olduğu; kullanılmayan SheetOption'ın listeden çıkması; silinmiş farklı masalara işaret eden kişilerde erişim sayısının 21'e çıkabilmesi (sınır 6'dan 5'e indi, kural testi eklendi); kurallardaki bilinen sınırın yazılması; önerilen masa adının hangi görüntüyle güncelleneceği; masasız şeridi sayısının pencereyle aynı olması ve "Devam"ın seçim yokken devre dışı olması; formda kişi sayısı yarışı için özel hata metni.
+
+docs/04'e koltuk kuralları, docs/06'ya P08 yazmaları ve rehbere P08 satırları eklendi.
+
+Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
