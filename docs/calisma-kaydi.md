@@ -867,3 +867,7 @@ Bu sürüm P06 kodunu içerir. Canlıda P-5.12 ve P-6.11 kuralları yüklenmedi�
 Yüklenen dosya P05 okuma kurallarını ve P06 yazma kurallarını birlikte içerir; P-5.12 bununla karşılandı.
 
 Kullanıcının kendi hesabıyla denemesi (hedef, gider ekleme ve silme) henüz yapılmadı.
+
+### Kullanıcı denemesi
+
+Kullanıcı, uygulamayı yeniden açıp kendi hesabıyla Bütçe kartına girdiğini, hedef koyup gider ekleyip sildiğini ve hepsinin çalıştığını bildirdi ("tamam olmuş"). Asistan bu denemeyi gözlemlemedi; ekran görüntüsü veya kayıt yok. Bununla P-6.11 tamamlandı.
