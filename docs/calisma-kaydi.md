@@ -903,3 +903,59 @@ Bulguların hepsi plana işlendi:
 docs/04'e guests.side alanı, docs/06'ya P07 yazmaları ve rehbere P07 satırları eklendi.
 
 Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p07-sonuc"></a>
+
+## 24.12.2026 · P07 uygulama sonuçları
+
+Plan koddan önce kaydedildi: 1c53d01 (P-7.1–P-7.11). Kod kayıtları: 8803d7e ve 36f1485 (kullanılmayan bir alanın kaldırılması; aşağıda). Hiçbir kayıt uzak depoya gönderilmedi. Telefon denemesi (P-7.10) ve canlı kurallar (P-7.11) yapılmadı.
+
+### Bağımlılıklar
+
+Yeni paket eklenmedi; pubspec.yaml ve pubspec.lock değişmedi.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler önceki aşamalardaki gibi ASCII yollu geçici kopyada çalıştırıldı. Proje de biçimlendirildi; kopya her çalıştırmadan önce projeden eşitlendi.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Projede `--set-exit-if-changed` ile denetlendi; değişecek dosya yok |
+| `flutter analyze` | Sorun yok (36f1485'ten sonra da) |
+| `flutter test` | 1279/1279 geçti (P06 sonunda 1126). 36f1485 yalnız bir beklenti satırını kaldırdı; ondan sonra `flutter test test/guests` 144/144 geçti |
+| `npm test` (firebase/) | 187 test: 184 geçti, 3 atlandı, 0 kaldı (P06'da 161). Atlananlar, P-6.9 ve P-7.9'da yazıldığı gibi plan.test.mjs'teki ortak döngünün expenses, guests ve rsvps kopyalarıdır |
+| `flutter test test/guests/envelope_test.dart --update-goldens` | İki altın görüntü üretildi: test/goldens/envelope.png (son kare) ve envelope_closed.png (başlangıç); ardından güncellemesiz çalıştırmada eşleşti |
+
+Yeni test dosyaları: test/guests/guest_rules_test.dart, guests_screen_test.dart, guest_form_test.dart, layout_test.dart, motion_test.dart ve envelope_test.dart; ortak kurulum test/guests/guests_helpers.dart'ta. Kural testleri firebase/tests/guests.test.mjs'te.
+
+### Uygulama sırasındaki yorumlar ve testlerin yakaladıkları
+
+- P06'daki svgPath "s" komutunu desteklemez. P-7.5'teki iki kalp yolu, "s"nin yansıttığı denetim noktası yazılarak "c" ile çizildi; şekil aynıdır. svgPath değişmedi.
+- P-7.5'teki "sunucuya gönderilmeyi bekliyor" etiketi küçük harfle başlar. P03'teki AccountTexts.pending büyük harfle başladığı için kullanılmadı; GuestsTexts'e ayrı metin yazıldı.
+- guest_form_test: "Kaydet ve yenisini ekle"de eski yazma durumu, kendi bildirimi sürerken atılıyordu (Flutter hatası). Eski durumlar sayfa kapanınca atılır.
+- layout_test: seçili taraf kutusunun 2 dp çerçevesi kutuyu 50 dp yapıyordu. P-7.5'teki gibi çerçeve kutunun içine, içeriğin üstüne çizildi; boy 48 dp.
+- Ekran görüntüleri çekilirken özet kartındaki çubuğun renkli parçalarının yüksekliksiz çizildiği, çubuğun boş göründüğü fark edildi; testler bunu yakalamamıştı. Parçalar çubuğun 8 dp yüksekliğini doldurur; layout_test'e parçaların yüksekliğini, rengini, oranını ve aralığını denetleyen test eklendi.
+- motion_test: animasyon azaltma açıkken dolu S10'da Scaffold'un yüzen düğme geçişi (noAnimation) ilk iki karede (ölçülen 20 ms) biter. Test ekranın kendi hareketlerini denetler (giriş, çubuk, opaklık). Arama ve süzgeç testinde Flutter'ın dokunma dalgası sayılmaz.
+- Testlerdeki geniş yazı tipinde süzgeç satırının son çipi ekran dışında kalır; testler dokunmadan önce kaydırır. Uygulama değişmedi.
+- envelope_closed.png'de kartın üst kenarı zarf önünün 2 birim üstünde görünür. Bu P-7.5'teki ölçülerden gelir: kart y = 30'da başlar ve 46 birim aşağıdan çıkar, zarf önü y = 78'dedir. Belgeye uyuldu, çizim değiştirilmedi. Son kare taslaktaki çizim ve GIF'in son karesiyle gözle karşılaştırıldı; piksel karşılaştırması yapılmadı.
+- GuestRow'a P-7.1'de olmayan, yanıt belgesinin varlığını tutan bir alan eklenmişti. Ekranlar bunu kullanmıyordu; silme, P-7.8'deki gibi formun okuduğu yanıta bakar. Alan 36f1485'te kaldırıldı.
+
+### Ekran görüntüleri
+
+S10 (dolu, boş, 360 dp'de aramalı), yanıt penceresi, S11 (aynı ad uyarılı yeni davetli ve düzenleme) bilgisayardaki test ortamında Roboto ve Georgia yazı tipleri yüklenerek çekildi ve kullanıcıya gönderildi. Bunlar telefon görüntüsü olmadığı için docs/ekranlar/ altına kaydedilmedi; P-7.10'daki P07-S10.png, P07-S10-bos.png ve P07-S11.png telefon denemesinde alınacak. Görüntüler [P07 taslağıyla](ekranlar/P07-taslak.png) gözle karşılaştırıldı. Görülen farklar P-7.5'te taslakla bilinen farklar olarak yazılıdır (ör. yanıt penceresinde tutma çizgisi yoktur, aramalı görünümde özet kartı kısaltılmaz, telefon ipucu docs/04'e göredir). Bunların dışında yalnız yukarıdaki özet çubuğu sorunu bulundu ve düzeltildi. S07'deki Katılım kartının görüntüsü çekilmedi; kart testlerle denetlendi.
+
+### P06 ve önceki testlerde yapılan değişiklikler
+
+P-7.9'da sayılanlar dışında önceki test değişmedi.
+
+- firebase/tests/plan.test.mjs: ortak döngüdeki yazma reddi testi guests ve rsvps için de atlanır; dosya başındaki açıklama güncellendi. Yerlerini guests.test.mjs alır.
+- test/budget/budget_screen_test.dart: "Yakında" sayısı 3'ten 2'ye indi; varsayılan haritada guests da var.
+- test/models/models_test.dart: guests örneğine side alanı eklendi.
+- test/plan/fakes.dart: FakeGuestRepository'ye yazma yöntemleri (newGuestId, saveGuest, setStatus, deleteGuest) ve elle onaylanan yazma kaydı eklendi; P05 ve P06 testlerinin davranışı değişmedi.
+- test/events/router_test.dart: yeni "AC-7.4 davetli yolları" grubu; var olan testler değişmedi.
+
+### Çalıştırılmayanlar
+
+- P-7.10 telefon senaryoları 1–10 yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
+- P-7.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S10'daki her yazma yetki hatası verir; okuma ve S07'deki Katılım kartı çalışır.
+- Release derlemesi ve Android emülatörü (AVD) denenmedi.
