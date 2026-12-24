@@ -1062,3 +1062,7 @@ Canlı kurallarda guests ve rsvps yazmaları hâlâ kapalıdır (P-7.11 onay bek
 Yüklenen dosya P05 okuma, P06 bütçe ve P07 davetli ve yanıt yazma kurallarını birlikte içerir.
 
 Kullanıcının kendi hesabıyla denemesi (davetli ekleme, yanıt değiştirme, silme) henüz yapılmadı.
+
+### Kullanıcı denemesi
+
+Kullanıcı, kendi hesabıyla davetliler bölümüne baktığını ve çalıştığını bildirdi ("baktim calisiyor"). Asistan bu denemeyi gözlemlemedi; hangi işlemlerin denendiği ayrıca söylenmedi, ekran görüntüsü veya kayıt yok. Bununla P-7.11 tamamlandı.
