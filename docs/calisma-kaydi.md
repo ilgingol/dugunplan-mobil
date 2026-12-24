@@ -797,3 +797,46 @@ P-6.9'da sayılanlar dışında önceki test değişmedi.
 - P-6.10 telefon senaryoları 1–10 yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
 - P-6.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S07'nin Bütçe kartı yetki hatası gösterir ve S08 çalışmaz (P-5.12 de bekliyor).
 - Release derlemesi ve Android emülatörü (AVD) denenmedi.
+
+<a id="p06-telefon"></a>
+
+## 24.12.2026 · P06 telefon denemesi (P-6.10)
+
+Önceki bölümde "yapılmadı" diye yazılan telefon denemesi, kullanıcı telefonu bağlayınca aynı gün yapıldı. Önceki bölüm değiştirilmedi. Denenen APK 0d52bd0'daki kodla (kod kaydı 06203ed) derlendi.
+
+### Derleme ve kurulum
+
+- `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` başarılı (Gradle 55,8 sn). apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı.
+- Telefon: Samsung A32 (SM-A325F). Telefonda P05 koduyla canlı APK ve kullanıcının canlı oturumu vardı. Kullanıcının onayıyla `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success) ve `adb install -r` (Success) çalıştırıldı. Canlı projede hiçbir şey silinmedi.
+- Auth ve Firestore emülatörleri `firebase emulators:start --only auth,firestore --project <proje-kimliği>` ile başlatıldı; telefon `adb reverse tcp:9099 tcp:9099` ve `adb reverse tcp:8085 tcp:8085` ile bağlandı.
+- İki deneme hesabı (cift@ornek.com, organizator@ornek.com) ve üç örnek düğün P05'teki betiğin kopyasıyla emülatöre yazıldı; organizatör kodu bu kez baştan tiresiz yazıldı. Şifre kayda yazılmadı. Canlı projeye veri yazılmadı.
+- Girişler ve dokunuşlar bilgisayardan `adb shell input` ile yapıldı; sonuçlar ekran görüntüleriyle ve emülatördeki belgelerle denetlendi. adb ile Türkçe karakter yazılamadığı için notlar ASCII yazıldı ("Fotografci ve album").
+
+### Senaryolar
+
+Organizatörlü "Deniz ile Can" düğünü kullanıldı.
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. S07'de Bütçe kartı → S08 boş görünüm | Geçti. Kart "Yakında" değil; "Bütçe hedefi belirlenmedi." ve "Hedef belirle" gösterdi. Karta dokununca S08 kumbarayla açıldı. `adb shell screenrecord` kaydının karelerinde kumbaranın belirdiği, yıldızların çıktığı, paranın yuvaya inip kaybolduğu görüldü |
+| 2. Hedef belirle → 300.000 | Geçti. S08 "0 ₺ / 300.000 ₺", "%0 harcandı", "300.000 ₺ kaldı"; S07'deki Bütçe kartı aynı rakamları gösterdi. Hedef kutusunda Kaydet'e ilk dokunuş işlemedi, ikincisi işledi; 6. senaryoda aynı düğme ilk dokunuşta çalıştı, takılma yeniden görülmedi |
+| 3. Gider ekle → Fotoğraf, 28.000, not | Geçti. S08'e dönüldü; özet 28.000 ₺ ve %9, tek dilimli halka ve liste güncellendi |
+| 4. Üç gider daha; süzgeç | Geçti. Mekân 60.000, Yemek 45.000 (notsuz; başlık "Yemek"), Müzik 12.000 → toplam 145.000 ₺ ve %48; sıra Mekân, Yemek, Fotoğraf, Müzik; yüzdeler 41, 31, 19, 8. Yemek satırı süzdü (halkada diğer dilimler soluk, ortada "Yemek 45.000 ₺", listede tek gider); etiketteki ✕ süzgeci kaldırdı. Deneme sırasında telefon yan döndü; yatay ekranda sayfa ortalanmış ve taşmasız göründü |
+| 5. Düzenle ve sil | Geçti. Fotoğrafçı 28.000 → 32.000: toplam 149.000 ₺. DJ silindi ("Gideri sil?" kutusunda Sil): toplam 137.000 ₺, Müzik halkadan çıktı |
+| 6. Hedefi harcananın altına indir | Geçti. Hedef 100.000: büyük rakam, çubuk ve "Bütçe 37.000 ₺ aşıldı · %137" satırı pembe (lateLine) |
+| 7. Organizatör: S21 → S07 → S08 → gider | Geçti. Organizatör aynı bütçeyi gördü ve Çiçek 4.500 ekledi (141.500 ₺). Çiftle yeniden girilince S07'de 141.500 ₺ göründü |
+| 9. Bağlantı kesik gider | Geçti, ikinci denemede. İlk denemede `adb reverse --remove-all` açık bağlantıyı kesmedi; gider sunucuya hemen ulaştı ve toplama eklendi (beklenen davranış: yazma onaylandı). İkinci denemede yönlendirme yokken uygulama kapatılıp açıldı (`am force-stop`, veri silinmedi); S05, S07 ve S08 önbellekten açıldı. Müzik 10.000 "Orkestra": "Kaydediliyor"dan sonra S08'e dönüldü, toplam 149.500 ₺'de kaldı, satırda "Sunucuya gönderilmeyi bekliyor" etiketi vardı, Müzik halkaya girmedi. Yönlendirme yeniden kurulunca yaklaşık 27 saniyede etiket kalktı, toplam 159.500 ₺ oldu |
+| 8. Çift düğünü arşivler | Geçti. 9'dan sonra yapıldı. S07'de arşiv notu; S08'de "Bu düğün arşivlendi. Bütçe yalnız görüntülenebilir.", "Hedefi değiştir", yüzen düğme ve satır okları yok; satıra dokunmak bir şey açmadı; süzgeç ipucu görünür |
+| 10. Animasyonları kaldır | Yapılmadı; telefon ayarı değiştirilmedi. Aynı davranış motion_test'te doğrulanır |
+
+### Ekran görüntüleri ve taslakla karşılaştırma
+
+[P06-S08](ekranlar/P06-S08.png) (dolu, aşım), [P06-S08-bos](ekranlar/P06-S08-bos.png) (kumbara) ve [P06-S09](ekranlar/P06-S09.png) (form) durum çubuğu kırpılıp 540×1138 olarak kaydedildi. Görüntülerde yalnız deneme verisi var.
+
+[P06 taslağı](ekranlar/P06-taslak.png) ve [görünüm taslağıyla](ekranlar/P06-gorunum-taslak.png) yan yana karşılaştırıldı. Düzen, bordo özet kartı, büyük halka, iki sütunlu kategoriler, renkli simgeler, kumbara halesi ve form aynı. Farklar planda yazılan beklenen farklardır: 48 dp ve iki satırlı kategori satırları (P-6.13), tutar alanındaki simge, 56 dp yüzen düğme, tüm giderlerin listelenmesi; örnek adlar ve tutarlar deneme verisidir.
+
+### Çalıştırılmayanlar
+
+- 10. senaryo (Animasyonları kaldır) yapılmadı.
+- Telefonda emülatör APK'sı kurulu kaldı. Canlı sürüme dönerken önce kullanıcının onayıyla uygulama verisi temizlenmelidir.
+- P-6.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
