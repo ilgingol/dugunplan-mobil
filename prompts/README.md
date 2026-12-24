@@ -113,7 +113,7 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-8.7](08-masa-duzeni.md#p-87) | Masa penceresi, kişi ekleme ve masa seçme | lib/features/seating/presentation/ | tables, guests | AC-8.7 | test/seating/seating_screen_test.dart | Geçti (seating_screen_test) |
 | [P-8.8](08-masa-duzeni.md#p-88) | S12 masa formu ve davetlilerle bağlantı | lib/features/seating/presentation/table_form_screen.dart, lib/features/guests/presentation/ | tables, guests, rsvps, events | AC-8.8 | test/seating/table_form_test.dart, test/guests/ | Geçti (table_form_test, guests_screen_test, guest_form_test) |
 | [P-8.9](08-masa-duzeni.md#p-89) | Testler | test/seating/, test/guests/, test/plan/, test/events/router_test.dart, test/goldens/, firebase/tests/ | tables, guests, rsvps | AC-8.9 | flutter test, npm test | 1422/1422 ve 207/211 (4 atlandı) geçti; [sonuç](../docs/calisma-kaydi.md#p08-sonuc) |
-| [P-8.10](08-masa-duzeni.md#p-810) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-8.10 | Analiz, test, APK, telefon | Yapılmadı |
+| [P-8.10](08-masa-duzeni.md#p-810) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-8.10 | Analiz, test, APK, telefon | [Telefon](../docs/calisma-kaydi.md#p08-telefon): 1–9 ve 11 geçti; 10 kısmen (bekleyen masa özetten düşüyor); 12 yapılmadı; bir kez yanlış kişi sayısı kaydedildi, yeniden üretilemedi |
 | [P-8.11](08-masa-duzeni.md#p-811) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | tables, guests, rsvps | AC-8.11 | Kullanıcı denemesi | Yapılmadı |
 
 ## Yöntem

@@ -1157,3 +1157,57 @@ P-8.9'da sayılanlar dışında önceki test değişmedi.
 - P-8.10 telefon senaryoları yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
 - P-8.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S12'deki her yazma yetki hatası verir.
 - Release derlemesi ve Android emülatörü (AVD) denenmedi.
+
+<a id="p08-telefon"></a>
+
+## 24.12.2026 · P08 telefon denemesi (P-8.10)
+
+Önceki bölümde "yapılmadı" diye yazılan telefon denemesi, kullanıcının isteğiyle ("Telefonda deneyelim") aynı gün yapıldı. Önceki bölüm değiştirilmedi. Denenen APK 75da05f'deki kodla (kod kaydı c74c328) derlendi.
+
+### Derleme ve kurulum
+
+- `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` başarılı (Gradle 27,9 sn). apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı.
+- Telefon: P07'deki Samsung A32; üzerinde canlı debug APK vardı. Kullanıcının onayıyla ("Evet, kur") `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success) ve `adb install -r` (Success) çalıştırıldı. Canlı projede hiçbir şey silinmedi.
+- Emülatörler firebase/ klasöründen `npx firebase emulators:start --only auth,firestore --project <proje-kimliği>` ile başlatıldı; telefon `adb reverse tcp:9099 tcp:9099` ve `adb reverse tcp:8085 tcp:8085` ile bağlandı.
+- P07'deki betiğin kopyasıyla iki deneme hesabı (cift@ornek.com, organizator@ornek.com) ve üç örnek düğün emülatöre yazıldı; betiğe organizatörlü "Deniz ile Can" düğünü için ASCII adlı 7 davetli ve yanıtları eklendi (6 Geliyor, 1 Bekliyor). Şifre kayda yazılmadı. Canlı projeye veri yazılmadı.
+- Girişler ve dokunuşlar bilgisayardan `adb shell input` ile yapıldı. İlk girişte telefon klavyesi şifreyi değiştirdi ve "E-posta veya şifre hatalı." görüldü; ikinci denemede giriş yapıldı. Bir kez klavye kapalıyken gönderilen geri tuşu uygulamayı arka plana attı; o anda alınan, kullanıcının ana ekranını gösteren görüntü hemen silindi. Organizatör hesabından çift hesabına dönüşte Samsung Pass şifreyi kaydetmeyi sordu; "İptal" seçildi.
+
+### Senaryolar
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. S07 Masa düzeni kartı → S12 boş görünüm | Geçti. Kart "Yakında" değil; "Henüz masa yok" ve ok gösterdi. Karta dokununca S12 boş görünümle açıldı. `adb shell screenrecord` kaydının karelerinde önce masanın, sonra sandalyelerin tek tek, en son yıldızların belirdiği ve hareketin bir kez oynadığı görüldü |
+| 2. Masa ekle | Geçti. Önerilen ad "Masa 1"; kişi sayısı 10'dan 4'e indirildi → Kaydet → plan görünümü; özet 4 koltuk, 0 yerleşti, 6 masasız, 4 boş koltuk; şerit "6 kişi henüz masada değil" |
+| 3. Şeritten yerleştirme | Geçti. Yerleştir → Masa seç (Masa 1, 4 boş koltuk) → Devam → Kişi ekle: yalnız Geliyor diyen 6 kişi listelendi (Bekliyor'daki Ilker Tan yok); üç kişi seçilince "3 kişi seçildi · 1 boş koltuk kalır" ve "Yerleştir (3)". Çizimde üç dolu sandalye ve tabak; özet 3/3/1; S07'de "6 kişiden 3'ü masaya yerleşti" |
+| 4. Taşıma, Dolu, çıkarma | Geçti. 2 kişilik Masa 2 eklendi (aşağıdaki sorun yüzünden düzenleme formunda 2'ye indirildi). Masa penceresinden iki kişi Masa 2'ye taşındı; Masa 2'nin kartı "Dolu" etiketli ve renkli oldu. Üçüncü kişinin taşıma penceresinde Masa 2 "Dolu" yazdı, dokununca seçilmedi ve "Taşı" kapalı kaldı. Kişi masadan çıkarıldı; özet güncellendi |
+| 5. Liste görünümü | Geçti. Aynı masalar, sayılar (3/4, 2/2, 0/3), Dolu etiketi ve çubuklar |
+| 6. Masa formu | Geçti. 3 kişinin oturduğu masada eksi düğmesi 3'te durdu ve soluklaştı. Ad "Aile" yapıldı → kart ve liste satırı güncellendi |
+| 7. S10 masa adı ve yanıt değişikliği | Geçti. Satırlarda "Gelin tarafı · Masa 2", "Damat tarafı · Aile" göründü. Cagla Er'in yanıtı Gelmiyor seçildi → "Masadan çıkarılsın mı?" penceresi, "“Cagla Er” için ayrılan koltuk (Aile) boşalacak.", "Gelmiyor yap" → satırdan masa adı kalktı; S12'de koltuk boşaldı ve Cagla masasız sayılmadı |
+| 8. Davetli ve masa silme | Geçti. Emre Kaya S11'den silindi; metin "… ayrılan koltuk (Aile) boşalacak…"; Aile 1/4 oldu. İki kişinin oturduğu Masa 2 silindi; metin "oturan 2 kişi masasız kalır. Davetliler silinmez."; iki kişi masasız şeridine döndü (3 kişi), S10'da davetliler duruyordu |
+| 9. Organizatör | Geçti. Organizatör hesabıyla S21 → S07 → S12: Hakan Uz Masa 3'e yerleştirildi. Çift hesabıyla girilince S12'de Masa 3 1/3 görüldü |
+| 10. Bağlantısız yerleştirme | Kısmen geçti (aşağıdaki sorun). `adb reverse --remove-all` ve `am force-stop` (veri silinmedi) sonrası S05, S07 ve S12 önbellekten açıldı. Ayse Yilmaz Aile'ye yerleştirildi: düğme "Yerleştiriliyor", pencere 10 saniye içinde kapandı; masa kartında, kişinin satırında ve özette bekleme etiketi görüldü. Ama özet değişti: 7 koltuk yerine 3 koltuk, 1 yerleşti, 2 masasız, 2 boş koltuk. Yönlendirme yeniden kurulduktan sonra etiket 45–60 saniye arasında kalktı (P07'de 10–15 sn) ve özet 7 koltuk, 3 yerleşti, 1 masasız, 4 boş koltuk oldu |
+| 11. Arşiv | Geçti. Çift düğün ayarlarından deneme düğününü arşivledi. S12'de "Bu düğün arşivlendi. Masa düzeni yalnız görüntülenebilir."; yüzen düğme ve şeritte Yerleştir yok; masa penceresi açıldı, düzenle, taşı, çıkar ve Kişi ekle düğmeleri yoktu |
+| 12. Animasyonları kaldır | Yapılmadı; telefon ayarını kullanıcının açması gerekir |
+
+Eşzamanlı atama telefonda denenmedi; P-8.9'daki kural testiyle sınandı (iki yerleştirmeden yalnız biri kabul edildi).
+
+### Bulunan sorunlar
+
+- **Bekleyen masa özetten tamamen düşer (senaryo 10).** P-8.1'de koltuk sayısı "bekleyen yazması olmayan masaların capacity toplamı" diye tanımlıdır; kod buna uyar. Ama Firestore bekleyen yazması olan bir belgenin önceki, onaylı hâlini vermez. Bu yüzden bir masaya bağlantısız yerleştirme yapılınca o masanın kapasitesi ve önceden oturanları da özetten çıkar; P-8.10'daki "özet onaya kadar değişmez" beklentisi tutmaz. Testler bunu yakalamadı, çünkü P-8.9'daki testler tanımın kendisini denetliyordu. Bu kayıtta düzeltilmedi. Kullanıcı onaylarsa yeni numaralı bir düzeltme olarak, koddan önce kaydedilecek.
+- **Bir kez yanlış kişi sayısı kaydedildi (yeniden üretilemedi).** Masa 2 eklenirken form 10'dan 8 kez eksiye basılınca "2 kişi" ve 2 sandalye gösterdi; Kaydet'ten sonra emülatördeki belgede capacity 5 olarak oluşturuldu (oluşturma ve güncelleme zamanı aynı; sonradan değişmedi). Aynı adımlar üç kez daha denendi (biri S07'ye dönüp S12'yi yeniden açarak); üçünde de ekrandaki sayı kaydedildi. Neden bulunamadı. Kodda formun gösterdiği ve kaydettiği değer aynı alandır. Masa düzenleme formunda 2'ye indirildi; fazladan açılan iki deneme masası silindi.
+
+### Gözlemler
+
+- Bağlantısız S07'de Bütçe kartı önce yükleniyor kutusu, sonra "Bütçe yüklenemedi…" gösterdi; kart yüksekliği değiştiği için alttaki kartların yeri kaydı. Bu P06'nın davranışıdır; değiştirilmedi.
+- Masa kartındaki bekleme etiketi dar kartta iki satıra bölünür.
+- Dolu masanın penceresinde "Kişi ekle" düğmesi görünmez.
+
+### Ekran görüntüleri
+
+[P08-S12.png](ekranlar/P08-S12.png) (plan, senaryo 5 öncesi), [P08-S12-liste.png](ekranlar/P08-S12-liste.png) (liste, senaryo 5), [P08-S12-bos.png](ekranlar/P08-S12-bos.png) (boş görünüm, senaryo 1) ve [P08-masa-penceresi.png](ekranlar/P08-masa-penceresi.png) (masa penceresi, senaryo 4). Durum çubuğu ve alt çubuk kırpıldı, görüntüler yarı boyuta küçültüldü. Görüntülerde yalnız emülatördeki deneme verisi vardır.
+
+### Çalıştırılmayanlar
+
+- Senaryo 12 (Animasyonları kaldır).
+- P-8.11 canlı kurallar kullanıcının onayını bekliyor.
+- Telefon deneme sürümünde kaldı; canlı sürüme dönüş kullanıcının onayını bekliyor. Asistanın başlattığı emülatörler ve adb yönlendirmeleri açık.
