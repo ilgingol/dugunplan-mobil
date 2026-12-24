@@ -10,6 +10,8 @@ rules_version = '2';
 // Diğer 7 koleksiyonun kuralları kendi modülünde eklenir.
 // P06: budgets ve expenses için sahibin ve atanmış organizatörün yazması;
 // arşivli düğünde yazma kapalı (P-6.3).
+// P07: guests ve rsvps için sahibin ve atanmış organizatörün yazması; davetli
+// ve yanıtı birlikte oluşur ve silinir; arşivli düğünde yazma kapalı (P-7.3).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -278,14 +280,75 @@ service cloud.firestore {
       allow delete: if canWriteEvent(resource.data.eventId);
     }
 
+    // --- P07 (P-7.3) ---
+
+    function guestPath(id) {
+      return /databases/$(database)/documents/guests/$(id);
+    }
+
+    function rsvpPath(id) {
+      return /databases/$(database)/documents/rsvps/$(id);
+    }
+
+    function validGuest() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['eventId', 'name', 'phone', 'side', 'tableId'])
+        && data.keys().hasAll(['eventId', 'name'])
+        && data.eventId is string
+        && validText(data.name, 1, 80)
+        && (!('phone' in data.keys())
+          || (data.phone is string && data.phone.matches('^[+]?[0-9]{10,15}$')))
+        && (!('side' in data.keys()) || data.side in ['bride', 'groom', 'both']);
+    }
+
+    function validRsvp() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['eventId', 'status'])
+        && data.keys().hasAll(['eventId', 'status'])
+        && data.eventId is string
+        && data.status in ['pending', 'attending', 'declined'];
+    }
+
+    // Masalı davetlinin yanıtı olumsuza çevrilemez (docs/04); koltuğu
+    // boşaltan yazma P08'dedir.
+    function seatAllows(id) {
+      return request.resource.data.status != 'declined'
+        || getAfter(guestPath(id)).data.get('tableId', null) == null;
+    }
+
+    // Davetli yanıtıyla aynı toplu yazmada oluşur; yanıtı olan davetli
+    // yanıtıyla birlikte silinir. tableId P08'de yazılır.
     match /guests/{id} {
       allow get, list: if canReadEvent(resource.data.eventId);
-      allow create, update, delete: if false;
+      allow create: if canWriteEvent(request.resource.data.eventId)
+        && validGuest()
+        && !('tableId' in request.resource.data.keys())
+        && existsAfter(rsvpPath(id))
+        && getAfter(rsvpPath(id)).data.eventId == request.resource.data.eventId;
+      allow update: if canWriteEvent(resource.data.eventId)
+        && request.resource.data.eventId == resource.data.eventId
+        && validGuest()
+        && request.resource.data.get('tableId', null)
+          == resource.data.get('tableId', null);
+      allow delete: if canWriteEvent(resource.data.eventId)
+        && resource.data.get('tableId', null) == null
+        && !existsAfter(rsvpPath(id));
     }
 
     match /rsvps/{id} {
       allow get, list: if canReadEvent(resource.data.eventId);
-      allow create, update, delete: if false;
+      allow create: if canWriteEvent(request.resource.data.eventId)
+        && validRsvp()
+        && existsAfter(guestPath(id))
+        && getAfter(guestPath(id)).data.eventId == request.resource.data.eventId
+        && seatAllows(id);
+      allow update: if canWriteEvent(resource.data.eventId)
+        && request.resource.data.eventId == resource.data.eventId
+        && validRsvp()
+        && existsAfter(guestPath(id))
+        && seatAllows(id);
+      allow delete: if canWriteEvent(resource.data.eventId)
+        && !existsAfter(guestPath(id));
     }
 
     match /tables/{id} {

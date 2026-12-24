@@ -175,6 +175,36 @@ class FakeGuestRepository implements GuestRepository {
 
   @override
   Stream<SyncedList<Rsvp>> watchRsvps(String eventId) => rsvps.watch(eventId);
+
+  // P-7.9: yazmalar ack() veya fail() çağrılana kadar bekler.
+  final writes = <PendingWrite>[];
+  int _ids = 0;
+
+  PendingWrite get lastWrite => writes.last;
+
+  @override
+  String newGuestId() => 'n${++_ids}';
+
+  Future<void> _write(String kind, Object args) {
+    final write = PendingWrite(kind, args);
+    writes.add(write);
+    return write.future;
+  }
+
+  /// args: (Guest, RsvpStatus?)
+  @override
+  Future<void> saveGuest(Guest guest, {RsvpStatus? status}) =>
+      _write('save', (guest, status));
+
+  /// args: (eventId, guestId, status)
+  @override
+  Future<void> setStatus(String eventId, String guestId, RsvpStatus status) =>
+      _write('status', (eventId, guestId, status));
+
+  /// args: (guestId, hasRsvp)
+  @override
+  Future<void> deleteGuest(String guestId, {required bool hasRsvp}) =>
+      _write('delete', (guestId, hasRsvp));
 }
 
 class FakeTableRepository implements TableRepository {

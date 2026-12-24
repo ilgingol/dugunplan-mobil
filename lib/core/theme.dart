@@ -45,6 +45,11 @@ abstract final class Palette {
   // P-6.12: yalnız S08 özet kartının geçişli zemini.
   static const heroTop = Color(0xff7a3a52);
   static const heroBottom = Color(0xff4f2234);
+
+  // P-7.5: "Geliyor" zemini; heroYes ve heroNo yalnız S10 özet kartında.
+  static const yesBox = Color(0xffeaf2e3);
+  static const heroYes = Color(0xffa9cc8c);
+  static const heroNo = Color(0xffe3a9a9);
 }
 
 ThemeData buildTheme() {

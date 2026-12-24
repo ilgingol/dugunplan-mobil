@@ -1,6 +1,9 @@
 import '../../../core/firebase/collections.dart';
 import '../../../core/model/map_reader.dart';
 
+/// Davetlinin tarafı (P-7.1); isteğe bağlıdır.
+enum GuestSide { bride, groom, both }
+
 /// guests koleksiyonu. Kişi bir düğüne ve en fazla bir masaya bağlıdır.
 class Guest {
   const Guest({
@@ -8,6 +11,7 @@ class Guest {
     required this.eventId,
     required this.name,
     this.phone,
+    this.side,
     this.tableId,
   });
 
@@ -16,6 +20,7 @@ class Guest {
       'eventId',
       'name',
       'phone',
+      'side',
       'tableId',
     });
     return Guest(
@@ -23,6 +28,7 @@ class Guest {
       eventId: r.id('eventId'),
       name: r.text('name', min: 1, max: 80),
       phone: r.optionalPhone('phone'),
+      side: r.optionalChoice('side', GuestSide.values),
       tableId: r.optionalId('tableId'),
     );
   }
@@ -33,12 +39,14 @@ class Guest {
   final String eventId;
   final String name;
   final String? phone;
+  final GuestSide? side;
   final String? tableId;
 
   Map<String, Object?> _fields() => {
     'eventId': eventId,
     'name': name,
     'phone': ?phone,
+    'side': ?side?.name,
     'tableId': ?tableId,
   };
 
@@ -48,6 +56,8 @@ class Guest {
     String? name,
     String? phone,
     bool clearPhone = false,
+    GuestSide? side,
+    bool clearSide = false,
     String? tableId,
     bool clearTableId = false,
   }) => Guest(
@@ -55,6 +65,7 @@ class Guest {
     eventId: eventId,
     name: name ?? this.name,
     phone: clearPhone ? null : phone ?? this.phone,
+    side: clearSide ? null : side ?? this.side,
     tableId: clearTableId ? null : tableId ?? this.tableId,
   );
 
@@ -65,8 +76,9 @@ class Guest {
       other.eventId == eventId &&
       other.name == name &&
       other.phone == phone &&
+      other.side == side &&
       other.tableId == tableId;
 
   @override
-  int get hashCode => Object.hash(id, eventId, name, phone, tableId);
+  int get hashCode => Object.hash(id, eventId, name, phone, side, tableId);
 }

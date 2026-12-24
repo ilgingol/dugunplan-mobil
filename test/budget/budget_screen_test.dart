@@ -48,7 +48,8 @@ void main() {
     ) async {
       await openBudgetPage(tester, planOnly: true, prepare: fillBudget);
       expect(find.text('${tl('186.000')} / ${tl('300.000')}'), findsOneWidget);
-      expect(find.text('Yakında'), findsNWidgets(3));
+      // P-7.9: Katılım P07'de açıldı; Masa düzeni ve Sıradaki iş kalır.
+      expect(find.text('Yakında'), findsNWidgets(2));
       await tester.tap(find.text('Bütçe'));
       await tester.pumpAndSettle();
       expect(locationOf(tester), '/dugunler/d1/butce');
@@ -84,8 +85,8 @@ void main() {
       expect(find.byType(BudgetScreen), findsNothing);
     });
 
-    test('varsayılan harita yalnız Bütçe\'yi içerir', () {
-      expect(defaultPlanLinks.keys, [PlanSection.budget]);
+    test('varsayılan harita Bütçe ve Katılım\'ı içerir', () {
+      expect(defaultPlanLinks.keys, [PlanSection.budget, PlanSection.guests]);
     });
   });
 

@@ -14,6 +14,8 @@ import '../features/events/presentation/event_form_screen.dart';
 import '../features/events/presentation/event_screen.dart';
 import '../features/events/presentation/events_screen.dart';
 import '../features/events/presentation/organizer_panel_screen.dart';
+import '../features/guests/presentation/guest_form_screen.dart';
+import '../features/guests/presentation/guests_screen.dart';
 import 'app.dart';
 import 'session.dart';
 
@@ -42,6 +44,17 @@ abstract final class Paths {
   static String organizerNewExpense(String id) => '$organizer/$id/butce/yeni';
   static String organizerExpense(String id, String expenseId) =>
       '$organizer/$id/butce/$expenseId';
+
+  // P-7.4
+  static String guests(String id) => '$events/$id/davetliler';
+  static String newGuest(String id) => '$events/$id/davetliler/yeni';
+  static String guest(String id, String guestId) =>
+      '$events/$id/davetliler/$guestId';
+  static String organizerGuests(String id) => '$organizer/$id/davetliler';
+  static String organizerNewGuest(String id) =>
+      '$organizer/$id/davetliler/yeni';
+  static String organizerGuest(String id, String guestId) =>
+      '$organizer/$id/davetliler/$guestId';
 }
 
 /// Rolün başlangıç sayfası (P-4.6).
@@ -70,13 +83,13 @@ bool _isSettings(String location) {
 
 bool _isSegment(String s) => s.isNotEmpty && !s.contains('/');
 
-/// [location] "[base]/:id/butce", "[base]/:id/butce/yeni" veya
-/// "[base]/:id/butce/:expenseId" desenine uyuyor mu (P-6.4).
-bool _isBudget(String location, String base) {
+/// [location] "[base]/:id/[segment]", "[base]/:id/[segment]/yeni" veya
+/// "[base]/:id/[segment]/:altId" desenine uyuyor mu (P-6.4, P-7.4).
+bool _isSection(String location, String base, String segment) {
   if (!location.startsWith('$base/')) return false;
   final parts = location.substring(base.length + 1).split('/');
   if (parts.length < 2 || parts.length > 3) return false;
-  if (!_isSegment(parts[0]) || parts[1] != 'butce') return false;
+  if (!_isSegment(parts[0]) || parts[1] != segment) return false;
   return parts.length == 2 || _isSegment(parts[2]);
 }
 
@@ -95,12 +108,14 @@ String? redirectFor(
             location == Paths.profile ||
             _isDetail(location, Paths.events) ||
             _isSettings(location) ||
-            _isBudget(location, Paths.events),
+            _isSection(location, Paths.events, 'butce') ||
+            _isSection(location, Paths.events, 'davetliler'),
       UserRole.organizer =>
         location == Paths.organizer ||
             location == Paths.profile ||
             _isDetail(location, Paths.organizer) ||
-            _isBudget(location, Paths.organizer),
+            _isSection(location, Paths.organizer, 'butce') ||
+            _isSection(location, Paths.organizer, 'davetliler'),
       _ => location == Paths.profile,
     };
     return allowed ? null : startPathOf(role);
@@ -270,12 +285,14 @@ class AppRouter {
         ),
       ),
       ..._budgetRoutes(Paths.events),
+      ..._guestRoutes(Paths.events),
       GoRoute(
         path: Paths.organizer,
         pageBuilder: (context, state) =>
             _still(state, const OrganizerPanelScreen()),
       ),
       ..._budgetRoutes(Paths.organizer),
+      ..._guestRoutes(Paths.organizer),
       GoRoute(
         path: '${Paths.organizer}/:id',
         pageBuilder: (context, state) => _pushed(
@@ -313,6 +330,37 @@ class AppRouter {
         ExpenseFormScreen(
           eventId: state.pathParameters['id']!,
           expenseId: state.pathParameters['expenseId'],
+        ),
+      ),
+    ),
+  ];
+
+  /// S10 ve S11 (P-7.4): üst düzey rotalar; 'yeni', ':guestId'den önce.
+  List<GoRoute> _guestRoutes(String base) => [
+    GoRoute(
+      path: '$base/:id/davetliler',
+      pageBuilder: (context, state) => _pushed(
+        context,
+        state,
+        GuestsScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/davetliler/yeni',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        GuestFormScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/davetliler/:guestId',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        GuestFormScreen(
+          eventId: state.pathParameters['id']!,
+          guestId: state.pathParameters['guestId'],
         ),
       ),
     ),

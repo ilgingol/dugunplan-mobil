@@ -14,12 +14,15 @@ import 'package:dugunplan/features/events/presentation/event_screen.dart';
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
 import 'package:dugunplan/features/events/presentation/organizer_panel_screen.dart';
 import 'package:dugunplan/features/events/presentation/widgets/event_widgets.dart';
+import 'package:dugunplan/features/guests/presentation/guest_form_screen.dart';
+import 'package:dugunplan/features/guests/presentation/guests_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../account/fakes.dart';
 import '../budget/budget_helpers.dart' show fillBudget, openBudgetPage;
+import '../guests/guests_helpers.dart' show fillGuests, openGuestsPage;
 import 'fakes.dart';
 
 GoRouter routerOf(WidgetTester tester) =>
@@ -544,6 +547,121 @@ void main() {
       expect(stack(tester), ['/organizator']);
       expect(find.byType(BudgetScreen), findsNothing);
       expect(find.byType(ExpenseFormScreen), findsNothing);
+    });
+  });
+
+  group('AC-7.4 davetli yolları', () {
+    String? target(String location, UserRole? role) => redirectFor(
+      SessionStatus.active,
+      registering: false,
+      location: location,
+      role: role,
+    );
+
+    test('yollar', () {
+      expect(Paths.guests('d1'), '/dugunler/d1/davetliler');
+      expect(Paths.newGuest('d1'), '/dugunler/d1/davetliler/yeni');
+      expect(Paths.guest('d1', 'k1'), '/dugunler/d1/davetliler/k1');
+      expect(Paths.organizerGuests('d1'), '/organizator/d1/davetliler');
+      expect(Paths.organizerNewGuest('d1'), '/organizator/d1/davetliler/yeni');
+      expect(Paths.organizerGuest('d1', 'k1'), '/organizator/d1/davetliler/k1');
+    });
+
+    test('çifte yalnız /dugunler altındaki davetli yolları izinli', () {
+      for (final path in [
+        '/dugunler/abc/davetliler',
+        '/dugunler/abc/davetliler/yeni',
+        '/dugunler/abc/davetliler/k1',
+      ]) {
+        expect(target(path, UserRole.couple), isNull, reason: path);
+        expect(target(path, UserRole.organizer), Paths.organizer, reason: path);
+        expect(target(path, UserRole.vendor), Paths.profile, reason: path);
+        expect(target(path, UserRole.admin), Paths.profile, reason: path);
+        expect(target(path, null), Paths.profile, reason: path);
+      }
+      for (final path in [
+        '/dugunler//davetliler',
+        '/dugunler/abc/davetliler/',
+        '/dugunler/abc/davetliler/k1/x',
+        '/dugunler/abc/davetlilerx',
+        '/dugunler/abc/x/davetliler',
+      ]) {
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+      }
+    });
+
+    test('organizatöre yalnız /organizator altındaki davetli yolları '
+        'izinli', () {
+      for (final path in [
+        '/organizator/abc/davetliler',
+        '/organizator/abc/davetliler/yeni',
+        '/organizator/abc/davetliler/k1',
+      ]) {
+        expect(target(path, UserRole.organizer), isNull, reason: path);
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+        expect(target(path, UserRole.vendor), Paths.profile, reason: path);
+      }
+      expect(
+        target('/organizator//davetliler', UserRole.organizer),
+        Paths.organizer,
+      );
+      expect(
+        target('/organizator/abc/davetliler/k1/x', UserRole.organizer),
+        Paths.organizer,
+      );
+    });
+
+    testWidgets('S07 → S10 → S11 yığını ve geri tuşu', (tester) async {
+      await openGuestsPage(tester, open: 'k1', prepare: fillGuests);
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/davetliler',
+        '/dugunler/d1/davetliler/k1',
+      ]);
+      expect(find.byType(GuestFormScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/davetliler',
+      ]);
+      expect(find.byType(GuestsScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler', '/dugunler/d1']);
+      expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
+    });
+
+    testWidgets('organizatör S21 → S07 → S10 → S11 yığını', (tester) async {
+      await openGuestsPage(tester, role: UserRole.organizer, open: 'new');
+      expect(stack(tester), [
+        '/organizator',
+        '/organizator/d1',
+        '/organizator/d1/davetliler',
+        '/organizator/d1/davetliler/yeni',
+      ]);
+    });
+
+    testWidgets('S11 tam ekran iletişim sayfasıdır', (tester) async {
+      await openGuestsPage(tester, open: 'new');
+      final route = ModalRoute.of(
+        tester.element(find.byType(GuestFormScreen)),
+      )!;
+      expect(route, isA<PageRoute<void>>());
+      expect((route as PageRoute<void>).fullscreenDialog, isTrue);
+    });
+
+    testWidgets('S11 açıkken rol değişince yalnız yeni başlangıç kalır', (
+      tester,
+    ) async {
+      final b = await openGuestsPage(tester, open: 'new');
+      b.profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(GuestsScreen), findsNothing);
+      expect(find.byType(GuestFormScreen), findsNothing);
     });
   });
 }

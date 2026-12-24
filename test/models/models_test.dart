@@ -79,9 +79,11 @@ final cases = <ModelCase>[
       'eventId': 'dugun1',
       'name': 'Mehmet Öz',
       'phone': '+905321234567',
+      'side': 'bride',
       'tableId': 'masa1',
     },
     requiredFields: ['eventId', 'name'],
+    enums: ['side'],
     read: (id, d) => Guest.fromMap(id, d).toMap(),
   ),
   ModelCase(
