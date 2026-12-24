@@ -850,3 +850,20 @@ Organizatörlü "Deniz ile Can" düğünü kullanıldı.
 Denemeden sonra kullanıcının isteği ve onayıyla telefon canlı sürüme döndürüldü. `flutter build apk --debug` (emülatör bayrağı yok, 39723da'daki kod) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. `adb reverse --remove-all` ile yönlendirmeler, ardından asistanın başlattığı Auth ve Firestore emülatörleri kapatıldı.
 
 Bu sürüm P06 kodunu içerir. Canlıda P-5.12 ve P-6.11 kuralları yüklenmediği için S07'deki Bütçe kartı "Bütçe yüklenemedi. Bu bölümü görme yetkin yok." gösterir ve S08 çalışmaz (P-6.11'de yazılan durum). Diğer ekranlar P05'teki gibi çalışır. Kullanıcıya söylendi.
+
+<a id="p611-sonuc"></a>
+
+## 24.12.2026 · P-6.11 canlı kurallar
+
+Önceki bölümlerde "yapılmadı" yazılan P-6.11, kullanıcının açık onayıyla ("tamam") yapıldı. Onaydan önce kullanıcıya Bütçe kartındaki yetki hatasının nedeni, verilerin silinmeyeceği ve kuralların geri alınabileceği söylendi. Asistan canlı veritabanına yazmadı; kullanıcının şifresini görmedi ve girmedi.
+
+| Adım | Sonuç |
+| --- | --- |
+| Yüklenecek dosya | firebase/firestore.rules, son değişikliği 06203ed; geçici kopyadaki dosyayla bayt bayt aynı |
+| `npm test` (firebase/, emülatör) | 161 test: 160 geçti, 1 bilerek atlandı, 0 hata |
+| `npx firebase deploy --only firestore:rules --project <proje-kimliği> --non-interactive` | "Deploy complete". Yalnız Firestore kuralları yüklendi; indeks, başka hizmet veya veri yüklenmedi |
+| Derleyici uyarısı | `[W] 85:26 Unused variable: userId`. P-3.14 ve P-4.14'te kaydedilen uyarıyla aynı (adminUpdate işlevi); satır numarası yeni eklemelerle değişti. Davranışı etkilemez |
+
+Yüklenen dosya P05 okuma kurallarını ve P06 yazma kurallarını birlikte içerir; P-5.12 bununla karşılandı.
+
+Kullanıcının kendi hesabıyla denemesi (hedef, gider ekleme ve silme) henüz yapılmadı.
