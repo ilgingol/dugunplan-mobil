@@ -102,7 +102,7 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-7.7](07-davetliler.md#p-77) | Yanıt penceresi | lib/features/guests/presentation/ | rsvps | AC-7.7 | test/guests/guests_screen_test.dart | Geçti (guests_screen_test) |
 | [P-7.8](07-davetliler.md#p-78) | S11 Davetli formu ve silme | lib/features/guests/presentation/guest_form_screen.dart | guests, rsvps, events | AC-7.8 | test/guests/guest_form_test.dart | Geçti (guest_form_test) |
 | [P-7.9](07-davetliler.md#p-79) | Testler | test/guests/, test/models/models_test.dart, test/plan/fakes.dart, test/events/router_test.dart, test/goldens/, firebase/tests/ | guests, rsvps | AC-7.9 | flutter test, npm test | 1279/1279 ve 184/187 (3 atlandı) geçti |
-| [P-7.10](07-davetliler.md#p-710) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-7.10 | Analiz, test, APK, telefon | [Sonuç](../docs/calisma-kaydi.md#p07-sonuc), [telefon](../docs/calisma-kaydi.md#p07-telefon): 9 senaryo telefonda geçti; 10 (Animasyonları kaldır) yapılmadı; S07 Katılım çubuğu sorunu bulundu |
+| [P-7.10](07-davetliler.md#p-710) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-7.10 | Analiz, test, APK, telefon | [Sonuç](../docs/calisma-kaydi.md#p07-sonuc), [telefon](../docs/calisma-kaydi.md#p07-telefon): 9 senaryo telefonda geçti; 10 (Animasyonları kaldır) yapılmadı; S07 Katılım çubuğu sorunu bulundu ([P-5.13](05-plan-ozeti.md#p-513) ile düzeltildi); [telefon canlı sürüme döndü](../docs/calisma-kaydi.md#p07-donus) |
 | [P-7.11](07-davetliler.md#p-711) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | guests, rsvps | AC-7.11 | Kullanıcı denemesi | Yapılmadı; kullanıcı onayı bekliyor |
 
 ## Yöntem

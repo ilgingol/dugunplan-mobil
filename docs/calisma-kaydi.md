@@ -1035,3 +1035,13 @@ Plan: 6f0dedc. Kod: 705cc7d (lib/features/plan/presentation/widgets/plan_widgets
 | `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` ve `adb install -r` | Başarılı; veri silinmedi, deneme oturumu sürdü |
 
 Telefonda arşivlenmiş "Deniz ile Can" düğününün S07'si açıldı: Katılım kartında 5 davetli, çubukta yeşil, gri ve pembe parçalar 1:1:3 oranında göründü. Görüntü kullanıcıya gönderildi. Kural testleri bu değişiklikle ilgisiz olduğu için yeniden çalıştırılmadı.
+
+<a id="p07-donus"></a>
+
+## 24.12.2026 · Telefonun canlı sürüme dönüşü (P07 sonrası)
+
+Kullanıcının isteği ve onayıyla ("Evet, döndür") telefon canlı sürüme döndürüldü. `flutter build apk --debug` (emülatör bayrağı yok, c274262'deki kod; P07 ve P-5.13 dahil) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. `adb reverse --remove-all` ile yönlendirmeler kaldırıldı.
+
+Asistanın başlattığı emülatör komutu durduruldu. Firestore emülatörünün Java süreci bununla kapanmadı (8085 ve 9150 açık kaldı); sürecin bu çalıştırmaya ait olduğu komut satırı ve portlarıyla doğrulandıktan sonra o da durduruldu ve portların kapandığı denetlendi.
+
+Canlı kurallarda guests ve rsvps yazmaları hâlâ kapalıdır (P-7.11 onay bekliyor). Bu yüzden canlı uygulamada S10 açılır ve okur, ama davetli eklemek ve yanıt değiştirmek "Bu işlem için yetkin yok." hatası verir. Kullanıcının canlı hesabıyla deneme yapılmadı.
