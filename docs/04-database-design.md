@@ -9,7 +9,7 @@ Planlanan 16 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 | organizer_codes | code (belge kimliği), uid, displayName | Organizatörün çifte paylaştığı 8 karakterlik kod. Kimlik 23456789ABCDEFGHJKMNPQRSTUVWXYZ alfabesindendir; ekranda 7K3Q-9XMP biçiminde gösterilir. S06, S21 |
 | budgets | eventId, targetKurus | Her düğüne en fazla bir hedef. S07, S08 |
 | expenses | id, eventId, category, amountKurus, note? | Düğünün birden çok gideri. S07, S08, S09 |
-| guests | id, eventId, name, phone?, tableId? | Kişi bir düğüne ve en fazla bir masaya bağlıdır. S07, S10–S12 |
+| guests | id, eventId, name, phone?, side?, tableId? | Kişi bir düğüne ve en fazla bir masaya bağlıdır. S07, S10–S12 |
 | rsvps | guestId, eventId, status | Kişi başına tek yanıt. Yanıt yoksa bekliyor. S07, S10 |
 | tables | id, eventId, label, capacity (int), guestIds (metin listesi) | Düğün içindeki benzersiz koltuk atamaları. S07, S12 |
 | tasks | id, eventId, title, dueDate?, done (bool) | Düğün başına görev listesi. S07, S13 |
@@ -33,6 +33,7 @@ Planlanan 16 üst düzey koleksiyon aşağıdadır. Belge kimlikleri ve dış an
 - Kimlik: belge kimlikleri ve dış anahtarlar 1–128 karakterdir, / içermez, . veya .. olamaz, __ ile başlayıp __ ile bitemez. venues ve vendor_services kimlikleri ile quotes.itemId yalnız harf ve rakamdır ([A-Za-z0-9]+). Sabit biçimli ilan kimliği budur; slotId = itemType_itemId_dateKey tek biçimde ayrılır ve tarih kısmı dateKey alanına eşittir. [P-2.16, P-2.17](../prompts/02-firebase-veri.md#p-216)
 - Metin: baştaki ve sondaki boşluk kırpılır, uzunluk kırpılmış metinde ölçülür ve metin kırpılmış kaydedilir. users kuralı displayName alanının kırpılmış olmasını ister. Dart tarafında uzunluk String.length ile ölçülür.
 - İsteğe bağlı alan Map'te yoksa veya null ise yok sayılır, boşsa yazılmaz. expenses.note varsa 1–200 karakterdir. Telefonda boşluk, sekme ve satır sonu dahil bütün boşluk karakterleri silinir, ardından isteğe bağlı + ile 10–15 rakam kalır.
+- guests.side varsa bride (gelin tarafı), groom (damat tarafı) veya both (ortak) değeridir. [P-7.1](../prompts/07-davetliler.md#p-71)
 - Teklifte priceKurus priced ve accepted durumunda zorunlu, requested, rejected ve declined durumunda isteğe bağlıdır.
 
 ## Sorgu ve test planı

@@ -92,6 +92,17 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-6.11](06-butce.md#p-611) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | budgets, expenses ve P05'in 6 koleksiyonu | AC-6.11 | Kullanıcı denemesi | [Sonuç](../docs/calisma-kaydi.md#p611-sonuc): kurallar yüklendi (P-5.12 de karşılandı); kullanıcı denediğini ve onayladığını bildirdi (asistan gözlemlemedi) |
 | [P-6.12](06-butce.md#p-612) | Görünüm iyileştirmesi: özet kartı, büyük halka, renkli simgeler ([taslak](../docs/ekranlar/P06-gorunum-taslak.png)) | lib/core/theme.dart, lib/features/budget/presentation/, account_widgets.dart | Yok | AC-6.12 | test/budget/layout_test.dart, piggy_test.dart, budget_screen_test.dart | Geçti (layout_test, piggy_test); ekran görüntüleri test ortamında |
 | [P-6.13](06-butce.md#p-613) | Düzeltme: iki sütunlu kategori satırı | lib/features/budget/presentation/widgets/budget_widgets.dart | Yok | AC-6.13 | test/budget/layout_test.dart | Geçti (layout_test) |
+| [P-7.1](07-davetliler.md#p-71) | Taraf alanı ve davetli kuralları | lib/features/guests/domain/guest.dart, guest_rules.dart, docs/04 | guests, rsvps | AC-7.1 | test/guests/guest_rules_test.dart, test/models/models_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.2](07-davetliler.md#p-72) | Yazma yöntemleri | lib/features/guests/domain/guest_repository.dart, lib/features/guests/data/ | guests, rsvps | AC-7.2 | test/guests/guests_screen_test.dart, guest_form_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.3](07-davetliler.md#p-73) | Yazma kuralları | firebase/firestore.rules | guests, rsvps | AC-7.3 | firebase/tests/guests.test.mjs, plan.test.mjs | Plan kaydedildi; uygulanmadı |
+| [P-7.4](07-davetliler.md#p-74) | Yönlendirme ve bölüm haritası | lib/app/router.dart, plan_links.dart | Yok | AC-7.4 | test/events/router_test.dart, test/guests/guests_screen_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.5](07-davetliler.md#p-75) | Görsel tasarım, zarf ve hareket ([taslak](../docs/ekranlar/P07-taslak.png), [hareket](../docs/ekranlar/P07-zarf.gif)) | lib/core/theme.dart, lib/features/guests/presentation/widgets/ | Yok | AC-7.5 | test/guests/layout_test.dart, motion_test.dart, envelope_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.6](07-davetliler.md#p-76) | S10 Davetliler | lib/features/guests/presentation/ | guests, rsvps, events | AC-7.6 | test/guests/guests_screen_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.7](07-davetliler.md#p-77) | Yanıt penceresi | lib/features/guests/presentation/ | rsvps | AC-7.7 | test/guests/guests_screen_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.8](07-davetliler.md#p-78) | S11 Davetli formu ve silme | lib/features/guests/presentation/guest_form_screen.dart | guests, rsvps, events | AC-7.8 | test/guests/guest_form_test.dart | Plan kaydedildi; uygulanmadı |
+| [P-7.9](07-davetliler.md#p-79) | Testler | test/guests/, test/models/models_test.dart, test/plan/fakes.dart, test/events/router_test.dart, test/goldens/, firebase/tests/ | guests, rsvps | AC-7.9 | flutter test, npm test | Plan kaydedildi; uygulanmadı |
+| [P-7.10](07-davetliler.md#p-710) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-7.10 | Analiz, test, APK, telefon | Yapılmadı |
+| [P-7.11](07-davetliler.md#p-711) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | guests, rsvps | AC-7.11 | Kullanıcı denemesi | Yapılmadı; kullanıcı onayı bekliyor |
 
 ## Yöntem
 

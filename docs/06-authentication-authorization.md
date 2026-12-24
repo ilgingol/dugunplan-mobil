@@ -49,3 +49,5 @@ Matris son hâli gösterir. P05'te bütçe, gider, davetli, yanıt, masa ve gör
 Her modülde olumlu ve olumsuz kurallar Firestore emülatöründe sınanır. Liste sorguları da tek belge okumaları kadar sıkı olmalıdır. Açıkça izin verilmeyen her işlem kapalı kalır.
 
 P06'da bütçe hedefi ve giderler için sahibin ve atanmış organizatörün yazması açılır (bütçe CRU, gider CRUD); arşivli düğünde yazmalar kapalıdır.
+
+P07'de davetli ve yanıt için sahibin ve atanmış organizatörün yazması açılır (CRUD); davetli ve yanıtı birlikte oluşur ve silinir, arşivli düğünde yazmalar kapalıdır.

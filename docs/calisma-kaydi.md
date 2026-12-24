@@ -871,3 +871,35 @@ Kullanıcının kendi hesabıyla denemesi (hedef, gider ekleme ve silme) henüz 
 ### Kullanıcı denemesi
 
 Kullanıcı, uygulamayı yeniden açıp kendi hesabıyla Bütçe kartına girdiğini, hedef koyup gider ekleyip sildiğini ve hepsinin çalıştığını bildirdi ("tamam olmuş"). Asistan bu denemeyi gözlemlemedi; ekran görüntüsü veya kayıt yok. Bununla P-6.11 tamamlandı.
+
+## 24.12.2026 · P07 planı
+
+[P07 promptları ve kabul kriterleri](../prompts/07-davetliler.md) koddan önce yazıldı. P06'nın kayıtları uzak depoya henüz gönderilmedi; kullanıcı P06'nın yerelde kalmasını ve P07'ye geçilmesini istedi.
+
+Ekran taslağı kullanıcıyla iki sürümde konuşuldu. Kararlar:
+
+- İlk sürümde S10 (dolu, arama ve yanıt penceresi, boş), S11 (yeni ve düzenleme), S07'deki Katılım kartı ve boş ekrandaki zarfın hareketi (GIF) gösterildi. "Bir kişi bir kayıt" (docs/02) kuralı asistan tarafından "her kişi ayrı kayıt; aile için her kişi ayrı" olarak yorumlandı ve kullanıcıya söylendi.
+- Kullanıcı görünüm ve işlev açısından değerlendirme istedi. Asistan dört ekleme önerdi: "Kaydet ve yenisini ekle", aynı ad uyarısı (engellemeden), harf başlıkları ve dar ekranda kayan süzgeç satırı. Rehberden kişi alma, telefonla arama (yeni paket ve izin ister) ve kaydırarak silme önerilmedi.
+- Asistan isteğe bağlı taraf bilgisini (Gelin tarafı, Damat tarafı, Ortak) önerdi; bunun docs/04'e yeni alan eklemek demek olduğu söylendi. Kullanıcı "sence ne yapalım" ve "kalsın mı" diye sordu; asistan eklenmesini önerdi ve kullanıcı ikinci sürümü onayladı ("Uygun, promptları yaz").
+- Onaylanan taslak [P07-taslak.png](ekranlar/P07-taslak.png) ve zarf hareketi [P07-zarf.gif](ekranlar/P07-zarf.gif) olarak kaydedildi. Taslağın tarayıcı dosyası yerel yazı tipi ve dosya yolları içerdiği için kaydedilmedi.
+- Plan yazılırken taslaktaki telefon ipucunun ("05 ile başlayan 11 rakam") docs/04'teki kuralla (isteğe bağlı + ile 10–15 rakam) çeliştiği görüldü; promptta docs/04 geçerlidir ve fark listelendi.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi. Ajan yalnız AGENTS.md, docs/01–06, prompts/README.md, prompts/00, 05, 06 ve 07, taslak ve mevcut kodla çalıştı; dosya değiştirmedi. Ajan 20 bulgu bildirdi: 2 engelleyici, 6 önemli, 12 küçük. Engelleyici ve önemli bulguların koda ilişkin iddiaları budget_screen_test.dart, plan_rules.dart, plan_texts.dart, budget_screen.dart ve piggy_bank.dart okunarak doğrulandı.
+
+Bulguların hepsi plana işlendi:
+
+- **Engelleyici:**
+  - Bölüm haritasına guests eklenince P06'nın iki testi değişir ("Yakında" sayısı ve varsayılan haritanın anahtarları). P-7.9'daki değişen testler listesine eklendi.
+  - Düzenleme formu yanıt akışından önce dolarsa gerçek yanıtı "Bekliyor" ile ezebilirdi. Form artık davetli ve yanıt birlikte okununca dolar; saveGuest yanıtı yalnız değiştiyse yazar.
+- **Önemli:**
+  - Yanıtı olmayan davetlinin silinmesi olmayan yanıt belgesi yüzünden reddedilirdi. deleteGuest yanıtı yalnız varsa siler; kural testleri eklendi.
+  - "İnternet yokken özet değişmez" ifadesi P-5.3'teki attendanceOf ile çelişiyordu (onaylanmamış yanıt "bekliyor" sayılır). İfade ve telefon senaryosu attendanceOf'a göre düzeltildi; attendanceOf değişmedi.
+  - P06'daki bölüm hata kartı "Katılım" adını kullanırdı. S10 için "Davetliler" adlı ayrı hata kartı yazıldı.
+  - Masalı davetlinin silinmesi masada sahipsiz kimlik bırakırdı. Kurallarda reddedildi; P08'e bırakıldı.
+  - Zarfın çizim sırası, yıldızların yolları ve hareket eğrileri belirsizdi; koordinatlarıyla yazıldı.
+  - Taslaktaki aramalı örnekte kısaltılmış özet kartı vardı; taslakla bilinen farklara eklendi.
+- **Küçük:** sahte depo kimlikleri; baş harflerin karşıtlık istisnası; expand_more opaklığı ve bindirilmiş zemine göre karşıtlık ölçümü; işlem sırasında devre dışı görünüm; form etiketlerinin biçimi; ipucunun yalnız yeni davetlide olması ve sayaç farkı; seçili çipe yeniden dokunma, görünen harf başlıkları, arama alanının anlamsal etiketi, arşivde etiketin anlamsal ağaçtan çıkması, özet kartında bekleme etiketi; yanıt kutularının iç boşluğu ve yeni çubuk parçası; yanıt penceresinin kaydırılabilir olması ve dışına dokunma kuralı; listenin birlikte çizilmesi; letterOf'ta küçük harfe çevirme; kural dosyasındaki ve plan.test.mjs'teki açıklama değişiklikleri.
+
+docs/04'e guests.side alanı, docs/06'ya P07 yazmaları ve rehbere P07 satırları eklendi.
+
+Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
