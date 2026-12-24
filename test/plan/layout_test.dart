@@ -163,6 +163,33 @@ void main() {
   }
 
   group('AC-5.6 ölçü ve renkler', () {
+    testWidgets('AC-5.13 yığılmış çubuğun parçaları 8 dp ve orantılı', (
+      tester,
+    ) async {
+      await openPlan(tester, prepare: fillAll, size: const Size(412, 1400));
+      final bar = tester.getRect(find.byType(StackedBar));
+      final parts = [
+        for (final e
+            in find
+                .descendant(
+                  of: find.byType(StackedBar),
+                  matching: find.byType(ColoredBox),
+                )
+                .evaluate())
+          tester.getRect(find.byWidget(e.widget)),
+      ];
+      expect(parts, hasLength(3));
+      for (final r in parts) {
+        expect(r.height, 8);
+      }
+      // fillAll: 64 geliyor, 44 bekliyor, 12 gelmiyor.
+      expect(parts[0].width, moreOrLessEquals(bar.width * 64 / 120));
+      expect(parts[1].width, moreOrLessEquals(bar.width * 44 / 120));
+      expect(parts[2].width, moreOrLessEquals(bar.width * 12 / 120));
+      expect(parts[0].left, moreOrLessEquals(bar.left));
+      expect(parts[2].right, moreOrLessEquals(bar.right));
+    });
+
     testWidgets('kart, çubuk, şerit ve parça renkleri', (tester) async {
       await openPlan(tester, prepare: fillAll, size: const Size(412, 1400));
       final budgetCard = _card('Bütçe');

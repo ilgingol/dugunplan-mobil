@@ -181,7 +181,9 @@ class StackedBar extends StatelessWidget {
                 child: FractionallySizedBox(
                   widthFactor: grow,
                   heightFactor: 1,
+                  // P-5.13: parçalar çubuğun 8 dp yüksekliğini doldurur.
                   child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
                       for (final p in shown)
                         Expanded(
