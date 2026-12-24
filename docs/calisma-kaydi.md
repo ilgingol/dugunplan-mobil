@@ -1045,3 +1045,20 @@ Kullanıcının isteği ve onayıyla ("Evet, döndür") telefon canlı sürüme 
 Asistanın başlattığı emülatör komutu durduruldu. Firestore emülatörünün Java süreci bununla kapanmadı (8085 ve 9150 açık kaldı); sürecin bu çalıştırmaya ait olduğu komut satırı ve portlarıyla doğrulandıktan sonra o da durduruldu ve portların kapandığı denetlendi.
 
 Canlı kurallarda guests ve rsvps yazmaları hâlâ kapalıdır (P-7.11 onay bekliyor). Bu yüzden canlı uygulamada S10 açılır ve okur, ama davetli eklemek ve yanıt değiştirmek "Bu işlem için yetkin yok." hatası verir. Kullanıcının canlı hesabıyla deneme yapılmadı.
+
+<a id="p711-sonuc"></a>
+
+## 24.12.2026 · P-7.11 canlı kurallar
+
+Önceki bölümlerde "onay bekliyor" yazılan P-7.11, kullanıcının açık onayıyla ("Evet, yükle") yapıldı. Onaydan önce kullanıcıya kurallar yüklenmezse canlıda davetli yazmanın yetki hatası vereceği ve yüklemenin veriye dokunmadığı söylendi. Asistan canlı veritabanına yazmadı; kullanıcının şifresini görmedi ve girmedi.
+
+| Adım | Sonuç |
+| --- | --- |
+| Yüklenecek dosya | firebase/firestore.rules, son değişikliği 8803d7e; HEAD'deki ve geçici kopyadaki dosyayla bayt bayt aynı |
+| `npm test` (firebase/, emülatör) | 187 test: 184 geçti, 3 bilerek atlandı, 0 hata |
+| `npx firebase deploy --only firestore:rules --project <proje-kimliği> --non-interactive` | "Deploy complete" (çıkış 0). Yalnız Firestore kuralları yüklendi; indeks, başka hizmet veya veri yüklenmedi |
+| Derleyici uyarısı | `[W] 87:26 Unused variable: userId`. P-3.14, P-4.14 ve P-6.11'de kaydedilen uyarıyla aynı (adminUpdate işlevi); satır numarası yeni eklemelerle değişti. Davranışı etkilemez |
+
+Yüklenen dosya P05 okuma, P06 bütçe ve P07 davetli ve yanıt yazma kurallarını birlikte içerir.
+
+Kullanıcının kendi hesabıyla denemesi (davetli ekleme, yanıt değiştirme, silme) henüz yapılmadı.
