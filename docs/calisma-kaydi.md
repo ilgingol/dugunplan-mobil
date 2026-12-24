@@ -844,3 +844,9 @@ Organizatörlü "Deniz ile Can" düğünü kullanıldı.
 ### 10. senaryo: kullanıcının bildirimi
 
 Önceki bölümde "yapılmadı" yazılan 10. senaryoyu (Animasyonları kaldır) kullanıcı telefonda kendisi denediğini ve sorun olmadığını bildirdi. Asistan bu denemeyi gözlemlemedi; ekran görüntüsü veya kayıt yok. Aynı davranış motion_test'te de doğrulanır.
+
+### Canlı sürüme dönüş
+
+Denemeden sonra kullanıcının isteği ve onayıyla telefon canlı sürüme döndürüldü. `flutter build apk --debug` (emülatör bayrağı yok, 39723da'daki kod) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. `adb reverse --remove-all` ile yönlendirmeler, ardından asistanın başlattığı Auth ve Firestore emülatörleri kapatıldı.
+
+Bu sürüm P06 kodunu içerir. Canlıda P-5.12 ve P-6.11 kuralları yüklenmediği için S07'deki Bütçe kartı "Bütçe yüklenemedi. Bu bölümü görme yetkin yok." gösterir ve S08 çalışmaz (P-6.11'de yazılan durum). Diğer ekranlar P05'teki gibi çalışır. Kullanıcıya söylendi.
