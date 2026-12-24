@@ -1018,3 +1018,20 @@ S07'deki Katılım kartının yığılmış çubuğu (P-5.6'daki StackedBar) dav
 P07'nin telefon denemesinde bulunan S07 Katılım çubuğu sorunu için kullanıcı düzeltme istedi ("Evet, düzelt"). Kaydedilmiş P-5.6 değiştirilmeden düzeltme [P-5.13](../prompts/05-plan-ozeti.md#p-513) ve AC-5.13 olarak koddan önce yazıldı; rehbere satırı eklendi. Değişiklik tek bir parçanın çizimiyle sınırlı olduğu için kör inceleme yapılmadı.
 
 Uygulama kodu ve testler bu kayıtta değişmedi.
+
+<a id="p513-sonuc"></a>
+
+## 24.12.2026 · P-5.13 sonuçları
+
+Plan: 6f0dedc. Kod: 705cc7d (lib/features/plan/presentation/widgets/plan_widgets.dart'ta StackedBar'ın Row'una CrossAxisAlignment.stretch; test/plan/layout_test.dart'a "AC-5.13 yığılmış çubuğun parçaları 8 dp ve orantılı" testi). Hiçbir kayıt uzak depoya gönderilmedi.
+
+| Komut | Sonuç |
+| --- | --- |
+| `flutter test test/plan/layout_test.dart --plain-name "AC-5.13"` (düzeltmeden önce) | Kaldı: parça yüksekliği beklenen 8, bulunan 0,0 |
+| Aynı komut (düzeltmeden sonra) | Geçti |
+| `dart format lib test` | `--set-exit-if-changed` ile denetlendi; değişecek dosya yok |
+| `flutter analyze` | Sorun yok |
+| `flutter test` | 1280/1280 geçti (P07 sonunda 1279; fark yeni test) |
+| `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` ve `adb install -r` | Başarılı; veri silinmedi, deneme oturumu sürdü |
+
+Telefonda arşivlenmiş "Deniz ile Can" düğününün S07'si açıldı: Katılım kartında 5 davetli, çubukta yeşil, gri ve pembe parçalar 1:1:3 oranında göründü. Görüntü kullanıcıya gönderildi. Kural testleri bu değişiklikle ilgisiz olduğu için yeniden çalıştırılmadı.
