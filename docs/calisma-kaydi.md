@@ -744,3 +744,5 @@ P06 kodu ve testleri yazıldıktan sonra, kod kaydedilmeden önce kullanıcıya 
 - Taslak [P06-gorunum-taslak.png](ekranlar/P06-gorunum-taslak.png) olarak kaydedildi. Taslağın tarayıcı dosyası yerel yazı tipi ve dosya yolları içerdiği için kaydedilmedi.
 
 Uygulama kodu ve testler bu kayıtta değişmedi. P06'nın yazılmış ama kaydedilmemiş kodu P-6.12 ile birlikte kaydedilecek.
+
+P-6.12 uygulanırken iki sütunlu kategori düzeni ölçüldü: 412 dp'de bir sütun 164 dp'dir ve P-6.5'teki tek satırlı satırda ada ve tutara 92 dp kalır, kategori adı kısaltılır. Kaydedilmiş P-6.12 değiştirilmeden düzeltme P-6.13 olarak yazıldı: iki sütunda satır iki satırlıdır (ad; tutar ve yüzde).

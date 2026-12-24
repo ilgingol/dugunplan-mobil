@@ -362,6 +362,22 @@ Kod kaydedilmeden önce kullanıcı ekran görüntülerine baktı ve görünüm�
 - Testler: layout_test'te yeni ölçüler ve renkler, iki düzen arasındaki geçiş (360 ve 412 dp, 1,0 ve 1,3), karşıtlık hesabı; piggy_test'e büyük halka için test/goldens/donut_large.png; P-6.5'e göre değişen P06 test beklentileri yenisiyle değiştirilir. P05 testleri değişmeden geçer.
 ```
 
+<a id="p-613"></a>
+
+### P-6.13 — Düzeltme: iki sütunlu kategori satırı
+
+P-6.12 uygulanırken ölçüldü: sayfa kenar boşluğu 24 dp ve kart iç boşluğu 12 dp olduğundan 412 dp'de kartın iç genişliği 340 dp, bir sütun 164 dp'dir. P-6.5'teki tek satırlı kategori satırında ada ve tutara birlikte yalnız 92 dp kalır; "Fotoğraf" ve "32.000 ₺" sığmaz ve ad kısaltılır. P-6.12'nin yalnız iki sütunlu düzendeki satırı şöyle olur; diğer her şey P-6.12'deki gibidir.
+
+```text
+- İki sütunlu düzende kategori satırı iki satırlıdır:
+  - en az 48 dp; köşe 8 dp InkWell; iç boşluk yatay 6 dp, dikey 6 dp;
+  - 1. satır: 10×10 dp köşesi 3 dp renk kutusu, 6 dp sonra ad (13 sp, tek satır, taşan "…");
+  - 2. satır: 16 dp girintiyle tutar (13 sp orta kalınlık, tek satır; sığmazsa FittedBox(scaleDown) ile küçülür), 6 dp sonra yüzde (12 sp, #6B6266);
+  - seçili ve soluk görünüm, dokunma ve anlamsal etiket P-6.5'teki gibidir.
+- Yan yana düzende (dar ekran veya büyük metin) satır P-6.5'teki gibi tek satırlıdır.
+- layout_test: 412 dp ve 1,0 ölçekte iki sütunlu düzende yedi kategorinin adı kısaltılmadan görünür; 360 dp'de ve 412 dp 1,3 ölçekte yan yana düzen kullanılır.
+```
+
 ## Teknik gereksinimler ve iş kuralları
 
 - **Yetki:** Bütçe hedefini ve giderleri düğünün sahibi ve atanmış organizatörü yazar; başka kimse yazamaz. Bütçe belgesi silinmez. Arşivli düğünde bütün yazmalar kapalıdır.
@@ -385,6 +401,7 @@ Kod kaydedilmeden önce kullanıcı ekran görüntülerine baktı ve görünüm�
 - **AC-6.10** (P-6.10 · Kaydı ve ekran görüntülerini incele): Analiz temiz; APK imzası projedeki anahtarla aynı; on senaryonun sonucu ayrı yazılmış; taslakla farklar listelenmiş; yapılmayanlar belirtilmiş; kayıtta proje kimliği yok.
 - **AC-6.11** (P-6.11 · Kaydı incele): Onay varsa yalnız Firestore kuralları yüklenmiş ve kullanıcı denemesi yazılmış; onay yoksa "yapılmadı" yazılmış.
 - **AC-6.12** (P-6.12 · layout_test, piggy_test ve budget_screen_test'i çalıştır; P05 testlerini çalıştır; ekran görüntülerini taslakla karşılaştır): Özet kartı, kategori kartının iki düzeni, gider simgeleri, boş görünüm halesi ve S09 kutuları promptta yazılan ölçü ve renklerdedir; özet kartındaki metinlerin karşıtlığı en az 4,5:1'dir; 360 ve 412 dp, 1,0 ve 1,3 ölçekte taşma yoktur; varsayılan halka ve kumbara altın görüntüleri değişmemiştir; S07'nin çıktısı ve P05 testleri aynıdır.
+- **AC-6.13** (P-6.13 · layout_test'i çalıştır): 412 dp ve 1,0 ölçekte iki sütunlu düzende kategori adları kısaltılmadan görünür ve satırlar en az 48 dp'dir; 360 dp'de ve 1,3 ölçekte yan yana düzen kullanılır.
 
 ## Kapsam Dışı
 
