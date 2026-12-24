@@ -734,3 +734,13 @@ Bulguların hepsi plana işlendi:
 docs/03, 05 ve 06 ile rehber P06'ya göre güncellendi. Taslak, taslağın tarayıcı hâli ve hareket GIF'i docs/ekranlar/ altına kopyalandı.
 
 Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+## 24.12.2026 · P-6.12 görünüm iyileştirmesinin planı
+
+P06 kodu ve testleri yazıldıktan sonra, kod kaydedilmeden önce kullanıcıya S08 (dolu, süzgeçli, boş), S09 ve hedef kutusunun test ortamında çekilen görüntüleri gönderildi. Kullanıcı daha önce "görünümü güzelleştir" demişti ve görünümün iyileştirilmesini seçti.
+
+- Altı değişiklik içeren bir görünüm taslağı hazırlandı: bordo geçişli özet kartı ve altın çubuk; büyük halka ve altında iki sütun kategori; kategori renginde gider simgeleri; kumbaranın arkasında altın hale; S09'da renkli kategori simgeleri ve çerçeveli seçili kutu; büyük serif tutar.
+- Kullanıcı promptların da değişip değişmeyeceğini sordu. Eski maddelerin değişmediği, yeni numarayla P-6.12 ekleneceği anlatıldı. Kullanıcı önce P-6.12'nin kaydedilmesini, sonra kodun güncellenmesini onayladı.
+- Taslak [P06-gorunum-taslak.png](ekranlar/P06-gorunum-taslak.png) olarak kaydedildi. Taslağın tarayıcı dosyası yerel yazı tipi ve dosya yolları içerdiği için kaydedilmedi.
+
+Uygulama kodu ve testler bu kayıtta değişmedi. P06'nın yazılmış ama kaydedilmemiş kodu P-6.12 ile birlikte kaydedilecek.

@@ -328,6 +328,40 @@
 - Kullanıcı kendi hesabıyla hedef ve bir gider ekleyip siler.
 ```
 
+<a id="p-612"></a>
+
+### P-6.12 — Görünüm iyileştirmesi: özet kartı, büyük halka, renkli simgeler
+
+Kod kaydedilmeden önce kullanıcı ekran görüntülerine baktı ve görünümün daha güzel olmasını istedi. Onaylanan [görünüm taslağı](../docs/ekranlar/P06-gorunum-taslak.png). P-6.1–P-6.11 değişmez; bu prompt onlardan sonra uygulanır ve çeliştiği yerde geçerlidir. Davranış, metinler, yetki, veri ve hareket sırası değişmez.
+
+```text
+- O-6 ve O-7 geçerlidir. O-6'daki kart kuralının tek istisnası aşağıdaki S08 özet kartıdır.
+- Palette'e eklenen renkler (P-6.12): heroTop #7A3A52 ve heroBottom #4F2234; yalnız S08 özet kartının zemininde kullanılır. Başka yeni renk yoktur.
+- S08 özet kartı (SummaryHero, lib/features/budget/presentation/widgets/):
+  - zemin sol üstten sağ alta doğrusal geçiş: heroTop (0), burgundy (0,55), heroBottom (1); köşe 20 dp; çizgisiz; gölge burgundy %28, bulanıklık 20 dp, 8 dp aşağı; iç boşluk 16 dp;
+  - sağ üstte süs parıltısı: merkezi kartın sağ üst köşesinden 45 dp sola ve 35 dp aşağıda, yarıçapı 85 dp, gold %35'ten %0'a radyal geçiş; kartın içine kırpılır; anlamsal ağaçta yoktur;
+  - metinler P-6.6'daki gibidir (PlanTexts ve budgetSummaryLabel); renkler: "Harcanan" beyaz %85, büyük rakam beyaz (Android serif 28 sp), "/ {hedef}" ve "harcandı" eki beyaz %75 (13 sp), yüzde satırı beyaz (12 sp);
+  - kalan tutar etiketi: zemin beyaz %18, köşe 10 dp, iç boşluk 3×9 dp, beyaz 12 sp orta kalınlık;
+  - çubuk: 8 dp, köşe 4 dp, zemin beyaz %18, dolgu catInvitation'dan gold'a yatay geçiş; GrowOnce ile P-6.5'teki gibi dolar;
+  - aşımda büyük rakam, uyarı simgesi, aşım metni, yüzde ve çubuk dolgusu lateLine #EBC9C9 olur;
+  - "Hedefi değiştir": hap biçiminde, zemin beyaz %16, köşe 20 dp, iç boşluk 6×11 dp, edit_outlined 15 dp ve 12 sp orta kalınlık beyaz metin; dokunma alanı 48 dp;
+  - hedef yokken "Hedef belirle": beyaz zeminli, burgundy metinli ve simgeli (track_changes), çizgisiz, 48 dp hap düğme;
+  - bekleme etiketi P-6.6'daki gibidir;
+  - kartın anlamsal etiketi P-6.6'daki gibidir; S07'nin Bütçe kartı ve BudgetSummaryBody değişmez.
+  - Karşıtlık: kart üzerindeki her metnin heroTop zemine karşıtlığı en az 4,5:1'dir.
+- Kategori kartı:
+  - kartın iç genişliği MediaQuery.textScalerOf(context).scale(300) dp'den genişse: halka ortada 140×140 dp, halka kalınlığı 18 dp; ortadaki metinler 92 dp genişliğe sığdırılır, "Toplam" 11 sp, tutar Android serif 18 sp; 12 dp altında kategori satırları iki sütunda, satır satır sırayla (1. sol, 2. sağ, 3. sol…), sütunlar arası 12 dp;
+  - daha darsa P-6.5'teki yan yana düzen (96 dp halka, sağda tek sütun) aynen kalır;
+  - DonutChart'a isteğe bağlı size (varsayılan 96) ve ring (varsayılan 14) eklenir; varsayılanlarla çizim ve altın görüntüler aynıdır.
+  - Kategori satırının ölçüleri, seçimi ve anlamsal etiketi P-6.5'teki gibidir.
+- Gider satırı: 20 dp fieldIcon simgesi yerine 36×36 dp, köşe 12 dp kutu; zemin kategori rengi %13, içinde 20 dp kategori renginde simge. Diğer ölçüler P-6.5'teki gibidir; bekleme etiketi kutunun hizasından başlar.
+- Boş görünüm: kumbaranın arkasında, ortası kumbaranın ortasında 220 dp çaplı daire; noteBox'tan (%0–%55) ivory'nin saydamına (%72) radyal geçiş. Yerleşimi değiştirmez (taşar, kırpılmaz); kumbara çizimi ve altın görüntüleri değişmez; anlamsal ağaçta yoktur.
+- S09 kategori kutuları: simge 32×32 dp, köşe 10 dp kutuda, zemin kategori rengi %13, simge 18 dp kategori renginde. Seçili kutu: zemin selectedBox #FBF4F6, 2 dp burgundy çerçeve, ad orta kalınlık ink. Seçili olmayan: beyaz zemin, 1 dp cardLine. Ölçüler ve anlamsal etiketler P-6.8'deki gibidir.
+- S09 tutar alanı: girilen metin Android serif 24 sp ink. Bunun için AccountField'a isteğe bağlı style (TextStyle?) eklenir; verilmezse görünüm aynıdır.
+- Taslakla bilinen farklar: kategori satırları 48 dp olduğu için (O-6) iki sütunlu bölüm taslaktakinden uzundur; tutar alanında payments_outlined simgesi kalır; yüzen düğme 56 dp'dir.
+- Testler: layout_test'te yeni ölçüler ve renkler, iki düzen arasındaki geçiş (360 ve 412 dp, 1,0 ve 1,3), karşıtlık hesabı; piggy_test'e büyük halka için test/goldens/donut_large.png; P-6.5'e göre değişen P06 test beklentileri yenisiyle değiştirilir. P05 testleri değişmeden geçer.
+```
+
 ## Teknik gereksinimler ve iş kuralları
 
 - **Yetki:** Bütçe hedefini ve giderleri düğünün sahibi ve atanmış organizatörü yazar; başka kimse yazamaz. Bütçe belgesi silinmez. Arşivli düğünde bütün yazmalar kapalıdır.
@@ -350,6 +384,7 @@
 - **AC-6.9** (P-6.9 · flutter test ve npm test): Bütün testler geçer. Önceki testlerde yalnız P-6.9'da sayılan değişiklikler vardır ve kayıtta listelenmiştir.
 - **AC-6.10** (P-6.10 · Kaydı ve ekran görüntülerini incele): Analiz temiz; APK imzası projedeki anahtarla aynı; on senaryonun sonucu ayrı yazılmış; taslakla farklar listelenmiş; yapılmayanlar belirtilmiş; kayıtta proje kimliği yok.
 - **AC-6.11** (P-6.11 · Kaydı incele): Onay varsa yalnız Firestore kuralları yüklenmiş ve kullanıcı denemesi yazılmış; onay yoksa "yapılmadı" yazılmış.
+- **AC-6.12** (P-6.12 · layout_test, piggy_test ve budget_screen_test'i çalıştır; P05 testlerini çalıştır; ekran görüntülerini taslakla karşılaştır): Özet kartı, kategori kartının iki düzeni, gider simgeleri, boş görünüm halesi ve S09 kutuları promptta yazılan ölçü ve renklerdedir; özet kartındaki metinlerin karşıtlığı en az 4,5:1'dir; 360 ve 412 dp, 1,0 ve 1,3 ölçekte taşma yoktur; varsayılan halka ve kumbara altın görüntüleri değişmemiştir; S07'nin çıktısı ve P05 testleri aynıdır.
 
 ## Kapsam Dışı
 
@@ -364,6 +399,8 @@
 ## Çıktılar
 
 Planlanan yollar: `lib/core/theme.dart`, `lib/app/router.dart`, `lib/features/account/presentation/widgets/account_widgets.dart`, `lib/features/plan/presentation/widgets/plan_sections.dart`, `lib/features/plan/presentation/widgets/plan_widgets.dart`, `lib/features/budget/domain/budget_rules.dart`, `lib/features/budget/domain/budget_repository.dart`, `lib/features/budget/data/firestore_budget_repository.dart`, `lib/features/budget/presentation/`, `lib/features/plan/presentation/plan_links.dart`, `firebase/firestore.rules`, `firebase/tests/budget.test.mjs`, `firebase/tests/plan.test.mjs`, `test/budget/`, `test/plan/fakes.dart`, `test/events/router_test.dart`, `test/goldens/piggy_bank.png`, `test/goldens/piggy_bank_coin.png`, `test/goldens/donut_*.png`, `docs/ekranlar/P06-S08.png`, `docs/ekranlar/P06-S08-bos.png`, `docs/ekranlar/P06-S09.png`.
+
+P-6.12 ile eklenenler: planla birlikte `docs/ekranlar/P06-gorunum-taslak.png`; uygulamayla `test/goldens/donut_large.png`.
 
 Planla birlikte kaydedilenler: `prompts/00-ortak-kurallar.md`, `prompts/README.md`, `docs/ekranlar/P06-taslak.png`, `docs/ekranlar/P06-taslak.html`, `docs/ekranlar/P06-acilis.gif`.
 

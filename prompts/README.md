@@ -90,6 +90,7 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-6.9](06-butce.md#p-69) | Testler | test/budget/, test/plan/fakes.dart, test/events/router_test.dart, test/goldens/, firebase/tests/ | budgets, expenses | AC-6.9 | flutter test, npm test | Planlandı |
 | [P-6.10](06-butce.md#p-610) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-6.10 | Analiz, test, APK, telefon | Planlandı |
 | [P-6.11](06-butce.md#p-611) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | budgets, expenses ve P05'in 6 koleksiyonu | AC-6.11 | Kullanıcı denemesi | Planlandı |
+| [P-6.12](06-butce.md#p-612) | Görünüm iyileştirmesi: özet kartı, büyük halka, renkli simgeler ([taslak](../docs/ekranlar/P06-gorunum-taslak.png)) | lib/core/theme.dart, lib/features/budget/presentation/, account_widgets.dart | Yok | AC-6.12 | test/budget/layout_test.dart, piggy_test.dart, budget_screen_test.dart | Planlandı |
 
 ## Yöntem
 
