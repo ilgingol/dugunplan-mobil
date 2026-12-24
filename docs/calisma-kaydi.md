@@ -746,3 +746,54 @@ P06 kodu ve testleri yazıldıktan sonra, kod kaydedilmeden önce kullanıcıya 
 Uygulama kodu ve testler bu kayıtta değişmedi. P06'nın yazılmış ama kaydedilmemiş kodu P-6.12 ile birlikte kaydedilecek.
 
 P-6.12 uygulanırken iki sütunlu kategori düzeni ölçüldü: 412 dp'de bir sütun 164 dp'dir ve P-6.5'teki tek satırlı satırda ada ve tutara 92 dp kalır, kategori adı kısaltılır. Kaydedilmiş P-6.12 değiştirilmeden düzeltme P-6.13 olarak yazıldı: iki sütunda satır iki satırlıdır (ad; tutar ve yüzde).
+
+<a id="p06-sonuc"></a>
+
+## 24.12.2026 · P06 uygulama sonuçları
+
+Plan koddan önce kaydedildi: 3d67f7f (P-6.1–P-6.11), d99bedf (P-6.12), 5839f36 (P-6.13). Kod kaydı: 06203ed. Hiçbir kayıt uzak depoya gönderilmedi. Telefon denemesi (P-6.10) ve canlı kurallar (P-6.11) yapılmadı.
+
+### Bağımlılıklar
+
+Yeni paket eklenmedi; pubspec.yaml ve pubspec.lock değişmedi.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler önceki aşamalardaki gibi ASCII yollu geçici kopyada çalıştırıldı. Proje de biçimlendirildi; kopya her çalıştırmadan önce projeden eşitlendi.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Projede `--set-exit-if-changed` ile denetlendi; değişecek dosya yok |
+| `flutter analyze` | Sorun yok |
+| `flutter test` | 1126/1126 geçti (P05 sonunda 963). P01 testleri, önceki altın görüntüler ve offline_test değişmedi |
+| `npm test` (firebase/) | 161 test: 160 geçti, 1 atlandı, 0 kaldı (P05'te 147). Atlanan, P-6.9'da yazıldığı gibi plan.test.mjs'teki ortak döngünün expenses kopyasıdır |
+| `flutter test test/budget/piggy_test.dart --update-goldens` | Altı altın görüntü üretildi: test/goldens/piggy_bank.png, piggy_bank_coin.png, donut_one.png, donut_seven.png, donut_filtered.png ve (P-6.12) donut_large.png; ardından güncellemesiz çalıştırmada eşleşti |
+
+Yeni test dosyaları: test/budget/budget_rules_test.dart, budget_screen_test.dart, expense_form_test.dart, layout_test.dart, motion_test.dart ve piggy_test.dart; ortak kurulum test/budget/budget_helpers.dart'ta. Kural testleri firebase/tests/budget.test.mjs'te.
+
+### Uygulama sırasındaki yorumlar ve testlerin yakaladıkları
+
+- motion_test, yüzen düğmenin Scaffold'dan gelen ölçek ve dönme geçişinin animasyon azaltma açıkken de oynadığını yakaladı (O-7). AccountScaffold'a yüzen düğme verildiğinde floatingActionButtonAnimator noAnimation olur; düğme verilmezse önceki davranış aynıdır. Düğmenin belirmesi P-6.5'teki Rise'dır. Bu, P-6.5'teki AccountScaffold değişikliğine eklenen tek satırdır.
+- layout_test, 360 dp ve 1,3 ölçekte 100.000.000 ₺ tutarının kategori ve gider satırında 18 dp taştığını yakaladı. İki satırda da tutar en çok satırın yarısını kaplar ve sığmazsa küçülür (P-6.5'teki FittedBox kuralı gider satırına da uygulandı).
+- Boş görünümdeki "Gider ekle" düğmesi temanın tam genişlik kuralıyla açılıyordu; P-6.6'daki gibi içerik genişliğinde ve ortalı yapıldı.
+- P-6.12 uygulanırken iki sütunlu kategori düzeninde adların kısaltıldığı ölçüldü; düzeltme P-6.13 olarak koddan önce kaydedildi.
+- "Hedefi değiştir" hapı ilk denemede 48 dp yüksekliğinde göründü; görünen hap küçültüldü, dokunma alanı 48 dp kaldı (layout_test).
+- Bazı yeni dosyalar Windows satır sonuyla yazılmıştı; kayıttan önce hepsi LF yapıldı.
+
+### Ekran görüntüleri
+
+S08 (dolu, süzgeçli, boş, 360 dp) ve S09'un görüntüleri bilgisayardaki test ortamında Roboto ve Georgia yazı tipleri yüklenerek çekildi ve kullanıcıya gönderildi. Bunlar telefon görüntüsü olmadığı için docs/ekranlar/ altına kaydedilmedi; P-6.10'daki P06-S08.png, P06-S08-bos.png ve P06-S09.png telefon denemesinde alınacak. Görüntüler P-6.12 taslağıyla gözle karşılaştırıldı; beklenen farklar P-6.12'de yazılıdır (48 dp kategori satırları ve P-6.13'teki iki satırlı düzen, tutar alanındaki simge, 56 dp yüzen düğme). Kumbaranın altın görüntüsü gözle incelendi; taslakla piksel karşılaştırması yapılmadı.
+
+### P05 ve önceki testlerde yapılan değişiklikler
+
+P-6.9'da sayılanlar dışında önceki test değişmedi.
+
+- firebase/tests/plan.test.mjs: ortak döngüdeki "sahip ve organizatör oluşturamaz, güncelleyemez, silemez" testi expenses için atlanır; AC-5.2 budgets bloğundaki yazma reddi testi kaldırıldı. Yerlerini budget.test.mjs alır.
+- test/plan/fakes.dart: FakeBudgetRepository'ye yazma yöntemleri (setTarget, saveExpense, deleteExpense, newExpenseId) ve elle onaylanan PendingWrite eklendi; P05 testlerinin davranışı değişmedi.
+- test/events/router_test.dart: yeni "AC-6.4 bütçe yolları" grubu; var olan testler değişmedi.
+
+### Çalıştırılmayanlar
+
+- P-6.10 telefon senaryoları 1–10 yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
+- P-6.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S07'nin Bütçe kartı yetki hatası gösterir ve S08 çalışmaz (P-5.12 de bekliyor).
+- Release derlemesi ve Android emülatörü (AVD) denenmedi.
