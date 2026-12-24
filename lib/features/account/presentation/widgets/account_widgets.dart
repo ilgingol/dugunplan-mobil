@@ -12,6 +12,7 @@ class AccountScaffold extends StatelessWidget {
     this.showBack = false,
     this.animate = true,
     this.actions,
+    this.floatingActionButton,
     required this.children,
   });
 
@@ -21,6 +22,9 @@ class AccountScaffold extends StatelessWidget {
 
   /// Başlık çubuğunun sağındaki öğeler (P-4.7).
   final List<Widget>? actions;
+
+  /// Yüzen düğme (P-6.5); verilmezse görünüm aynıdır.
+  final Widget? floatingActionButton;
   final List<Widget> children;
 
   @override
@@ -30,6 +34,12 @@ class AccountScaffold extends StatelessWidget {
       children: children,
     );
     return Scaffold(
+      floatingActionButton: floatingActionButton,
+      // Düğmenin belirmesi sayfanın kendi hareketidir (P-6.5); Scaffold'un
+      // ölçek ve dönme geçişi kullanılmaz, animasyon azaltmada da oynamaz.
+      floatingActionButtonAnimator: floatingActionButton == null
+          ? null
+          : FloatingActionButtonAnimator.noAnimation,
       appBar: title == null
           ? null
           : AppBar(
@@ -104,6 +114,9 @@ class AccountField extends StatefulWidget {
     this.autocorrect = true,
     this.enableSuggestions = true,
     this.monospace = false,
+    this.maxLines = 1,
+    this.showCounter = false,
+    this.style,
   });
 
   final String label;
@@ -137,6 +150,16 @@ class AccountField extends StatefulWidget {
 
   /// Kod alanı: monospace 15 sp, harf aralığı 1.
   final bool monospace;
+
+  // P-6.5 isteğe bağlı parametreler; varsayılanlar önceki davranışı korur.
+  /// 1'den büyükse klavye çok satırlıdır ve eylem yeni satırdır.
+  final int maxLines;
+
+  /// true ise maxLength sayacı "{n}/{max}" görünür.
+  final bool showCounter;
+
+  /// P-6.12: verilirse girilen metnin biçimi; verilmezse görünüm aynıdır.
+  final TextStyle? style;
 
   @override
   State<AccountField> createState() => _AccountFieldState();
@@ -180,24 +203,34 @@ class _AccountFieldState extends State<AccountField> {
           textCapitalization: widget.textCapitalization,
           inputFormatters: widget.inputFormatters,
           maxLength: widget.maxLength,
-          keyboardType: widget.keyboardType,
-          textInputAction: widget.action,
+          maxLines: widget.maxLines,
+          minLines: 1,
+          keyboardType: widget.maxLines > 1
+              ? TextInputType.multiline
+              : widget.keyboardType,
+          textInputAction: widget.maxLines > 1
+              ? TextInputAction.newline
+              : widget.action,
           autofillHints: widget.autofillHints,
           onChanged: widget.onChanged,
           onFieldSubmitted: widget.onSubmitted,
-          style: widget.monospace
-              ? const TextStyle(
-                  fontSize: 15,
-                  fontFamily: 'monospace',
-                  letterSpacing: 1,
-                  color: Palette.ink,
-                )
-              : const TextStyle(fontSize: 14, color: Palette.ink),
+          style:
+              widget.style ??
+              (widget.monospace
+                  ? const TextStyle(
+                      fontSize: 15,
+                      fontFamily: 'monospace',
+                      letterSpacing: 1,
+                      color: Palette.ink,
+                    )
+                  : const TextStyle(fontSize: 14, color: Palette.ink)),
           decoration: InputDecoration(
             constraints: const BoxConstraints(minHeight: 48),
             hintText: widget.hintText,
             suffixText: widget.suffixText,
-            counterText: widget.maxLength == null ? null : '',
+            counterText: widget.maxLength == null || widget.showCounter
+                ? null
+                : '',
             prefixIcon: ExcludeSemantics(child: Icon(widget.icon, size: 20)),
             helperText: widget.helper,
             errorText: widget.errorText,

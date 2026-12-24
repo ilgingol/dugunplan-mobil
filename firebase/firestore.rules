@@ -8,6 +8,8 @@ rules_version = '2';
 // P05: budgets, expenses, guests, rsvps, tables ve tasks için sahibin ve
 // atanmış organizatörün okuması (P-5.2). Yazma kuralları P06–P09'da eklenir.
 // Diğer 7 koleksiyonun kuralları kendi modülünde eklenir.
+// P06: budgets ve expenses için sahibin ve atanmış organizatörün yazması;
+// arşivli düğünde yazma kapalı (P-6.3).
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -224,18 +226,56 @@ service cloud.firestore {
             && myRole() == 'organizer'));
     }
 
+    // --- P06 (P-6.3) ---
+
+    // Okuyabilen (sahip veya atanmış organizatör) yazar; arşivli düğünde
+    // planlama yazmaları kapalıdır.
+    function canWriteEvent(eventId) {
+      return canReadEvent(eventId)
+        && get(eventPath(eventId)).data.archived == false;
+    }
+
+    // Tam sayı kuruş, 1 ile 10.000.000.000 arası (docs/04).
+    function validKurus(value) {
+      return value is int && value >= 1 && value <= 10000000000;
+    }
+
+    // Belgede eventId alanı yoktur; belge kimliği düğün kimliğidir (P-5.2).
+    function validBudget() {
+      return request.resource.data.keys().hasOnly(['targetKurus'])
+        && request.resource.data.keys().hasAll(['targetKurus'])
+        && validKurus(request.resource.data.targetKurus);
+    }
+
+    function validExpense() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['eventId', 'category', 'amountKurus', 'note'])
+        && data.keys().hasAll(['eventId', 'category', 'amountKurus'])
+        && data.eventId is string
+        && data.category in ['venue', 'catering', 'photo', 'music', 'attire',
+          'flowers', 'invitation', 'other']
+        && validKurus(data.amountKurus)
+        && (!('note' in data.keys()) || validText(data.note, 1, 200));
+    }
+
     // Belge kimliği düğün kimliğidir; kural yol değişkenine baktığı için belge
     // yokken de okunur ve "belge yok" döner.
     match /budgets/{eventId} {
       allow get: if canReadEvent(eventId);
-      allow list, create, update, delete: if false;
+      allow create, update: if canWriteEvent(eventId) && validBudget();
+      allow list, delete: if false;
     }
 
     // Liste sorguları where('eventId', '==', X) ile yapılır. Olmayan belgeye
     // get okuması resource boş olduğu için reddedilir.
     match /expenses/{id} {
       allow get, list: if canReadEvent(resource.data.eventId);
-      allow create, update, delete: if false;
+      allow create: if canWriteEvent(request.resource.data.eventId)
+        && validExpense();
+      allow update: if canWriteEvent(resource.data.eventId)
+        && request.resource.data.eventId == resource.data.eventId
+        && validExpense();
+      allow delete: if canWriteEvent(resource.data.eventId);
     }
 
     match /guests/{id} {

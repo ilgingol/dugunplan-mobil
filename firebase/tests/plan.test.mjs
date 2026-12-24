@@ -149,7 +149,8 @@ for (const [name, sample] of Object.entries(samples)) {
       await assertFails(getDoc(doc(db, name, 'hic')));
     });
 
-    test('sahip ve organizatör oluşturamaz, güncelleyemez, silemez', async () => {
+    // P-6.9: giderlerin yazma kuralları budget.test.mjs'tedir.
+    test('sahip ve organizatör oluşturamaz, güncelleyemez, silemez', { skip: name === 'expenses' }, async () => {
       for (const uid of ['ayse', 'selin']) {
         const db = verifiedDb(env, uid);
         await assertFails(setDoc(doc(db, name, 'yeni'), sample('d2')));
@@ -210,12 +211,5 @@ describe('AC-5.2 budgets', () => {
     await assertFails(getDocs(collection(verifiedDb(env, 'ayse'), 'budgets')));
   });
 
-  test('sahip ve organizatör oluşturamaz, güncelleyemez, silemez', async () => {
-    for (const uid of ['ayse', 'selin']) {
-      const db = verifiedDb(env, uid);
-      await assertFails(setDoc(doc(db, 'budgets', 'd1'), { targetKurus: 100 }));
-      await assertFails(updateDoc(doc(db, 'budgets', 'd2'), { targetKurus: 100 }));
-      await assertFails(deleteDoc(doc(db, 'budgets', 'd2')));
-    }
-  });
+  // P-6.9: bütçenin yazma kuralları budget.test.mjs'tedir.
 });

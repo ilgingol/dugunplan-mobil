@@ -7,6 +7,8 @@ import 'package:dugunplan/features/account/presentation/account_status_view.dart
 import 'package:dugunplan/features/account/presentation/profile_screen.dart';
 import 'package:dugunplan/features/account/presentation/register_screen.dart';
 import 'package:dugunplan/features/account/presentation/verify_email_screen.dart';
+import 'package:dugunplan/features/budget/presentation/budget_screen.dart';
+import 'package:dugunplan/features/budget/presentation/expense_form_screen.dart';
 import 'package:dugunplan/features/events/presentation/event_form_screen.dart';
 import 'package:dugunplan/features/events/presentation/event_screen.dart';
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
@@ -17,6 +19,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:go_router/go_router.dart';
 
 import '../account/fakes.dart';
+import '../budget/budget_helpers.dart' show fillBudget, openBudgetPage;
 import 'fakes.dart';
 
 GoRouter routerOf(WidgetTester tester) =>
@@ -438,6 +441,109 @@ void main() {
       await tester.pumpAndSettle();
       expect(stack(tester), ['/organizator']);
       expect(find.byType(EventScreen), findsNothing);
+    });
+  });
+
+  group('AC-6.4 bütçe yolları', () {
+    String? target(String location, UserRole? role) => redirectFor(
+      SessionStatus.active,
+      registering: false,
+      location: location,
+      role: role,
+    );
+
+    test('yollar', () {
+      expect(Paths.budget('d1'), '/dugunler/d1/butce');
+      expect(Paths.newExpense('d1'), '/dugunler/d1/butce/yeni');
+      expect(Paths.expense('d1', 'e1'), '/dugunler/d1/butce/e1');
+      expect(Paths.organizerBudget('d1'), '/organizator/d1/butce');
+      expect(Paths.organizerNewExpense('d1'), '/organizator/d1/butce/yeni');
+      expect(Paths.organizerExpense('d1', 'e1'), '/organizator/d1/butce/e1');
+    });
+
+    test('çifte yalnız /dugunler altındaki bütçe yolları izinli', () {
+      for (final path in [
+        '/dugunler/abc/butce',
+        '/dugunler/abc/butce/yeni',
+        '/dugunler/abc/butce/e1',
+      ]) {
+        expect(target(path, UserRole.couple), isNull, reason: path);
+        expect(target(path, UserRole.organizer), Paths.organizer, reason: path);
+        expect(target(path, UserRole.vendor), Paths.profile, reason: path);
+        expect(target(path, UserRole.admin), Paths.profile, reason: path);
+        expect(target(path, null), Paths.profile, reason: path);
+      }
+      for (final path in [
+        '/dugunler//butce',
+        '/dugunler/abc/butce/',
+        '/dugunler/abc/butce/e1/x',
+        '/dugunler/abc/butcex',
+        '/dugunler/abc/x/butce',
+      ]) {
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+      }
+    });
+
+    test('organizatöre yalnız /organizator altındaki bütçe yolları izinli', () {
+      for (final path in [
+        '/organizator/abc/butce',
+        '/organizator/abc/butce/yeni',
+        '/organizator/abc/butce/e1',
+      ]) {
+        expect(target(path, UserRole.organizer), isNull, reason: path);
+        expect(target(path, UserRole.couple), Paths.events, reason: path);
+      }
+      expect(
+        target('/organizator//butce', UserRole.organizer),
+        Paths.organizer,
+      );
+      expect(
+        target('/organizator/abc/butce/e1/x', UserRole.organizer),
+        Paths.organizer,
+      );
+    });
+
+    testWidgets('S07 → S08 → S09 yığını ve geri tuşu', (tester) async {
+      await openBudgetPage(tester, open: 'e1', prepare: fillBudget);
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/butce',
+        '/dugunler/d1/butce/e1',
+      ]);
+      expect(find.byType(ExpenseFormScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), [
+        '/dugunler',
+        '/dugunler/d1',
+        '/dugunler/d1/butce',
+      ]);
+      expect(find.byType(BudgetScreen), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/dugunler', '/dugunler/d1']);
+      expect(find.widgetWithText(AppBar, 'Plan özeti'), findsOneWidget);
+    });
+
+    testWidgets('S09 tam ekran iletişim sayfasıdır', (tester) async {
+      await openBudgetPage(tester, open: 'new');
+      final route = ModalRoute.of(
+        tester.element(find.byType(ExpenseFormScreen)),
+      )!;
+      expect(route, isA<PageRoute<void>>());
+      expect((route as PageRoute<void>).fullscreenDialog, isTrue);
+    });
+
+    testWidgets('S09 açıkken rol değişince yalnız yeni başlangıç kalır', (
+      tester,
+    ) async {
+      final b = await openBudgetPage(tester, open: 'new');
+      b.profiles.emit(snap(appUser(role: UserRole.organizer)));
+      await tester.pumpAndSettle();
+      expect(stack(tester), ['/organizator']);
+      expect(find.byType(BudgetScreen), findsNothing);
+      expect(find.byType(ExpenseFormScreen), findsNothing);
     });
   });
 }

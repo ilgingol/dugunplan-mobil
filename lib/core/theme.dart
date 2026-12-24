@@ -34,6 +34,17 @@ abstract final class Palette {
   static const lateLine = Color(0xffebc9c9);
   static const lateTint = Color(0xfffff7f7);
   static const declined = Color(0xffc98a8a);
+
+  // P-6.5: kategori renkleri (Mekân burgundy, Yemek gold, Kıyafet declined).
+  static const catPhoto = Color(0xff5e7c8a);
+  static const catMusic = Color(0xff8a6f9e);
+  static const catFlowers = Color(0xff7a9a6a);
+  static const catInvitation = Color(0xffd9b88f);
+  static const catOther = Color(0xff9a8f94);
+
+  // P-6.12: yalnız S08 özet kartının geçişli zemini.
+  static const heroTop = Color(0xff7a3a52);
+  static const heroBottom = Color(0xff4f2234);
 }
 
 ThemeData buildTheme() {

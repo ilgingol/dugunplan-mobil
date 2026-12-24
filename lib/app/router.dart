@@ -8,6 +8,8 @@ import '../features/account/presentation/login_screen.dart';
 import '../features/account/presentation/profile_screen.dart';
 import '../features/account/presentation/register_screen.dart';
 import '../features/account/presentation/verify_email_screen.dart';
+import '../features/budget/presentation/budget_screen.dart';
+import '../features/budget/presentation/expense_form_screen.dart';
 import '../features/events/presentation/event_form_screen.dart';
 import '../features/events/presentation/event_screen.dart';
 import '../features/events/presentation/events_screen.dart';
@@ -15,7 +17,7 @@ import '../features/events/presentation/organizer_panel_screen.dart';
 import 'app.dart';
 import 'session.dart';
 
-/// P-3.5, P-4.6 ve P-5.5 yolları.
+/// P-3.5, P-4.6, P-5.5 ve P-6.4 yolları.
 abstract final class Paths {
   static const opening = '/';
   static const login = '/giris';
@@ -30,6 +32,16 @@ abstract final class Paths {
   static String event(String id) => '$events/$id';
   static String eventSettings(String id) => '$events/$id/ayarlar';
   static String organizerEvent(String id) => '$organizer/$id';
+
+  // P-6.4
+  static String budget(String id) => '$events/$id/butce';
+  static String newExpense(String id) => '$events/$id/butce/yeni';
+  static String expense(String id, String expenseId) =>
+      '$events/$id/butce/$expenseId';
+  static String organizerBudget(String id) => '$organizer/$id/butce';
+  static String organizerNewExpense(String id) => '$organizer/$id/butce/yeni';
+  static String organizerExpense(String id, String expenseId) =>
+      '$organizer/$id/butce/$expenseId';
 }
 
 /// Rolün başlangıç sayfası (P-4.6).
@@ -56,6 +68,18 @@ bool _isSettings(String location) {
   );
 }
 
+bool _isSegment(String s) => s.isNotEmpty && !s.contains('/');
+
+/// [location] "[base]/:id/butce", "[base]/:id/butce/yeni" veya
+/// "[base]/:id/butce/:expenseId" desenine uyuyor mu (P-6.4).
+bool _isBudget(String location, String base) {
+  if (!location.startsWith('$base/')) return false;
+  final parts = location.substring(base.length + 1).split('/');
+  if (parts.length < 2 || parts.length > 3) return false;
+  if (!_isSegment(parts[0]) || parts[1] != 'butce') return false;
+  return parts.length == 2 || _isSegment(parts[2]);
+}
+
 /// P-3.5 tablosu; active satırı P-4.6'da role göre ayrılır. Konum izinliyse
 /// null, değilse hedef yol. role null ise vendor ve admin satırı uygulanır.
 String? redirectFor(
@@ -70,11 +94,13 @@ String? redirectFor(
         location == Paths.events ||
             location == Paths.profile ||
             _isDetail(location, Paths.events) ||
-            _isSettings(location),
+            _isSettings(location) ||
+            _isBudget(location, Paths.events),
       UserRole.organizer =>
         location == Paths.organizer ||
             location == Paths.profile ||
-            _isDetail(location, Paths.organizer),
+            _isDetail(location, Paths.organizer) ||
+            _isBudget(location, Paths.organizer),
       _ => location == Paths.profile,
     };
     return allowed ? null : startPathOf(role);
@@ -110,6 +136,16 @@ Page<void> _pushed(BuildContext context, GoRouterState state, Widget child) =>
     MediaQuery.disableAnimationsOf(context)
     ? _still(state, child)
     : MaterialPage<void>(key: state.pageKey, child: child);
+
+/// Tam ekran form sayfası (P-6.4); animasyon azaltmada geçişsizdir.
+Page<void> _dialog(BuildContext context, GoRouterState state, Widget child) =>
+    MediaQuery.disableAnimationsOf(context)
+    ? _still(state, child)
+    : MaterialPage<void>(
+        key: state.pageKey,
+        fullscreenDialog: true,
+        child: child,
+      );
 
 /// Uygulamanın yönlendiricisi ve onu uyaran kapı.
 ///
@@ -233,11 +269,13 @@ class AppRouter {
           ),
         ),
       ),
+      ..._budgetRoutes(Paths.events),
       GoRoute(
         path: Paths.organizer,
         pageBuilder: (context, state) =>
             _still(state, const OrganizerPanelScreen()),
       ),
+      ..._budgetRoutes(Paths.organizer),
       GoRoute(
         path: '${Paths.organizer}/:id',
         pageBuilder: (context, state) => _pushed(
@@ -248,6 +286,37 @@ class AppRouter {
       ),
     ],
   );
+
+  /// S08 ve S09 (P-6.4): üst düzey rotalar; 'yeni', ':expenseId'den önce.
+  List<GoRoute> _budgetRoutes(String base) => [
+    GoRoute(
+      path: '$base/:id/butce',
+      pageBuilder: (context, state) => _pushed(
+        context,
+        state,
+        BudgetScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/butce/yeni',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        ExpenseFormScreen(eventId: state.pathParameters['id']!),
+      ),
+    ),
+    GoRoute(
+      path: '$base/:id/butce/:expenseId',
+      pageBuilder: (context, state) => _dialog(
+        context,
+        state,
+        ExpenseFormScreen(
+          eventId: state.pathParameters['id']!,
+          expenseId: state.pathParameters['expenseId'],
+        ),
+      ),
+    ),
+  ];
 
   void dispose() {
     _session.removeListener(_check);

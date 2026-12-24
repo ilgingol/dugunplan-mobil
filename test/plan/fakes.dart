@@ -122,6 +122,47 @@ class FakeBudgetRepository implements BudgetRepository {
   @override
   Stream<SyncedList<Expense>> watchExpenses(String eventId) =>
       expenses.watch(eventId);
+
+  // P-6.9: yazmalar ack() veya fail() çağrılana kadar bekler.
+  final writes = <PendingWrite>[];
+  int _ids = 0;
+
+  PendingWrite get lastWrite => writes.last;
+
+  @override
+  String newExpenseId() => 'g${++_ids}';
+
+  Future<void> _write(String kind, Object args) {
+    final write = PendingWrite(kind, args);
+    writes.add(write);
+    return write.future;
+  }
+
+  @override
+  Future<void> setTarget(String eventId, int targetKurus) =>
+      _write('setTarget', (eventId, targetKurus));
+
+  @override
+  Future<void> saveExpense(Expense expense) => _write('save', expense);
+
+  @override
+  Future<void> deleteExpense(String expenseId) => _write('delete', expenseId);
+}
+
+/// Sahte depodaki bekleyen yazma (P-6.9).
+class PendingWrite {
+  PendingWrite(this.kind, this.args);
+
+  final String kind;
+  final Object args;
+  final _completer = Completer<void>();
+
+  Future<void> get future => _completer.future;
+
+  void ack() => _completer.complete();
+
+  void fail(DataFailure failure) =>
+      _completer.completeError(DataException(failure));
 }
 
 class FakeGuestRepository implements GuestRepository {

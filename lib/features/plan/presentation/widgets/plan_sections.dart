@@ -280,105 +280,16 @@ class PlanSectionCard extends StatelessWidget {
   Widget _budget(SectionData data) {
     final s = budgetSummaryOf(data.budget, data.expenseItems);
     const title = 'Bütçe';
-    if (s.noTarget) {
-      return PlanCard(
-        icon: sectionIcon(section),
-        title: title,
-        onTap: opener,
-        pending: s.hasPending,
-        label: _label('$title, ${PlanTexts.noTarget}', s.hasPending),
-        body: const Text(PlanTexts.noTarget, style: _bodyText),
-        action: _step(PlanTexts.setTarget, Icons.track_changes),
-      );
-    }
-    final spent = formatMoney(s.spent);
-    final target = s.target;
-    if (target == null) {
-      return PlanCard(
-        icon: sectionIcon(section),
-        title: title,
-        onTap: opener,
-        pending: s.hasPending,
-        label: _label(
-          '$title, $spent ${PlanTexts.spent}, ${PlanTexts.noTarget}',
-          s.hasPending,
-        ),
-        body: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            BigNumber(value: spent, suffix: PlanTexts.spent),
-            const SizedBox(height: 4),
-            const Text(PlanTexts.noRatio, style: _bodyText),
-          ],
-        ),
-      );
-    }
-    final over = s.over;
-    final targetText = formatMoney(target);
-    final percent = s.percent!;
-    final label = over == null
-        ? '$title, $spent ${PlanTexts.spent}, hedef $targetText, '
-              'yüzde $percent, ${PlanTexts.left(formatMoney(s.remaining!))}'
-        : '$title, $spent ${PlanTexts.spent}, hedef $targetText, '
-              'yüzde $percent, ${PlanTexts.over(formatMoney(over))}';
-    const small = TextStyle(fontSize: 12, color: Palette.ink);
-    const alert = TextStyle(fontSize: 12, color: Palette.error);
     return PlanCard(
       icon: sectionIcon(section),
       title: title,
       onTap: opener,
       pending: s.hasPending,
-      label: _label(label, s.hasPending),
-      body: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          BigNumber(value: spent, suffix: '/ $targetText', alert: over != null),
-          const SizedBox(height: 8),
-          PlanBar(
-            fraction: over == null ? s.spent / target : 1,
-            color: over == null ? Palette.burgundy : Palette.error,
-          ),
-          const SizedBox(height: 5),
-          Row(
-            children: over == null
-                ? [
-                    Expanded(
-                      child: Text(
-                        PlanTexts.percentSpent(percent),
-                        style: small,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Flexible(
-                      child: Text(
-                        PlanTexts.left(formatMoney(s.remaining!)),
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                          fontSize: 12,
-                          color: Palette.muted,
-                        ),
-                      ),
-                    ),
-                  ]
-                : [
-                    const Icon(
-                      Icons.warning_amber_rounded,
-                      size: 14,
-                      color: Palette.error,
-                    ),
-                    const SizedBox(width: 4),
-                    Expanded(
-                      child: Text(
-                        PlanTexts.over(formatMoney(over)),
-                        style: alert,
-                      ),
-                    ),
-                    const SizedBox(width: 8),
-                    Text(PlanTexts.percent(percent), style: alert),
-                  ],
-          ),
-        ],
-      ),
+      label: _label('$title, ${budgetSummaryLabel(s)}', s.hasPending),
+      body: BudgetSummaryBody(summary: s),
+      action: s.noTarget
+          ? _step(PlanTexts.setTarget, Icons.track_changes)
+          : null,
     );
   }
 
@@ -455,4 +366,107 @@ class PlanSectionCard extends StatelessWidget {
 
   static String _label(String text, bool pending) =>
       pending ? '$text, ${PlanTexts.pendingLabel}' : text;
+}
+
+/// Bütçe özetinin anlamsal metni, "Bütçe, " öneki olmadan (P-5.9).
+String budgetSummaryLabel(BudgetSummary s, {bool zeroWhenNoTarget = false}) {
+  if (s.noTarget && !zeroWhenNoTarget) return PlanTexts.noTarget;
+  final spent = formatMoney(s.spent);
+  final target = s.target;
+  if (target == null) {
+    return '$spent ${PlanTexts.spent}, ${PlanTexts.noTarget}';
+  }
+  final over = s.over;
+  final head =
+      '$spent ${PlanTexts.spent}, hedef ${formatMoney(target)}, '
+      'yüzde ${s.percent}';
+  return over == null
+      ? '$head, ${PlanTexts.left(formatMoney(s.remaining!))}'
+      : '$head, ${PlanTexts.over(formatMoney(over))}';
+}
+
+/// Bütçe kartının gövdesi: büyük sayı, çubuk ve yüzde ya da aşım satırı
+/// (P-5.9). S07 ve S08 birlikte kullanır (P-6.5). [zeroWhenNoTarget] true
+/// iken hedef yok ve harcanan 0 durumu da "0 ₺ harcandı" biçiminde çizilir.
+class BudgetSummaryBody extends StatelessWidget {
+  const BudgetSummaryBody({
+    super.key,
+    required this.summary,
+    this.zeroWhenNoTarget = false,
+  });
+
+  final BudgetSummary summary;
+  final bool zeroWhenNoTarget;
+
+  @override
+  Widget build(BuildContext context) {
+    final s = summary;
+    if (s.noTarget && !zeroWhenNoTarget) {
+      return const Text(PlanTexts.noTarget, style: _bodyText);
+    }
+    final spent = formatMoney(s.spent);
+    final target = s.target;
+    if (target == null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          BigNumber(value: spent, suffix: PlanTexts.spent),
+          const SizedBox(height: 4),
+          const Text(PlanTexts.noRatio, style: _bodyText),
+        ],
+      );
+    }
+    final over = s.over;
+    final targetText = formatMoney(target);
+    final percent = s.percent!;
+    const small = TextStyle(fontSize: 12, color: Palette.ink);
+    const alert = TextStyle(fontSize: 12, color: Palette.error);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        BigNumber(value: spent, suffix: '/ $targetText', alert: over != null),
+        const SizedBox(height: 8),
+        PlanBar(
+          fraction: over == null ? s.spent / target : 1,
+          color: over == null ? Palette.burgundy : Palette.error,
+        ),
+        const SizedBox(height: 5),
+        Row(
+          children: over == null
+              ? [
+                  Expanded(
+                    child: Text(PlanTexts.percentSpent(percent), style: small),
+                  ),
+                  const SizedBox(width: 8),
+                  Flexible(
+                    child: Text(
+                      PlanTexts.left(formatMoney(s.remaining!)),
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                        fontSize: 12,
+                        color: Palette.muted,
+                      ),
+                    ),
+                  ),
+                ]
+              : [
+                  const Icon(
+                    Icons.warning_amber_rounded,
+                    size: 14,
+                    color: Palette.error,
+                  ),
+                  const SizedBox(width: 4),
+                  Expanded(
+                    child: Text(
+                      PlanTexts.over(formatMoney(over)),
+                      style: alert,
+                    ),
+                  ),
+                  const SizedBox(width: 8),
+                  Text(PlanTexts.percent(percent), style: alert),
+                ],
+        ),
+      ],
+    );
+  }
 }

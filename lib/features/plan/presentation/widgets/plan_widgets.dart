@@ -64,17 +64,18 @@ class EntrySlot extends StatelessWidget {
 }
 
 /// İlk görünüşte 0'dan 400 ms'de dolan değer; sonraki değişiklikler
-/// animasyonsuzdur (P-5.6).
-class _Grow extends StatefulWidget {
-  const _Grow({required this.builder});
+/// animasyonsuzdur (P-5.6). Halka grafik de kullanır (P-6.5).
+class GrowOnce extends StatefulWidget {
+  const GrowOnce({super.key, required this.builder});
 
   final Widget Function(BuildContext context, double grow) builder;
 
   @override
-  State<_Grow> createState() => _GrowState();
+  State<GrowOnce> createState() => _GrowOnceState();
 }
 
-class _GrowState extends State<_Grow> with SingleTickerProviderStateMixin {
+class _GrowOnceState extends State<GrowOnce>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _own = AnimationController(
     vsync: this,
     duration: const Duration(milliseconds: 400),
@@ -131,7 +132,7 @@ class PlanBar extends StatelessWidget {
           color: Palette.skeleton,
           borderRadius: BorderRadius.circular(4),
         ),
-        child: _Grow(
+        child: GrowOnce(
           builder: (context, grow) => Align(
             alignment: Alignment.centerLeft,
             child: FractionallySizedBox(
@@ -174,7 +175,7 @@ class StackedBar extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(4),
-            child: _Grow(
+            child: GrowOnce(
               builder: (context, grow) => Align(
                 alignment: Alignment.centerLeft,
                 child: FractionallySizedBox(
