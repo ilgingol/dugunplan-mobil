@@ -1102,3 +1102,58 @@ Bulguların hepsi plana işlendi:
 docs/04'e koltuk kuralları, docs/06'ya P08 yazmaları ve rehbere P08 satırları eklendi.
 
 Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p08-sonuc"></a>
+
+## 24.12.2026 · P08 uygulama sonuçları
+
+Plan koddan önce kaydedildi: 975a303 (P-8.1–P-8.11). Kod kaydı: c74c328. Hiçbir kayıt uzak depoya gönderilmedi. Telefon denemesi (P-8.10) ve canlı kurallar (P-8.11) yapılmadı.
+
+### Bağımlılıklar
+
+Yeni paket eklenmedi; pubspec.yaml ve pubspec.lock değişmedi.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler önceki aşamalardaki gibi ASCII yollu geçici kopyada çalıştırıldı. Proje de biçimlendirildi; kopya her çalıştırmadan önce projeden eşitlendi.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Projede çalıştırıldı (13 dosya biçimlendi); ardından kopyada `--set-exit-if-changed` ile denetlendi, değişecek dosya yok |
+| `flutter analyze` | Sorun yok |
+| `flutter test` | 1422/1422 geçti (P07 sonunda 1279) |
+| `npm test` (firebase/) | 211 test: 207 geçti, 4 atlandı, 0 kaldı (P07'de 187). Yeni tables.test.mjs'te 24 test var. Atlananlar plan.test.mjs'teki ortak "sahip ve organizatör oluşturamaz, güncelleyemez, silemez" testinin expenses, guests, rsvps ve tables kopyalarıdır; bu koleksiyonların yazmaları artık açıktır ve kendi dosyalarında sınanır |
+| `flutter test test/seating/table_drawing_test.dart --update-goldens` | Üç altın görüntü üretildi: test/goldens/table_drawing.png (132 dp 10/7, 132 dp 8/8, 56 dp 6/0), table_halo.png (son kare) ve table_halo_start.png (başlangıç); ardından güncellemesiz çalıştırmada eşleşti |
+
+Yeni test dosyaları ve geçen test sayıları: test/seating/seating_rules_test.dart (10), seating_screen_test.dart (33), table_form_test.dart (15), layout_test.dart (56), motion_test.dart (8) ve table_drawing_test.dart (4); ortak kurulum test/seating/seating_helpers.dart'ta. Kural testleri firebase/tests/tables.test.mjs'te. Son koltuk için aynı anda gönderilen iki yerleştirmeden yalnız biri kabul edildi (docs/02 örneği).
+
+### Uygulama sırasındaki yorumlar ve testlerin yakaladıkları
+
+- P06'daki ortak yazma durumuna (WriteViewModel) hata metnini veren isteğe bağlı bir alan eklendi. Varsayılanı P06'daki metindir; eski ekranların davranışı değişmedi. S12'nin "masa dolmuş olabilir" gibi yetki hatası metinleri bununla verilir.
+- P07'deki özet kutusu (HeroBox) S12'de de kullanılmak üzere dışa açıldı; renk kutusu isteğe bağlı oldu. Davetli satırı masa adını ek bilgi olarak alır.
+- Kişi ekleme penceresinin başlığı plandaki gibi "Kişi ekle"dir, masa adı alt satırdadır (taslakta "Masa 2'ye kişi ekle"; P08 planındaki karar).
+- seating_screen_test: masa penceresinde birini çıkarınca yazma durumu kendi bildirimi sürerken atılıyordu (Flutter hatası). Biten yazmalar pencere kapanınca atılır.
+- seating_screen_test: "Masayı düzenle" formu açtıktan sonra pencereyi kapatıyor, bu da formu kapatıyordu. Pencere önce kapanır, form sonra açılır.
+- Masa ızgarasında boyut hesabı satır yüksekliğini eşitleyen yapının içinde yapılamıyordu (Flutter hatası). Hesap ızgaranın kendisine taşındı.
+- layout_test: boş ekran çiziminin genişliği ilk yazımda dış kutudan ölçülüyordu; test çizimin kendisini (210×190) ölçecek biçimde düzeltildi. Uygulama değişmedi.
+- Altın görüntüler [P08 taslağıyla](ekranlar/P08-taslak.png) gözle karşılaştırıldı; piksel karşılaştırması yapılmadı.
+
+### Önceki testlerde yapılan değişiklikler
+
+P-8.9'da sayılanlar dışında önceki test değişmedi.
+
+- firebase/tests/plan.test.mjs: ortak döngüdeki yazma reddi testi tables için de atlanır; açıklamalar güncellendi.
+- firebase/tests/guests.test.mjs: oturan davetli için masa belgesi eklendi; test "Gelmiyor veya Bekliyor yapılamaz" oldu, Bekliyor'un reddi beklenir.
+- test/budget/budget_screen_test.dart ve test/guests/guests_screen_test.dart: "Yakında" sayısı 1'e indi; varsayılan haritada tables da var. guests_screen_test'e "AC-8.8 masa bağlantısı" grubu (6 test) eklendi.
+- test/guests/guest_form_test.dart: "yanıt değişince yazılır; tableId korunur" testi yerine P-8.9'daki 4 test yazıldı.
+- test/plan/fakes.dart: FakeTableRepository'ye yazma yöntemleri, PendingWrite'a ayrı seat alanı eklendi; args değişmedi.
+- test/plan/plan_rules_test.dart: silinmiş ve bekleyen masaya işaret eden davetli için seatingOf testi eklendi; P05 testleri değişmeden geçti.
+- test/guests/guests_helpers.dart: kuruluma sahte masa deposu eklendi.
+- test/events/router_test.dart: yeni "AC-8.4 masa yolları" grubu (6 test); var olan testler değişmedi.
+
+### Çalıştırılmayanlar
+
+- Ekran görüntüleri çekilmedi; docs/ekranlar/ altına P08 telefon görüntüsü eklenmedi.
+- P-8.10 telefon senaryoları yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
+- P-8.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S12'deki her yazma yetki hatası verir.
+- Release derlemesi ve Android emülatörü (AVD) denenmedi.
