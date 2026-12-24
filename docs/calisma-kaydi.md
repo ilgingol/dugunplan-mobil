@@ -959,3 +959,54 @@ P-7.9'da sayılanlar dışında önceki test değişmedi.
 - P-7.10 telefon senaryoları 1–10 yapılmadı; APK derlenmedi ve imzası denetlenmedi. Telefon gerekmeden önce kullanıcıya haber verilecek.
 - P-7.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor. Bu yüzden canlı uygulamada S10'daki her yazma yetki hatası verir; okuma ve S07'deki Katılım kartı çalışır.
 - Release derlemesi ve Android emülatörü (AVD) denenmedi.
+
+<a id="p07-telefon"></a>
+
+## 24.12.2026 · P07 telefon denemesi (P-7.10)
+
+Önceki bölümde "yapılmadı" diye yazılan telefon denemesi, kullanıcı telefonu bağlayınca aynı gün yapıldı. Önceki bölüm değiştirilmedi. Denenen APK 2401cbf'deki kodla (kod kayıtları 8803d7e ve 36f1485) derlendi.
+
+### Derleme ve kurulum
+
+- `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` başarılı (Gradle 56,7 sn). apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083, projedeki anahtarla aynı.
+- Telefon: Samsung A32 (SM-A325F). İlk bağlantıda adb "unauthorized" dedi; kullanıcı telefondaki USB hata ayıklama iznini verdi. Telefonda P06 dönüşündeki canlı APK vardı. Kullanıcının onayıyla ("tamam olur") `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success) ve `adb install -r` (Success) çalıştırıldı. Canlı projede hiçbir şey silinmedi.
+- `firebase` komutu kabukta bulunamadı (çıkış 127); emülatörler firebase/ klasöründen `npx firebase emulators:start --only auth,firestore --project <proje-kimliği>` ile başlatıldı. Telefon `adb reverse tcp:9099 tcp:9099` ve `adb reverse tcp:8085 tcp:8085` ile bağlandı.
+- İki deneme hesabı (cift@ornek.com, organizator@ornek.com) ve üç örnek düğün P06'daki betiğin kopyasıyla emülatöre yazıldı. Şifre kayda yazılmadı. Canlı projeye veri yazılmadı.
+- Girişler ve dokunuşlar bilgisayardan `adb shell input` ile yapıldı. İlk girişte telefon klavyesi şifreyi değiştirdi ve "E-posta veya şifre hatalı." görüldü; şifre emülatörde doğrulandı, ikinci yazışta giriş yapıldı. Adlar ASCII yazıldı ("Ayse Yilmaz").
+
+### Senaryolar
+
+Organizatörlü "Deniz ile Can" düğünü kullanıldı.
+
+| Senaryo | Sonuç |
+| --- | --- |
+| 1. S07 Katılım kartı → S10 boş görünüm | Geçti. Kart "Yakında" değil; "Henüz davetli yok." ve "Davetli ekle" gösterdi. Karta dokununca S10 zarfla açıldı. `adb shell screenrecord` kaydının karelerinde zarfın kapalı başladığı, kapağın açıldığı, kartın yükseldiği ve yıldızların çıktığı görüldü |
+| 2. İki davetli, Kaydet ve yenisini ekle | Geçti. "Ayse Yilmaz", 05321234567, Gelin tarafı, Geliyor → "“Ayse Yilmaz” eklendi." satırı; ad ve telefon boşaldı, Gelin tarafı kaldı, yanıt Bekliyor oldu. "Mert Kaya" Damat tarafı, Bekliyor → Kaydet → S10: 2 davetli, 1 geliyor, 1 bekliyor; A ve M başlıkları, telefon "0532 123 45 67" biçiminde. S07'de sayılar aynıydı, ama Katılım kartının çubuğu boştu (aşağıda) |
+| 3. Aynı ad uyarısı | Geçti. "ayse yilmaz" yazınca "Listede “Ayse Yilmaz” adında biri zaten var…" göründü; form kaydedilmeden kapatıldı |
+| 4. Yanıt penceresi | Geçti. Mert'in etiketine dokunuldu → Gelmiyor → pencere kapandı; özet 1/0/1, satırda "Gelmiyor" |
+| 5. Arama ve süzgeç | Geçti. Üç davetli daha eklendi (Burak Demir ve Cagla Er Geliyor, Ilker Oz Bekliyor). "er" araması ve Geliyor süzgeci → yalnız Cagla Er, "“er” için 1 sonuç"; çipler Tümü 3, Geliyor 1, Bekliyor 1, Gelmiyor 1. Temizle düğmesi aramayı sıfırladı (5 kişi) |
+| 6. Düzenleme ve silme | Geçti. Ayse'nin telefonu silindi, taraf Ortak yapıldı → satır "Ortak", telefonsuz. Ilker Oz'un formunda "Davetliyi sil" → "“Ilker Oz” ve yanıtı silinecek…" → Sil → özet 4 davetli |
+| 7. Organizatör | Geçti. Organizatör hesabıyla S21 → S07 → S10: "Deniz Akin" Gelmiyor olarak eklendi, Burak Demir Bekliyor yapıldı. Çift hesabıyla yeniden girilince S10'da ikisi de görüldü (5 davetli, 2/1/2) |
+| 8. Bağlantısız yanıt | Geçti. `adb reverse --remove-all` ve `am force-stop` (veri silinmedi) sonrası uygulama açıldı; S05, S07 ve S10 önbellekten geldi. Ayse Geliyor → Gelmiyor: pencere bekledi ve 10 saniyede kapandı; satırda "Gelmiyor" ve bekleme etiketi, özette etiket; özet 1 geliyor, 2 bekliyor, 2 gelmiyor (Ayse onaya kadar bekliyor sayıldı). Çipler Gelmiyor 3 gösterdi (P-7.6: çipler bekleyenleri de sayar). Yönlendirme yeniden kurulunca 10–15 saniye arasında etiket kalktı, özet 1/1/3 oldu |
+| 9. Arşiv | Geçti. Çift düğün ayarlarından düğünü arşivledi (emülatördeki deneme düğünü). S10'da "Bu düğün arşivlendi. Davetliler yalnız görüntülenebilir."; yüzen düğme yok, etiketlerde ok yok; etikete ve satıra dokunmak bir şey açmadı; "ay" araması 2 sonuç verdi |
+| 10. Animasyonları kaldır | Yapılmadı; telefon ayarını kullanıcının açması gerekir |
+
+### Bulunan sorun
+
+S07'deki Katılım kartının yığılmış çubuğu (P-5.6'daki StackedBar) davetli varken boş görünür; renk açıklamaları ve sayılar doğrudur. Nedeni, P07'de S10'un çubuğunda düzeltilenle aynıdır: Row'daki renkli parçalar dikeyde gevşek kısıt alır ve yüksekliksiz çizilir. P05'teki telefon denemesinde davetli olmadığı için görülmedi; P05 testleri çubuğun parça boyunu denetlemiyordu. Bu kayıtta düzeltilmedi. Kullanıcı onaylarsa yeni numaralı bir düzeltme olarak, koddan önce kaydedilecek.
+
+### Gözlemler
+
+- Formdan S10'a dönünce, daha önce aramaya dokunulduysa arama alanı yeniden odaklanır ve klavye açılır (Flutter'ın odak geri yüklemesi). P-7.6'da bunun için kural yoktur; değiştirilmedi.
+- Önceki bölümdeki "küçük harfle başlar" maddesi yalnız anlamsal etiketteki ", sunucuya gönderilmeyi bekliyor" eki içindir (P-7.6). Ekrandaki bekleme etiketi P06'nın PendingTag'idir ve "Sunucuya gönderilmeyi bekliyor" diye büyük harfle başlar; telefonda böyle görüldü.
+- Debug APK'da hareketler bilgisayardaki testlerden yavaş görünür; ölçüm yapılmadı.
+
+### Ekran görüntüleri
+
+[P07-S10.png](ekranlar/P07-S10.png) (5 davetli, senaryo 5), [P07-S10-bos.png](ekranlar/P07-S10-bos.png) (zarfın son hâli, senaryo 1) ve [P07-S11.png](ekranlar/P07-S11.png) (doldurulmuş yeni davetli formu, senaryo 2). Durum çubuğu kırpıldı ve görüntüler yarı boyuta küçültüldü. Görüntülerde yalnız emülatördeki deneme verisi vardır.
+
+### Çalıştırılmayanlar
+
+- Senaryo 10 (Animasyonları kaldır).
+- P-7.11 canlı kurallar kullanıcının onayını bekliyor.
+- Telefon deneme sürümünde kaldı; canlı sürüme dönüş kullanıcının onayını bekliyor. Asistanın başlattığı emülatörler ve adb yönlendirmeleri açık.
