@@ -840,3 +840,7 @@ Organizatörlü "Deniz ile Can" düğünü kullanıldı.
 - 10. senaryo (Animasyonları kaldır) yapılmadı.
 - Telefonda emülatör APK'sı kurulu kaldı. Canlı sürüme dönerken önce kullanıcının onayıyla uygulama verisi temizlenmelidir.
 - P-6.11 yapılmadı: canlı kurallar kullanıcının onayını bekliyor.
+
+### 10. senaryo: kullanıcının bildirimi
+
+Önceki bölümde "yapılmadı" yazılan 10. senaryoyu (Animasyonları kaldır) kullanıcı telefonda kendisi denediğini ve sorun olmadığını bildirdi. Asistan bu denemeyi gözlemlemedi; ekran görüntüsü veya kayıt yok. Aynı davranış motion_test'te de doğrulanır.
