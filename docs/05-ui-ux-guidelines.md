@@ -61,3 +61,7 @@ Açık Material 3, tema çekirdeği ve ana renk #652E42. Hata ayıklama bandın�
 ### Android simgesi
 
 108×108 dp ve aynı viewport. Tam kare #652E42. Dolgusuz iki halka, çizgi kalınlığı 3. İlk yol M45,40 a16,16 0,1 0,0.1,0 Z ve #FCF9F6. İkinci yol M63,40 a16,16 0,1 0,0.1,0 Z ve #E5BF81. Altın yıldız #E5BF81 M63,25 L65,31 L70,33 L65,35 L63,39 L61,35 L56,33 L61,31 Z. Her iki launch_background.xml içinde tek katmanlı dikdörtgen dolgu #FCF9F6. Flutter karesinden önceki sistem görünümünü Android yönetir.
+
+## Bütçe
+
+P06'daki S08 en üstte harcanan, hedef ve kalan tutarı çubukla gösterir; aşım kırmızı çubuk ve yazıyla belirtilir. Kategori dağılımı halka grafik ve yanındaki renkli listeyle verilir; tutar ve yüzde ayrıca yazıyla durur. Kategoriye dokununca gider listesi o kategoriye süzülür. Hiç gider yokken boş ekranda kodla çizilmiş, ince altın çizgili bir kumbara bulunur ve açılışta bir kez kumbaraya para düşer. S09 gider formunda kategori sekiz simgeli kutuyla seçilir.

@@ -698,3 +698,39 @@ Onaylanan [taslakla](ekranlar/P05-taslak.png) yan yana karşılaştırıldı. D�
 ### Canlı sürüme dönüş
 
 Denemeden sonra kullanıcı kendi hesabıyla girmek istedi. Kullanıcının onayıyla `flutter build apk --debug` (emülatör bayrağı yok, b703d37'deki kod) derlendi; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız emülatör deneme oturumu silindi) ve `adb install -r` (Success) çalıştırıldı. Bu sürüm canlıda P05'in yeni koleksiyonlarını okumaz, çünkü bölümler "Yakında"dır; P-5.12'deki kurallar yüklenmeden de çalışır. Emülatörler ve `adb reverse` yönlendirmeleri kapatıldı.
+
+## 24.12.2026 · P06 planı ve ortak kurallar
+
+[P06 promptları ve kabul kriterleri](../prompts/06-butce.md) koddan önce yazıldı.
+
+Kullanıcı modül promptlarının her aşamada uzamasından endişelendi. Önerilen ve kullanıcının kabul ettiği çözüm: P03–P05'te her modülde tekrar yazılan kurallar (okuma, önbellek, hata, yazma onayı, görünüm, hareket, test, doğrulama ve canlı kurallar) [ortak kurallar](../prompts/00-ortak-kurallar.md) dosyasına O-1–O-10 olarak toplandı. P06'dan itibaren modül dosyası bu dosyayı okur ve yalnız kendine özgü kuralları yazar. P01–P05 değişmedi. Kullanıcıya, kısaltmanın sonucu değiştirmemesi için hiçbir kuralın atılmadığı ve bunun kör incelemeyle denetleneceği anlatıldı.
+
+Ekran taslağı kullanıcıyla iki sürümde konuşuldu. Kararlar:
+
+- İlk sürümde kategori dağılımı çubuklarla gösteriliyordu. Kullanıcı "güzel mi" diye sordu; ekranın uzun ve tekdüze olduğu söylendi. İkinci sürümde kategori dağılımı halka grafik ve renkli listeyle verildi; kategoriye dokununca gider listesi süzülür.
+- Boş ekrandaki kumbara (P05'te kararlaştırılan P06 çizimi) daha özenli yeniden çizildi.
+- Gider tarihinin veri modelinde olmadığı söylendi; eklenmesi önerilmedi.
+- Taslakta organizatör bütçeyi yalnız görüntülüyordu. Plan yazılırken docs/06'daki işlem matrisinin organizatöre bütçede CRU, giderde CRUD verdiği görüldü ve kullanıcıya soruldu. Kullanıcı belgedeki gibi olmasını seçti; taslaktaki organizatör ekranı düğmeli olarak güncellendi.
+- Kullanıcı açılış hareketini GIF olarak gördü ve taslağı onayladı: [P06 taslağı](ekranlar/P06-taslak.png), [hareket](ekranlar/P06-acilis.gif).
+- Kullanıcı taslakların neden docs/ekranlar altında durduğunu sordu. P03–P05 taslaklarının ve ekran görüntülerinin aynı klasörde olduğu, eski bağlantıların bozulmaması için taşınmadığı anlatıldı.
+- Kullanıcı hocanın örnek klasör yapısını sordu. docs/03'teki "Ders örneğiyle eşleme" tablosunun karşılıkları zaten gösterdiği söylendi; klasör yapısı değiştirilmedi.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi. Ajan yalnız AGENTS.md, docs/01–06, prompts/README.md, prompts/00, 05 ve 06, taslak ve mevcut kodla çalıştı; dosya değiştirmedi. Ajan 17 bulgu bildirdi: 1 engelleyici, 8 önemli, 8 küçük. Koda ilişkin iddialar plan_sections.dart, plan_widgets.dart, account_widgets.dart, test/account/fakes.dart, router.dart, event_screen.dart ve plan.test.mjs okunarak doğrulandı.
+
+Bulguların hepsi plana işlendi:
+
+- **Engelleyici:** S07'deki Bütçe kartının gövdesi PlanSectionCard'ın özel yönteminin içindeydi; "taşınmadan kullan" denemezdi. P-6.5'e gövdenin S07'nin çıktısı değişmeden BudgetSummaryBody olarak çıkarılması yazıldı.
+- **Önemli:**
+  - Çubuk dolma mantığı (_Grow) özeldi ve PlanMotion olmadan çalışmıyordu. S08 PlanMotion ile kurulur, _Grow herkese açık GrowOnce olur.
+  - AccountScaffold'da yüzen düğme, AccountField'da çok satır ve sayaç yoktu. Eklenecek isteğe bağlı parametreler adıyla yazıldı; alan etiketleri AccountField'ın kendi etiketidir; yüzen düğme 56 dp'dir.
+  - pumpApp bölüm haritasını her zaman boş haritayla değiştirdiği için yeni varsayılan harita sınanamazdı. defaultPlanLinks tanımlandı; testler onu verir.
+  - Tutar testindeki örnekler kuruş değil lira olarak okunuyordu ve uzun girişte taşma vardı. Örnekler düzeltildi, 9 rakam sınırı eklendi.
+  - O-5, P-4.9'u yanlış aktarıyordu (alanlar kilitlenmez, bütün düğmeler devre dışı olur; hata kutusunun yeri). Düzeltildi; P06'da hedef kutusu ve form işlem sürerken kapatılamaz.
+  - O-4'te düğün belgesinin network ve unknown hatası eksikti; eklendi. S08'de içeriğin düğün belgesiyle birlikte gösterilmesi, Tekrar dene'nin kapsamı ve S09 düzenlemede önbellek ve akış hatası yazıldı.
+  - Kumbara hareketi sayfa saatine bağlı olduğu için veri geç gelince görülmezdi. Kumbaranın boş görünüm ilk göründüğünde başlayan kendi denetleyicisi oldu.
+  - Kategori satırı 360 dp ve 1,3 ölçekte taşabilirdi. Aralıklar, ölçekle büyüyen yüzde genişliği ve küçülen tutar yazıldı.
+- **Küçük:** hedefsiz ve yalnız bekleyen giderli durum; özet kartında bekleme etiketi; arşivde süzgeç; hareket yerleri; çok küçük dilimler; taslakla bilinen farklar; S09 boşlukları ve form kartının olmaması; açıcının rolü nasıl okuduğu; sahte deponun yazma onayı; plan.test.mjs'teki ortak döngü; docs/04'teki eventId notu; rehber satırları; silme kuralının P06'da eklendiği.
+
+docs/03, 05 ve 06 ile rehber P06'ya göre güncellendi. Taslak, taslağın tarayıcı hâli ve hareket GIF'i docs/ekranlar/ altına kopyalandı.
+
+Uygulama kodu, paketler ve testler değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.

@@ -47,3 +47,5 @@ Matris son hâli gösterir. P05'te bütçe, gider, davetli, yanıt, masa ve gör
 6. Organizatör yeni kod alır. Çift eski kodla organizatör ekleyemez. Kod sahibi olmayan biri, etkin olmayan veya rolü organizatör olmayan biri düğüne eklenemez.
 
 Her modülde olumlu ve olumsuz kurallar Firestore emülatöründe sınanır. Liste sorguları da tek belge okumaları kadar sıkı olmalıdır. Açıkça izin verilmeyen her işlem kapalı kalır.
+
+P06'da bütçe hedefi ve giderler için sahibin ve atanmış organizatörün yazması açılır (bütçe CRU, gider CRUD); arşivli düğünde yazmalar kapalıdır.

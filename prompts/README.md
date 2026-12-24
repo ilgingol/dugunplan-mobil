@@ -2,7 +2,7 @@
 
 Önce [çalışma kurallarını](../AGENTS.md) oku. Aşağıdaki bağlantılardan görevi aç. Kabul kriterlerini kontrol etmeden bir sonraki modüle geçme.
 
-P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılır: başta **Amaç** ve **Bağlam**, prompt metinlerinde her satırda bir kural, maddeli **Kabul Kriterleri**, **Kapsam Dışı** ve **Çıktılar**. P01 ve P02 kaydedildikleri biçimde kalır; içerikleri aynı bölümleri taşır.
+P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılır: başta **Amaç** ve **Bağlam**, prompt metinlerinde her satırda bir kural, maddeli **Kabul Kriterleri**, **Kapsam Dışı** ve **Çıktılar**. P01 ve P02 kaydedildikleri biçimde kalır; içerikleri aynı bölümleri taşır. P06'dan itibaren her modülde tekrar eden kurallar [ortak kurallar](00-ortak-kurallar.md) dosyasındadır; modül dosyası onları O-1–O-10 diye anar ve yalnız kendine özgü kuralları yazar. P01–P05 değişmez.
 
 | Prompt | Amaç | Dosya | Koleksiyon | Kriter | Test | Durum |
 |---|---|---|---|---|---|---|
@@ -78,6 +78,18 @@ P03'ten itibaren modül dosyaları dersin örnek projesindeki şablonla yazılı
 | [P-5.10](05-plan-ozeti.md#p-510) | Testler | test/plan/, test/account/fakes.dart, test/events/ (P-5.10'da sayılanlar), test/goldens/, firebase/tests/ | 6 planlama koleksiyonu | AC-5.10 | flutter test, npm test | 963/963 ve 147/147 geçti |
 | [P-5.11](05-plan-ozeti.md#p-511) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-5.11 | Analiz, test, APK, telefon | [Sonuç](../docs/calisma-kaydi.md#p05-sonuc), [telefon](../docs/calisma-kaydi.md#p05-telefon): 7 senaryo telefonda geçti; 8 (Animasyonları kaldır) yapılmadı |
 | [P-5.12](05-plan-ozeti.md#p-512) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | 6 planlama koleksiyonu | AC-5.12 | Kullanıcı denemesi | Yapılmadı; kullanıcı onayı bekliyor |
+| [O-1–O-10](00-ortak-kurallar.md) | P06'dan itibaren ortak kurallar | prompts/00-ortak-kurallar.md | Yok | Her modülün kriterleri | Modül testleri | Planlandı |
+| [P-6.1](06-butce.md#p-61) | Tutar girişi ve bütçe kuralları | lib/features/budget/domain/budget_rules.dart | expenses | AC-6.1 | test/budget/budget_rules_test.dart | Planlandı |
+| [P-6.2](06-butce.md#p-62) | Yazma yöntemleri | lib/features/budget/domain/budget_repository.dart, lib/features/budget/data/ | budgets, expenses | AC-6.2 | test/budget/budget_screen_test.dart, expense_form_test.dart | Planlandı |
+| [P-6.3](06-butce.md#p-63) | Yazma kuralları | firebase/firestore.rules | budgets, expenses | AC-6.3 | firebase/tests/budget.test.mjs, plan.test.mjs | Planlandı |
+| [P-6.4](06-butce.md#p-64) | Yönlendirme ve bölüm haritası | lib/app/router.dart, plan_links.dart | Yok | AC-6.4 | test/events/router_test.dart, test/budget/budget_screen_test.dart | Planlandı |
+| [P-6.5](06-butce.md#p-65) | Görsel tasarım, halka grafik, kumbara ve hareket ([taslak](../docs/ekranlar/P06-taslak.png), [hareket](../docs/ekranlar/P06-acilis.gif)) | lib/core/theme.dart, lib/features/budget/presentation/widgets/, account_widgets.dart, plan_sections.dart, plan_widgets.dart | Yok | AC-6.5 | test/budget/layout_test.dart, motion_test.dart, piggy_test.dart | Planlandı |
+| [P-6.6](06-butce.md#p-66) | S08 Bütçe | lib/features/budget/presentation/ | budgets, expenses, events | AC-6.6 | test/budget/budget_screen_test.dart | Planlandı |
+| [P-6.7](06-butce.md#p-67) | Hedef kutusu | lib/features/budget/presentation/ | budgets | AC-6.7 | test/budget/budget_screen_test.dart | Planlandı |
+| [P-6.8](06-butce.md#p-68) | S09 Gider formu ve silme | lib/features/budget/presentation/expense_form_screen.dart | expenses, events | AC-6.8 | test/budget/expense_form_test.dart | Planlandı |
+| [P-6.9](06-butce.md#p-69) | Testler | test/budget/, test/plan/fakes.dart, test/events/router_test.dart, test/goldens/, firebase/tests/ | budgets, expenses | AC-6.9 | flutter test, npm test | Planlandı |
+| [P-6.10](06-butce.md#p-610) | Doğrulama ve kayıt | Çalışma kaydı, docs/ekranlar/ | Yok | AC-6.10 | Analiz, test, APK, telefon | Planlandı |
+| [P-6.11](06-butce.md#p-611) | Canlı kurallar (onaya bağlı) | firebase/firestore.rules | budgets, expenses ve P05'in 6 koleksiyonu | AC-6.11 | Kullanıcı denemesi | Planlandı |
 
 ## Yöntem
 

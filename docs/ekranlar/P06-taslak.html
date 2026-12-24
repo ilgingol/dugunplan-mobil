@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>DüğünPlan P06 ekran taslağı</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Taslak simgeleri internetten yüklenir (Tabler Icons). Uygulama yalnız yerleşik Material simgelerini kullanır. Kapaklar P05-kapak.js ile çizilir. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3/dist/tabler-icons.min.css">
+<style>
+body{margin:0;background:#efe9e6;font-family:system-ui,Segoe UI,Roboto,sans-serif;color:#282428}
+header{padding:16px 20px 4px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+h1{font-size:18px;font-weight:500;margin:0 8px 0 0}
+h2{font-size:16px;font-weight:500;margin:8px 20px 12px}
+.g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;padding:0 20px 26px;max-width:1300px}
+.ph{background:#FCF9F6;border:1px solid #d9cfd2;border-radius:28px;overflow:hidden;font-size:13px;line-height:1.45;min-height:640px;position:relative}
+.bar{padding:14px 16px;font-size:16px;font-weight:500;display:flex;gap:10px;align-items:center}
+.bar .sp{flex:1}.bar .ti{font-size:20px}
+.bd{padding:2px 14px 18px}
+.mu{color:#6B6266}.c{text-align:center}
+.cap{text-align:center;font-size:13px;color:#6B6266;margin-top:8px}
+.ser{font-family:Georgia,serif;color:#652E42}
+.hero{background:#fff;border:1px solid #ECE3E6;border-radius:20px;overflow:hidden}
+.ban{position:relative;height:96px;line-height:0;overflow:hidden}
+.ban svg{display:block}
+.ban .chip{position:absolute;left:10px;top:10px;margin:0;line-height:1.45;background:rgba(255,255,255,.9)}
+.hb{display:flex;gap:10px;align-items:center;padding:11px 14px}
+.hb .tx{flex:1;min-width:0}
+.ht{font-family:Georgia,serif;font-size:17px;color:#652E42;line-height:1.25}
+.cd{flex:none;text-align:center;border-left:1px solid #F0E8EA;padding-left:12px;line-height:1.1}
+.cd b{display:block;font-family:Georgia,serif;font-size:26px;font-weight:400;color:#652E42}
+.cd span{font-size:11px;color:#6B6266}
+.chip{display:inline-flex;gap:4px;align-items:center;background:#F3E7D4;color:#6E5226;border-radius:12px;padding:2px 10px;font-size:11px}
+.soon{background:#EFEAEC;color:#6B6266}
+.card{background:#fff;border:1px solid #ECE3E6;border-radius:16px;padding:11px 12px;margin-top:10px}
+.ch{display:flex;align-items:center;gap:8px}
+.ch .ti{font-size:18px;color:#8A6F78}
+.ch .t{font-weight:500;font-size:14px;flex:1}
+.ch .go{color:#B9AEB2;font-size:18px}
+.next{border:1px solid #E6D3B3;background:linear-gradient(180deg,#FFFBF4,#fff);position:relative}
+.next:before{content:"";position:absolute;left:0;top:12px;bottom:12px;width:3px;border-radius:0 3px 3px 0;background:#B88B4C}
+.nt{font-size:15px;font-weight:500;margin-top:6px}
+.due{display:inline-flex;gap:4px;align-items:center;color:#8A5A1E;font-size:12px;margin-top:2px}
+.tl{display:flex;gap:8px;align-items:center;padding:6px 0 0;margin-top:6px;border-top:1px solid #F4ECEE;font-size:12.5px}
+.tl .ti{font-size:16px;color:#C2B5BA}.tl .sp{flex:1}
+.big{font-family:Georgia,serif;font-size:21px;color:#282428}
+.track{height:8px;border-radius:4px;background:#F1EBE9;overflow:hidden;margin-top:8px;display:flex}
+.track i{display:block;height:100%}
+.fill{background:#652E42}
+.over{background:#A32D2D}
+.y{background:#3B6D11}.p{background:#D9CFD2}.n{background:#C98A8A}
+.lg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:12px}
+.lg span{display:inline-flex;align-items:center;gap:5px}
+.lg em{width:8px;height:8px;border-radius:2px;display:inline-block}
+.row{display:flex;justify-content:space-between;font-size:12px;margin-top:5px}
+.dg{color:#A32D2D}
+.slim{display:flex;align-items:center;gap:8px;padding:11px 12px}
+.slim .t{font-weight:500;font-size:14px}
+.empty{color:#6B6266;font-size:12.5px;margin-top:4px}
+.dis{opacity:.85}
+.dis .ti{color:#B9AEB2}
+.note{background:#F7EFE3;color:#6E5226;border-radius:12px;padding:9px 12px;margin-top:10px;font-size:12.5px}
+.sk{background:#F1EBE9;border-radius:16px;margin-top:10px}
+.pb{background:#652E42;color:#fff;border-radius:22px;height:36px;display:flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-weight:500;font-size:13px}
+.ob{border:1px solid #652E42;color:#652E42;border-radius:20px;height:32px;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin-top:8px;font-weight:500;font-size:12.5px;padding:0 14px}
+.num{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#B88B4C;color:#fff;font-size:11px;font-weight:600;align-items:center;justify-content:center;vertical-align:1px;flex:none;font-style:normal}
+.legend{margin:6px 20px 18px;max-width:1260px;background:#fff;border:1px solid #e4dadd;border-radius:18px;padding:14px 16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 22px;font-size:13px;line-height:1.45}
+.legend div{display:flex;gap:8px}
+.flow{margin:0 20px 18px;max-width:1260px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px}
+.flow b{background:#fff;border:1px solid #e4dadd;border-radius:12px;padding:6px 12px;font-weight:500}
+.flow .new{border:1.5px dashed #B88B4C;background:#FFFBF4}
+.flow .ti{color:#8A6F78}
+.late:before{background:#A32D2D}.late{border-color:#EBC9C9;background:linear-gradient(180deg,#FFF7F7,#fff)}
+.lt{display:inline-flex;gap:4px;align-items:center;color:#A32D2D;font-size:12px;margin-top:2px;font-weight:500}
+.ok{display:flex;gap:10px;align-items:center;margin-top:8px}
+.ok .ti{font-size:26px;color:#3B6D11}
+.cv{display:grid;grid-template-columns:90px repeat(4,minmax(0,1fr));gap:10px 14px;align-items:center;padding:0 20px 22px;max-width:1300px}
+.cv .h{text-align:center;font-size:13px;font-weight:500;color:#652E42}
+.cv .r{font-size:13px;font-weight:500;color:#652E42}.cv .r small{display:block;font-weight:400;color:#6B6266}
+.cb{height:112px;border-radius:14px;overflow:hidden;line-height:0;border:1px solid #d9cfd2}
+.ph.sm{min-height:440px}
+.sum .ch{margin-bottom:2px}
+.lk{display:inline-flex;gap:3px;align-items:center;color:#652E42;font-size:12px;font-weight:500}
+.cr{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:12.5px}
+.cr .ti{font-size:16px;color:#8A6F78}.cn{flex:1}.ca{font-weight:500}.cp{width:32px;text-align:right;color:#6B6266;font-size:12px}
+.ct{height:5px;border-radius:3px;background:#F1EBE9;margin:4px 0 0 24px;overflow:hidden}
+.ct i{display:block;height:100%;background:#652E42}
+.lh{font-weight:500;font-size:14px;margin:14px 2px 0}
+.li{padding:2px 12px}
+.ei{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid #F4ECEE}
+.ei:first-child{border-top:0}
+.ei>.ti:first-child{font-size:18px;color:#8A6F78}
+.et{flex:1;min-width:0;font-size:13px}.et small{color:#6B6266;font-size:11.5px}
+.ei b{font-weight:500}
+.fab{position:absolute;right:16px;bottom:18px;background:#652E42;color:#fff;border-radius:16px;height:44px;padding:0 16px;display:flex;align-items:center;gap:6px;font-weight:500;box-shadow:0 2px 6px rgba(101,46,66,.25)}
+.fl{font-size:12px;color:#652E42;font-weight:500;margin:14px 2px 6px}
+.cg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.cg span{display:flex;flex-direction:column;align-items:center;gap:3px;border:1px solid #ECE3E6;background:#fff;border-radius:12px;padding:8px 2px;font-size:11px}
+.cg .ti{font-size:18px;color:#8A6F78}
+.cg .on{background:#652E42;color:#fff;border-color:#652E42}.cg .on .ti{color:#fff}
+.in{display:flex;align-items:center;gap:10px;background:#F5EFEE;border-radius:14px;height:42px;padding:0 12px}
+.in .ti{font-size:18px;color:#8A6F78}
+.dim{position:absolute;inset:0;background:rgba(40,36,40,.35);border-radius:28px}
+.dlg{position:absolute;left:18px;right:18px;top:110px;background:#fff;border-radius:22px;padding:18px}
+.dt{font-size:17px;font-weight:500}
+.db{display:flex;justify-content:flex-end;gap:22px;margin-top:16px;color:#652E42;font-weight:500}
+.del{display:inline-flex;gap:5px;align-items:center;color:#A32D2D;font-weight:500;font-size:13px;margin-top:8px}
+.dn{display:flex;gap:6px;align-items:center;margin-top:8px}
+.dn svg{flex:none}
+.lgl{flex:1;min-width:0}
+.lgi{display:flex;align-items:center;gap:5px;font-size:11.5px;padding:2.5px 4px;border-radius:8px;white-space:nowrap}
+.lgi em{width:9px;height:9px;border-radius:3px;flex:none}
+.lgi .cn{flex:1}.lgi .ca{font-weight:500}.lgi .cp{width:26px;text-align:right;color:#6B6266;font-size:11.5px}
+.lgi.on{background:#F7EFE3;outline:1px solid #E6D3B3}
+.lgi.off{opacity:.45}
+.fc{display:inline-flex;gap:4px;align-items:center;background:#652E42;color:#fff;border-radius:12px;padding:2px 8px 2px 9px;font-size:11.5px;margin-left:6px;vertical-align:1px}
+.fc .ti{font-size:13px}
+</style></head><body>
+<header><h1>DüğünPlan · P06 taslağı: Bütçe ve gider formu</h1><span class="mu">Örnek veriler. Bugün 24 Aralık 2026. Küçük numaralar aşağıdaki maddelere karşılık gelir.</span></header>
+
+<div class="legend">
+<div><span class="num">1</span><span><b>Plan özetindeki Bütçe kartı açılır.</b> Karta dokununca Bütçe ekranı (S08) açılır. Kart artık gerçek rakamları gösterir; diğer üç bölüm “Yakında” olarak kalır.</span></div>
+<div><span class="num">2</span><span><b>Özet kartı:</b> harcanan, hedef ve kalan tutar; çubuk ve yüzde yazıyla. Çift “Hedefi değiştir” ile hedefi girer veya değiştirir. Hedef yoksa yüzde hesaplanmaz.</span></div>
+<div><span class="num">3</span><span><b>Kategori dağılımı:</b> halka grafik ve yanında renkli liste: Mekân, Yemek, Fotoğraf, Müzik, Kıyafet, Çiçek, Davetiye, Diğer. Her satırda tutar ve yüzde yazıyla da durur. Hiç gideri olmayan kategori gösterilmez; en çok harcanan üstte. Kategoriye dokununca aşağıdaki listede yalnız o kategorinin giderleri kalır.</span></div>
+<div><span class="num">4</span><span><b>Giderler:</b> kategori simgesi, not (yoksa kategori adı) ve tutar. En büyük tutar üstte. Çift gidere dokununca düzenler.</span></div>
+<div><span class="num">5</span><span><b>Gider formu (S09):</b> kategori, pozitif tutar (₺) ve isteğe bağlı not (en fazla 200 karakter). Kaydedince Bütçe ekranına dönülür ve rakamlar hemen güncellenir.</span></div>
+<div><span class="num">6</span><span><b>Silme:</b> düzenleme formundaki “Gideri sil” onay sorar. Silinen gider toplamdan düşer.</span></div>
+<div><span class="num">7</span><span><b>Boş ekran:</b> hiç gider yokken kemerli çizimin tarzında ince altın çizgili kumbara çizimi; altında hedef belirleme ve gider ekleme düğmeleri.</span></div>
+<div><span class="num">8</span><span><b>Organizatör de bütçeyi yönetir</b> (docs/06: bütçe CRU, gider CRUD): hedef girer, gider ekler, düzenler ve siler; ekranı çiftinkiyle aynıdır. <b>Arşivli düğünde</b> ikisi de yalnız görür: ekleme düğmesi, hedef değiştirme ve düzenleme yoktur; üstte not durur.</span></div>
+<div><span class="num">9</span><span><b>İnternet yokken</b> eklenen gider “Sunucuya gönderilmeyi bekliyor” etiketiyle listede görünür; onaylanana kadar toplama eklenmez (P05'teki kural).</span></div>
+<div><span class="num">10</span><span><b>Hareket:</b> açılışta kartlar bir kez sırayla belirir, çubuklar bir kez dolar; boş ekranda bir kez kumbaraya bir para düşer. Döngü yok; animasyon azaltma açıksa ekran hareketsiz açılır.</span></div>
+<div><span class="num">11</span><span><b>Değişmeyenler:</b> P05'in Plan özeti düzeni ve diğer üç bölüm aynen kalır. Yeni paket, resim dosyası ve internet yok; çizimler kodla yapılır.</span></div>
+</div>
+
+<div class="flow"><b><i class="ti ti-heart"></i> Düğünlerim</b><i class="ti ti-arrow-right"></i><b>Plan özeti</b><i class="ti ti-arrow-right"></i><b class="new">Bütçe (yeni)</b><i class="ti ti-arrow-right"></i><b class="new">Gider formu (yeni)</b><span class="mu" style="margin-left:6px">Plan özetindeki “Hedef belirle” düğmesi Bütçe ekranını açar; hedef orada girilir. Organizatör paneli de aynı yoldan açar.</span></div>
+
+<h2>Ekranlar</h2>
+<div class="g">
+
+<!-- S08 dolu -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="a card sum" style="--d:0ms;margin-top:0"><div class="ch"><span class="mu" style="flex:1">Harcanan</span><span class="lk"><i class="ti ti-pencil"></i>Hedefi değiştir</span><span class="num">2</span></div>
+<div><span class="big">186.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="fill f" style="--w:62%;width:62%"></i></div>
+<div class="row"><span>%62 harcandı</span><span class="mu">114.000 ₺ kaldı</span></div></div>
+
+<div class="a card" style="--d:60ms"><div class="ch"><i class="ti ti-chart-donut"></i><span class="t">Kategoriler</span><span class="num">3</span></div><div class="dn"><svg viewBox="0 0 112 112" width="94" height="94" aria-hidden="true"><circle cx="56" cy="56" r="40" fill="none" stroke="#F1EBE9" stroke-width="16"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#652E42" stroke-width="16" stroke-dasharray="79.87 251.33" stroke-dashoffset="0.00" transform="rotate(-90 56 56)" style="--l:79.87;--c:251.33;--i:0"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#B88B4C" stroke-width="16" stroke-dasharray="59.61 251.33" stroke-dashoffset="-81.07" transform="rotate(-90 56 56)" style="--l:59.61;--c:251.33;--i:1"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#C98A8A" stroke-width="16" stroke-dasharray="42.04 251.33" stroke-dashoffset="-141.88" transform="rotate(-90 56 56)" style="--l:42.04;--c:251.33;--i:2"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#5E7C8A" stroke-width="16" stroke-dasharray="36.63 251.33" stroke-dashoffset="-185.12" transform="rotate(-90 56 56)" style="--l:36.63;--c:251.33;--i:3"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#8A6F9E" stroke-width="16" stroke-dasharray="15.01 251.33" stroke-dashoffset="-222.95" transform="rotate(-90 56 56)" style="--l:15.01;--c:251.33;--i:4"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#7A9A6A" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-239.17" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:5"/><circle class="seg" cx="56" cy="56" r="40" fill="none" stroke="#D9B88F" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-245.25" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:6"/><text x="56" y="53" text-anchor="middle" font-size="10" fill="#6B6266">Toplam</text><text x="56" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#282428">186.000 ₺</text></svg><div class="lgl"><div class="lgi"><em style="background:#652E42"></em><span class="cn">Mekân</span><span class="ca">60.000 ₺</span><span class="cp">%32</span></div><div class="lgi"><em style="background:#B88B4C"></em><span class="cn">Yemek</span><span class="ca">45.000 ₺</span><span class="cp">%24</span></div><div class="lgi"><em style="background:#C98A8A"></em><span class="cn">Kıyafet</span><span class="ca">32.000 ₺</span><span class="cp">%17</span></div><div class="lgi"><em style="background:#5E7C8A"></em><span class="cn">Fotoğraf</span><span class="ca">28.000 ₺</span><span class="cp">%15</span></div><div class="lgi"><em style="background:#8A6F9E"></em><span class="cn">Müzik</span><span class="ca">12.000 ₺</span><span class="cp">%6</span></div><div class="lgi"><em style="background:#7A9A6A"></em><span class="cn">Çiçek</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div><div class="lgi"><em style="background:#D9B88F"></em><span class="cn">Davetiye</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div></div></div><div class="mu" style="font-size:11.5px;margin-top:6px">Kategoriye dokununca yalnız onun giderleri listelenir.</div></div>
+
+<div class="a lh" style="--d:120ms">Giderler <span class="mu">· 7</span> <span class="num">4</span></div>
+<div class="a card li" style="--d:120ms;margin-bottom:58px">
+<div class="ei"><i class="ti ti-building-castle"></i><div class="et"><div>Mekân kaporası</div><small>Mekân</small></div><b>60.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei"><i class="ti ti-tools-kitchen-2"></i><div class="et"><div>Yemek ön ödemesi</div><small>Yemek</small></div><b>45.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei"><i class="ti ti-hanger"></i><div class="et"><div>Gelinlik</div><small>Kıyafet</small></div><b>32.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei"><i class="ti ti-camera"></i><div class="et"><div>Fotoğrafçı</div><small>Fotoğraf</small></div><b>28.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei mu" style="justify-content:center;font-size:12px">+ 3 gider daha (kaydırınca)</div>
+</div>
+<div class="fab"><i class="ti ti-plus"></i>Gider ekle</div>
+</div></div><div class="cap"><span class="num">2</span>–<span class="num">4</span> S08 Bütçe, çift</div></div>
+
+<!-- S08 boş -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="a" style="--d:0ms;margin-top:26px">
+<svg viewBox="0 0 260 200" width="100%" height="160" aria-hidden="true">
+<defs><linearGradient id="pgb160" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FBF4EA"/></linearGradient></defs>
+<ellipse cx="130" cy="168" rx="62" ry="5" fill="#F1E6DA"/>
+<path d="M70 108c-9-1-15-6-14-12c1-6 8-7 11-2c2 4-2 7-5 5" fill="none" stroke="#B88B4C" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M99 146v14a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-10" fill="#fff" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M146 150v10a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-14" fill="#fff" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M152 78c2-12 8-20 13-22c3 7 3 17 0 26" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M156 77c2-7 5-11 8-13c1 4 1 9 0 13" fill="#F6E3E3"/>
+<path d="M74 112c0-28 26-46 58-46c30 0 50 14 56 32l8 2c4 1 6 5 6 9v8c0 4-2 8-6 9l-8 2c-6 18-28 30-56 30c-34 0-58-18-58-46z" fill="url(#pgb160)" stroke="#B88B4C" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M188 100c5 1 8 5 8 9v8c0 4-3 8-8 9" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.5"/>
+<ellipse cx="191" cy="108.5" rx="1.4" ry="2.2" fill="#B88B4C"/><ellipse cx="191" cy="117.5" rx="1.4" ry="2.2" fill="#B88B4C"/>
+<path d="M161 99q4-4 8 0" fill="none" stroke="#652E42" stroke-width="2" stroke-linecap="round"/>
+<circle cx="172" cy="114" r="5" fill="#F6E3E3"/>
+<path d="M92 92q8-10 22-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<g class="coin"><circle cx="128" cy="36" r="14" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.6"/><circle cx="128" cy="36" r="10.5" fill="none" stroke="#B88B4C" stroke-width=".8" opacity=".6"/><text x="128" y="41.5" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#652E42">₺</text></g>
+<path d="M104 60h48v8h-48z" fill="#FCF9F6"/>
+<path d="M114 68.5q14-3 28 0" fill="none" stroke="#652E42" stroke-width="3" stroke-linecap="round"/>
+<path class="st" d="M206 34q1.5 6 6 7q-4.5 1-6 7q-1.5-6-6-7q4.5-1 6-7z" fill="#B88B4C"/>
+<path class="st" d="M58 56q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/>
+<path class="st" d="M218 128q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/>
+</svg></div>
+<div class="a c" style="--d:60ms"><div class="ser" style="font-size:19px">Henüz gider yok</div>
+<div class="mu" style="margin:6px 10px 0">Hedefini belirle; harcamaları ekledikçe paranın nereye gittiğini burada gör.</div></div>
+<div class="a" style="--d:120ms;margin-top:16px"><div class="pb"><i class="ti ti-target"></i>Hedef belirle</div>
+<div class="c"><span class="ob"><i class="ti ti-plus"></i>Gider ekle</span></div></div>
+<div class="c" style="margin-top:14px"><span class="num">7</span></div>
+</div></div><div class="cap"><span class="num">7</span> S08, hiç gider ve hedef yokken</div></div>
+
+<!-- S09 form -->
+<div><div class="ph"><div class="bar"><i class="ti ti-x"></i>Gider ekle</div><div class="bd">
+<div class="fl">Kategori</div>
+<div class="cg">
+<span><i class="ti ti-building-castle"></i>Mekân</span><span><i class="ti ti-tools-kitchen-2"></i>Yemek</span><span class="on"><i class="ti ti-camera"></i>Fotoğraf</span><span><i class="ti ti-music"></i>Müzik</span>
+<span><i class="ti ti-hanger"></i>Kıyafet</span><span><i class="ti ti-flower"></i>Çiçek</span><span><i class="ti ti-mail"></i>Davetiye</span><span><i class="ti ti-dots"></i>Diğer</span>
+</div>
+<div class="fl">Tutar</div>
+<div class="in"><i class="ti ti-cash"></i><span style="flex:1">28.000</span><span class="mu">₺</span></div>
+<div class="fl">Not <span class="mu" style="font-weight:400">(isteğe bağlı)</span></div>
+<div class="in"><i class="ti ti-notes"></i><span style="flex:1">Fotoğrafçı kaporası</span></div>
+<div class="mu" style="text-align:right;font-size:11px;margin-top:3px">19/200</div>
+<div class="pb" style="margin-top:18px">Kaydet</div>
+<div class="mu c" style="margin-top:10px;font-size:12px">Tutar 0'dan büyük olmalı; kuruş yazılabilir (1.234,50).</div>
+<div class="c" style="margin-top:12px"><span class="num">5</span></div>
+</div></div><div class="cap"><span class="num">5</span> S09 Gider formu, yeni gider</div></div>
+
+<!-- S08 organizatör -->
+<div><div class="ph"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card sum" style="margin-top:0"><div class="ch"><span class="mu" style="flex:1">Harcanan</span><span class="lk"><i class="ti ti-pencil"></i>Hedefi değiştir</span></div>
+<div><span class="big">186.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:62%"></i></div>
+<div class="row"><span>%62 harcandı</span><span class="mu">114.000 ₺ kaldı</span></div></div>
+<div class="card"><div class="ch"><i class="ti ti-chart-donut"></i><span class="t">Kategoriler</span></div><div class="dn"><svg viewBox="0 0 112 112" width="94" height="94" aria-hidden="true"><circle cx="56" cy="56" r="40" fill="none" stroke="#F1EBE9" stroke-width="16"/><circle cx="56" cy="56" r="40" fill="none" stroke="#652E42" stroke-width="16" stroke-dasharray="79.87 251.33" stroke-dashoffset="0.00" transform="rotate(-90 56 56)" style="--l:79.87;--c:251.33;--i:0"/><circle cx="56" cy="56" r="40" fill="none" stroke="#B88B4C" stroke-width="16" stroke-dasharray="59.61 251.33" stroke-dashoffset="-81.07" transform="rotate(-90 56 56)" style="--l:59.61;--c:251.33;--i:1"/><circle cx="56" cy="56" r="40" fill="none" stroke="#C98A8A" stroke-width="16" stroke-dasharray="42.04 251.33" stroke-dashoffset="-141.88" transform="rotate(-90 56 56)" style="--l:42.04;--c:251.33;--i:2"/><circle cx="56" cy="56" r="40" fill="none" stroke="#5E7C8A" stroke-width="16" stroke-dasharray="36.63 251.33" stroke-dashoffset="-185.12" transform="rotate(-90 56 56)" style="--l:36.63;--c:251.33;--i:3"/><circle cx="56" cy="56" r="40" fill="none" stroke="#8A6F9E" stroke-width="16" stroke-dasharray="15.01 251.33" stroke-dashoffset="-222.95" transform="rotate(-90 56 56)" style="--l:15.01;--c:251.33;--i:4"/><circle cx="56" cy="56" r="40" fill="none" stroke="#7A9A6A" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-239.17" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:5"/><circle cx="56" cy="56" r="40" fill="none" stroke="#D9B88F" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-245.25" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:6"/><text x="56" y="53" text-anchor="middle" font-size="10" fill="#6B6266">Toplam</text><text x="56" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#282428">186.000 ₺</text></svg><div class="lgl"><div class="lgi"><em style="background:#652E42"></em><span class="cn">Mekân</span><span class="ca">60.000 ₺</span><span class="cp">%32</span></div><div class="lgi"><em style="background:#B88B4C"></em><span class="cn">Yemek</span><span class="ca">45.000 ₺</span><span class="cp">%24</span></div><div class="lgi"><em style="background:#C98A8A"></em><span class="cn">Kıyafet</span><span class="ca">32.000 ₺</span><span class="cp">%17</span></div><div class="lgi"><em style="background:#5E7C8A"></em><span class="cn">Fotoğraf</span><span class="ca">28.000 ₺</span><span class="cp">%15</span></div><div class="lgi"><em style="background:#8A6F9E"></em><span class="cn">Müzik</span><span class="ca">12.000 ₺</span><span class="cp">%6</span></div><div class="lgi"><em style="background:#7A9A6A"></em><span class="cn">Çiçek</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div><div class="lgi"><em style="background:#D9B88F"></em><span class="cn">Davetiye</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div></div></div></div>
+<div class="lh">Giderler <span class="mu">· 7</span></div>
+<div class="card li" style="margin-bottom:58px">
+<div class="ei"><i class="ti ti-building-castle"></i><div class="et"><div>Mekân kaporası</div><small>Mekân</small></div><b>60.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei"><i class="ti ti-tools-kitchen-2"></i><div class="et"><div>Yemek ön ödemesi</div><small>Yemek</small></div><b>45.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+</div>
+<div class="fab"><i class="ti ti-plus"></i>Gider ekle</div>
+</div></div><div class="cap"><span class="num">8</span> S08, organizatörün gördüğü (çiftle aynı)</div></div>
+</div>
+
+<h2>Ara durumlar</h2>
+<div class="g">
+
+<div><div class="ph sm" style="position:relative"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card sum" style="margin-top:0"><div><span class="big">0 ₺</span> <span class="mu">harcandı</span></div></div>
+<div class="dim"></div>
+<div class="dlg"><div class="dt">Bütçe hedefi</div>
+<div class="in" style="margin-top:10px"><i class="ti ti-target"></i><span style="flex:1">300.000</span><span class="mu">₺</span></div>
+<div class="mu" style="font-size:12px;margin-top:6px">Düğün için harcamayı planladığın toplam tutar. İstediğin zaman değiştirebilirsin.</div>
+<div class="db"><span>Vazgeç</span><span>Kaydet</span></div></div>
+</div></div><div class="cap"><span class="num">2</span> 1. Hedef belirleme kutusu</div></div>
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card sum" style="margin-top:0"><div class="ch"><span class="mu" style="flex:1">Harcanan</span><span class="lk"><i class="ti ti-pencil"></i>Hedefi değiştir</span></div>
+<div><span class="big dg">324.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="over" style="width:100%"></i></div>
+<div class="row dg"><span><i class="ti ti-alert-triangle"></i> Bütçe 24.000 ₺ aşıldı</span><span>%108</span></div></div>
+<div class="mu c" style="margin-top:12px;font-size:12px">Aşım kırmızı çubukla ve yazıyla belirtilir; yalnız renge güvenilmez.</div>
+</div></div><div class="cap"><span class="num">2</span> 2. Bütçe aşıldı</div></div>
+
+<div><div class="ph sm" style="position:relative"><div class="bar"><i class="ti ti-x"></i>Gideri düzenle</div><div class="bd">
+<div class="fl" style="margin-top:0">Tutar</div>
+<div class="in"><i class="ti ti-cash"></i><span style="flex:1">28.000</span><span class="mu">₺</span></div>
+<div class="pb" style="margin-top:14px">Kaydet</div>
+<div class="c" style="margin-top:6px"><span class="del"><i class="ti ti-trash"></i>Gideri sil</span></div>
+<div class="dim"></div>
+<div class="dlg" style="top:120px"><div class="dt">Gideri sil?</div>
+<div class="mu" style="margin-top:8px">“Fotoğrafçı kaporası” (28.000 ₺) silinecek. Bu işlem geri alınamaz.</div>
+<div class="db"><span>Vazgeç</span><span class="dg">Sil</span></div></div>
+</div></div><div class="cap"><span class="num">6</span> 3. Düzenleme ve silme onayı</div></div>
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card sum" style="margin-top:0"><div><span class="big">186.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:62%"></i></div>
+<div class="row"><span>%62 harcandı</span><span class="mu">114.000 ₺ kaldı</span></div></div>
+<div class="card li">
+<div class="ei"><i class="ti ti-flower"></i><div class="et"><div>Masa süsleri</div><small>Çiçek</small></div><b>6.000 ₺</b></div>
+<div style="padding:0 0 8px 30px"><span class="chip"><i class="ti ti-clock"></i>Sunucuya gönderilmeyi bekliyor</span></div>
+<div class="ei"><i class="ti ti-building-castle"></i><div class="et"><div>Mekân kaporası</div><small>Mekân</small></div><b>60.000 ₺</b></div></div>
+<div class="mu c" style="margin-top:10px;font-size:12px">Bekleyen gider listede görünür ama onaylanana kadar toplama eklenmez.</div>
+</div></div><div class="cap"><span class="num">9</span> 4. İnternet yokken eklenen gider</div></div>
+</div>
+
+<h2>Ara durumlar (devam)</h2>
+<div class="g">
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Plan özeti<span class="sp"></span><i class="ti ti-settings"></i></div><div class="bd">
+<div class="hero"><div class="ban" data-s="yaz" data-k="ban" data-v="sabah"></div>
+<div class="hb"><div class="tx"><div class="ht">Deniz ile Can</div><div class="mu" style="font-size:12px">12 Haziran 2027, Cumartesi · Antalya</div></div><div class="cd"><b>170</b><span>gün kaldı</span></div></div></div>
+<div class="card dis"><div class="ch"><i class="ti ti-checklist"></i><span class="t">Sıradaki iş</span><span class="chip soon">Yakında</span></div></div>
+<div class="card"><div class="ch"><i class="ti ti-wallet"></i><span class="t">Bütçe</span><span class="num">1</span><i class="ti ti-chevron-right go"></i></div>
+<div style="margin-top:6px"><span class="big">186.000 ₺</span> <span class="mu">/ 300.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:62%"></i></div>
+<div class="row"><span>%62 harcandı</span><span class="mu">114.000 ₺ kaldı</span></div></div>
+<div class="card dis"><div class="ch"><i class="ti ti-users"></i><span class="t">Katılım</span><span class="chip soon">Yakında</span></div></div>
+</div></div><div class="cap"><span class="num">1</span> 5. Plan özetinde Bütçe açık</div></div>
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card sum" style="margin-top:0"><div><span class="big">42.500 ₺</span> <span class="mu">harcandı</span></div>
+<div class="empty">Hedef belirlenmediği için oran gösterilmez.</div><span class="ob"><i class="ti ti-target"></i>Hedef belirle</span></div>
+<div class="card"><div class="ch"><i class="ti ti-chart-donut"></i><span class="t">Kategoriler</span></div><div class="dn"><svg viewBox="0 0 112 112" width="94" height="94" aria-hidden="true"><circle cx="56" cy="56" r="40" fill="none" stroke="#F1EBE9" stroke-width="16"/><circle cx="56" cy="56" r="40" fill="none" stroke="#652E42" stroke-width="16" stroke-dasharray="235.34 251.33" stroke-dashoffset="0.00" transform="rotate(-90 56 56)" style="--l:235.34;--c:251.33;--i:0"/><circle cx="56" cy="56" r="40" fill="none" stroke="#D9B88F" stroke-width="16" stroke-dasharray="13.58 251.33" stroke-dashoffset="-236.54" transform="rotate(-90 56 56)" style="--l:13.58;--c:251.33;--i:1"/><text x="56" y="53" text-anchor="middle" font-size="10" fill="#6B6266">Toplam</text><text x="56" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#282428">42.500 ₺</text></svg><div class="lgl"><div class="lgi"><em style="background:#652E42"></em><span class="cn">Mekân</span><span class="ca">40.000 ₺</span><span class="cp">%94</span></div><div class="lgi"><em style="background:#D9B88F"></em><span class="cn">Davetiye</span><span class="ca">2.500 ₺</span><span class="cp">%5</span></div></div></div></div>
+</div></div><div class="cap"><span class="num">2</span> 6. Gider var, hedef yok</div></div>
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="note" style="margin-top:0"><i class="ti ti-archive"></i> Bu düğün arşivlendi. Bütçe yalnız görüntülenebilir.</div>
+<div class="card sum"><div><span class="big">90.000 ₺</span> <span class="mu">/ 150.000 ₺</span></div>
+<div class="track"><i class="fill" style="width:60%"></i></div>
+<div class="row"><span>%60 harcandı</span><span class="mu">60.000 ₺ kaldı</span></div></div>
+</div></div><div class="cap"><span class="num">8</span> 7. Arşivlenen düğün</div></div>
+
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="sk" style="height:110px;margin-top:0"></div><div class="sk" style="height:150px"></div>
+<div class="card" style="margin-top:16px"><div class="empty" style="margin-top:0"><i class="ti ti-wifi-off"></i> Bütçe yüklenemedi. Bağlantını kontrol edip tekrar dene.</div><span class="ob"><i class="ti ti-refresh"></i>Tekrar dene</span></div>
+<div class="mu c" style="margin-top:10px;font-size:12px">Üstte yükleniyor yer tutucuları; 10 saniyede veri gelmezse alttaki hata kartı.</div>
+</div></div><div class="cap">8. Yükleniyor ve yüklenemedi</div></div>
+</div>
+
+<h2>Ara durumlar (devam)</h2>
+<div class="g">
+<div><div class="ph sm"><div class="bar"><i class="ti ti-arrow-left"></i>Bütçe</div><div class="bd">
+<div class="card"><div class="ch"><i class="ti ti-chart-donut"></i><span class="t">Kategoriler</span></div><div class="dn"><svg viewBox="0 0 112 112" width="94" height="94" aria-hidden="true"><circle cx="56" cy="56" r="40" fill="none" stroke="#F1EBE9" stroke-width="16"/><circle cx="56" cy="56" r="40" fill="none" stroke="#652E42" stroke-width="16" stroke-dasharray="79.87 251.33" stroke-dashoffset="0.00" transform="rotate(-90 56 56)" style="--l:79.87;--c:251.33;--i:0" opacity=".25"/><circle cx="56" cy="56" r="40" fill="none" stroke="#B88B4C" stroke-width="16" stroke-dasharray="59.61 251.33" stroke-dashoffset="-81.07" transform="rotate(-90 56 56)" style="--l:59.61;--c:251.33;--i:1" opacity=".25"/><circle cx="56" cy="56" r="40" fill="none" stroke="#C98A8A" stroke-width="16" stroke-dasharray="42.04 251.33" stroke-dashoffset="-141.88" transform="rotate(-90 56 56)" style="--l:42.04;--c:251.33;--i:2" opacity=".25"/><circle cx="56" cy="56" r="40" fill="none" stroke="#5E7C8A" stroke-width="16" stroke-dasharray="36.63 251.33" stroke-dashoffset="-185.12" transform="rotate(-90 56 56)" style="--l:36.63;--c:251.33;--i:3"/><circle cx="56" cy="56" r="40" fill="none" stroke="#8A6F9E" stroke-width="16" stroke-dasharray="15.01 251.33" stroke-dashoffset="-222.95" transform="rotate(-90 56 56)" style="--l:15.01;--c:251.33;--i:4" opacity=".25"/><circle cx="56" cy="56" r="40" fill="none" stroke="#7A9A6A" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-239.17" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:5" opacity=".25"/><circle cx="56" cy="56" r="40" fill="none" stroke="#D9B88F" stroke-width="16" stroke-dasharray="4.88 251.33" stroke-dashoffset="-245.25" transform="rotate(-90 56 56)" style="--l:4.88;--c:251.33;--i:6" opacity=".25"/><text x="56" y="53" text-anchor="middle" font-size="10" fill="#6B6266">Fotoğraf</text><text x="56" y="68" text-anchor="middle" font-family="Georgia,serif" font-size="12" fill="#282428">28.000 ₺</text></svg><div class="lgl"><div class="lgi off"><em style="background:#652E42"></em><span class="cn">Mekân</span><span class="ca">60.000 ₺</span><span class="cp">%32</span></div><div class="lgi off"><em style="background:#B88B4C"></em><span class="cn">Yemek</span><span class="ca">45.000 ₺</span><span class="cp">%24</span></div><div class="lgi off"><em style="background:#C98A8A"></em><span class="cn">Kıyafet</span><span class="ca">32.000 ₺</span><span class="cp">%17</span></div><div class="lgi on"><em style="background:#5E7C8A"></em><span class="cn">Fotoğraf</span><span class="ca">28.000 ₺</span><span class="cp">%15</span></div><div class="lgi off"><em style="background:#8A6F9E"></em><span class="cn">Müzik</span><span class="ca">12.000 ₺</span><span class="cp">%6</span></div><div class="lgi off"><em style="background:#7A9A6A"></em><span class="cn">Çiçek</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div><div class="lgi off"><em style="background:#D9B88F"></em><span class="cn">Davetiye</span><span class="ca">4.500 ₺</span><span class="cp">%2</span></div></div></div></div>
+<div class="lh">Giderler <span class="fc"><i class="ti ti-camera"></i>Fotoğraf<i class="ti ti-x"></i></span></div>
+<div class="card li">
+<div class="ei"><i class="ti ti-camera"></i><div class="et"><div>Fotoğrafçı</div><small>Fotoğraf</small></div><b>20.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+<div class="ei"><i class="ti ti-camera"></i><div class="et"><div>Albüm</div><small>Fotoğraf</small></div><b>8.000 ₺</b><i class="ti ti-chevron-right go"></i></div>
+</div>
+<div class="mu c" style="margin-top:10px;font-size:12px">Aynı kategoriye ya da süzgeçteki ✕'e dokununca bütün giderler geri gelir.</div>
+</div></div><div class="cap"><span class="num">3</span> 9. Kategoriye göre süzülmüş liste</div></div>
+<div><div class="ph sm" style="display:flex;flex-direction:column;justify-content:center"><div style="padding:0 20px"><svg viewBox="0 0 260 200" width="100%" height="230" aria-hidden="true">
+<defs><linearGradient id="pgb230" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="#FBF4EA"/></linearGradient></defs>
+<ellipse cx="130" cy="168" rx="62" ry="5" fill="#F1E6DA"/>
+<path d="M70 108c-9-1-15-6-14-12c1-6 8-7 11-2c2 4-2 7-5 5" fill="none" stroke="#B88B4C" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M99 146v14a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-10" fill="#fff" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M146 150v10a4 4 0 0 0 4 4h8a4 4 0 0 0 4-4v-14" fill="#fff" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M152 78c2-12 8-20 13-22c3 7 3 17 0 26" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M156 77c2-7 5-11 8-13c1 4 1 9 0 13" fill="#F6E3E3"/>
+<path d="M74 112c0-28 26-46 58-46c30 0 50 14 56 32l8 2c4 1 6 5 6 9v8c0 4-2 8-6 9l-8 2c-6 18-28 30-56 30c-34 0-58-18-58-46z" fill="url(#pgb230)" stroke="#B88B4C" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M188 100c5 1 8 5 8 9v8c0 4-3 8-8 9" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.5"/>
+<ellipse cx="191" cy="108.5" rx="1.4" ry="2.2" fill="#B88B4C"/><ellipse cx="191" cy="117.5" rx="1.4" ry="2.2" fill="#B88B4C"/>
+<path d="M161 99q4-4 8 0" fill="none" stroke="#652E42" stroke-width="2" stroke-linecap="round"/>
+<circle cx="172" cy="114" r="5" fill="#F6E3E3"/>
+<path d="M92 92q8-10 22-13" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/>
+<g class="coin"><circle cx="128" cy="36" r="14" fill="#FFFBF4" stroke="#B88B4C" stroke-width="1.6"/><circle cx="128" cy="36" r="10.5" fill="none" stroke="#B88B4C" stroke-width=".8" opacity=".6"/><text x="128" y="41.5" text-anchor="middle" font-family="Georgia,serif" font-size="14" fill="#652E42">₺</text></g>
+<path d="M104 60h48v8h-48z" fill="#FCF9F6"/>
+<path d="M114 68.5q14-3 28 0" fill="none" stroke="#652E42" stroke-width="3" stroke-linecap="round"/>
+<path class="st" d="M206 34q1.5 6 6 7q-4.5 1-6 7q-1.5-6-6-7q4.5-1 6-7z" fill="#B88B4C"/>
+<path class="st" d="M58 56q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/>
+<path class="st" d="M218 128q1 4 4 5q-3 1-4 5q-1-4-4-5q3-1 4-5z" fill="#B88B4C"/>
+</svg></div>
+<div class="mu c" style="font-size:12px;margin:6px 16px 0">Kemerli çizimle aynı dil: ince altın çizgi, bordo ayrıntı, üç yıldız. Kodla çizilir; açılışta bir kez kumbaraya para düşer.</div></div><div class="cap"><span class="num">7</span> 10. Kumbara çizimi (yakından)</div></div>
+</div>
+
+<script src="P05-kapak.js"></script></body></html>
