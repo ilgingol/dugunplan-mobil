@@ -1240,3 +1240,31 @@ Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi
 - **Küçük:** iki ekranın sıfırlama kuralının aynı olması; "özet yalnız onaylı veriyle" testinin bekleyen veriyle açılmadığı (yeni test eklendi); önbellek sırası ve oturansız silme için test; rehber satırındaki eksik dosyalar.
 
 Uygulama kodu ve testler bu kayıtta değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
+
+<a id="p812-sonuc"></a>
+
+## 25.12.2026 · P-8.12 sonuçları
+
+Kullanıcı düzeltmeyi istedi ("tamam bunları düzelt"). Plan koddan önce kaydedildi: eecbed7. Kod kaydı: 956fa5e. Hiçbir kayıt uzak depoya gönderilmedi. Telefonda senaryo 10'un yinelenmesi ve canlı kurallar (P-8.11) bu kayıtta yapılmadı.
+
+### Komutlar ve sonuçlar
+
+Analiz ve testler ASCII yollu geçici kopyada çalıştırıldı; proje de biçimlendirildi.
+
+| Komut | Sonuç |
+| --- | --- |
+| `dart format lib test` | Projede çalıştırıldı (2 dosya biçimlendi); ardından kopyada `--set-exit-if-changed` ile denetlendi, değişecek dosya yok |
+| `flutter analyze` | Sorun yok |
+| `flutter test` | 1432/1432 geçti (P08 sonunda 1422). Yeni testler: test/core/confirmed_hold_test.dart (1), seating_screen_test'te "AC-8.12 bekleyen yazmada özet" grubu (8), plan_screen_test'te "AC-8.12 S07 Masa düzeni kartında bekleyen yazma" grubu (1). Mevcut testler değişmedi |
+| `npm test` | Çalıştırılmadı; Firestore kuralları ve kural testleri değişmedi |
+
+### Uygulama sırasındaki yorumlar ve testlerin yakaladıkları
+
+- "Üç akış birer görüntü verdi" koşulu, P-8.12'de yazıldığı gibi _Feed'e ayrı bir bilgi eklenerek değil, SectionData'daki tables, guests ve rsvps alanlarının dolu olmasıyla denetlenir. Bu alanlar yalnız ilgili akış görüntü verince dolar ve bölüm yeniden kurulunca boş SectionData ile başlar; sonuç aynıdır.
+- seating_screen_test, oturanı olan masanın bağlantısız silinmesinde bir ara durum yakaladı. Masa ve davetli akışları ayrı görüntü verir. Masa listesi önce gelirse silinen masa listeden çıkar ama bekleme işareti bırakmaz; davetliler henüz eski tableId'yi gösterir. Bu anda bekleyen öğe görünmediği için ara durum saklanıyor ve özet 16 yerine 14 koltuk gösteriyordu. Saklama koşuluna ek bir denetim yapıldı: saklanan listelerdeki bir masa listeden çıkmışsa ve onaylı bir davetli hâlâ onu gösteriyorsa liste "oturmamış" sayılır; saklanmaz ve özet saklanan değerden gösterilir. Bu ara durumda bekleme etiketi, davetlilerin bekleyen görüntüsü gelene kadar görünmez. Silinen masayı hiç göstermeyen eski sahipsiz tableId'ler bu denetimi tetiklemez. Hem masa önce hem davetliler önce gelen sıra test edildi.
+- "Masalar önce gelir, davetliler bekleyenle sonra gelir" testinin ilk beklentisi yanlış yazılmıştı. P-5.3'e göre bekleyen davetlinin yanıtı sayılmaz; doğru P-8.1 sonucu 16, 4, 4, 1'dir (sıfırlar değil). Kod değişmedi, beklenti düzeltildi.
+
+### Çalıştırılmayanlar
+
+- Telefonda P-8.10'un 10. senaryosu yinelenmedi; emülatör APK'sı, uygulama verisinin silinmesi ve canlı sürüme dönüş kullanıcının onayını bekliyor.
+- P-8.11 canlı kurallar kullanıcının onayını bekliyor.
