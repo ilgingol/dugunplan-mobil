@@ -1268,3 +1268,44 @@ Analiz ve testler ASCII yollu geçici kopyada çalıştırıldı; proje de biçi
 
 - Telefonda P-8.10'un 10. senaryosu yinelenmedi; emülatör APK'sı, uygulama verisinin silinmesi ve canlı sürüme dönüş kullanıcının onayını bekliyor.
 - P-8.11 canlı kurallar kullanıcının onayını bekliyor.
+
+<a id="p812-telefon"></a>
+
+## 25.12.2026 · P-8.12 telefon denemesi, canlı sürüme dönüş ve P-8.11 canlı kurallar
+
+Kullanıcı telefonda yeniden denemeyi ve ardından canlı kuralların yüklenmesini onayladı ("Evet, yap"). Önceki bölümler değiştirilmedi.
+
+### Telefon denemesi (P-8.10'un 10. senaryosu, P-8.12 ile)
+
+- 8f1dd6d'deki kodla `flutter build apk --debug --dart-define=DUGUNPLAN_EMULATOR=true` başarılı; apksigner sertifikası CN=DugunPlan Debug, SHA-256 1024ffc0…2083.
+- `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success) ve `adb install -r` (Success). Emülatörler P08'deki gibi başlatıldı; telefon adb reverse ile bağlandı.
+- P08'deki deneme betiğinin kopyasına iki masa eklendi (Aile 4 kişilik, 2 kişi oturuyor; Masa 2 3 kişilik, 1 kişi oturuyor). Hesaplar, düğünler ve 7 davetli P08'deki gibidir. Şifre kayda yazılmadı. Canlı projeye veri yazılmadı.
+- İlk girişte e-posta alanı odaklanmadan yazı gönderildi ve "E-posta adresini yaz." görüldü; ikinci denemede giriş yapıldı.
+
+| Adım | Sonuç |
+| --- | --- |
+| Bağlantılı S12 | 7 koltuk, 3 yerleşti, 3 masasız, 4 boş koltuk |
+| `adb reverse --remove-all`, `am force-stop` (veri silinmedi), uygulama yeniden açıldı | S07 ve S12 önbellekten açıldı; Bütçe kartı P08'deki gibi hata gösterdi |
+| Cagla Er bağlantısız Aile'ye yerleştirildi | Pencere 10 saniye içinde kapandı. Özet 7 koltuk, 3 yerleşti, 3 masasız, 4 boş koltuk olarak kaldı ve bekleme etiketi göründü. Aile kartı 3/4 ve bekleme etiketi, şerit "2 kişi henüz masada değil" gösterdi. S07'de Masa düzeni kartı "6 kişiden 3'ü masaya yerleşti" metnini korudu ve bekleme etiketi gösterdi. Katılım kartı P-5.3'teki gibi bekleyen davetliyi dışarıda bıraktı (6 davetli, 5 geliyor) |
+| Yönlendirme yeniden kuruldu | Bağlantı geldikten 15–30 saniye sonra etiketler kalktı. S07'de "6 kişiden 4'ü masaya yerleşti", S12'de 7 koltuk, 4 yerleşti, 2 masasız, 3 boş koltuk |
+
+Sonuç: geçti. Bekleme süresince telefonda Davetliler ekranı açıldı; asistan o sırada dokunma göndermedi. Neyin açtığı bilinmiyor; kullanıcının dokunmuş olabileceği düşünülüyor. Eşitleme bu ekranda da görüldü (Cagla "Gelin tarafı · Aile", bekleme etiketi yok).
+
+### Canlı sürüme dönüş
+
+8f1dd6d'deki kodla `flutter build apk --debug` (emülatör bayrağı yok) derlendi; sertifika aynı. `adb shell pm clear com.ilgingol.yeni.dugunplan` (Success; yalnız deneme oturumu silindi), `adb install -r` (Success) ve `adb reverse --remove-all` çalıştırıldı. Asistanın başlattığı emülatör komutu durduruldu. Firestore emülatörünün Java süreci yine açık kaldı (8085 ve 9150). Komut satırı ve başlama zamanıyla bu çalıştırmaya ait olduğu doğrulanınca durduruldu; portların kapandığı denetlendi. Telefondaki canlı sürüm P08 ve P-8.12'yi içerir.
+
+### P-8.11 canlı kurallar
+
+Önceki bölümlerde "onay bekliyor" yazılan P-8.11 kullanıcının onayıyla yapıldı. Onaydan önce kullanıcıya, kurallar yüklenmezse canlı uygulamada masa eklemenin ve yerleştirmenin yetki hatası verdiği söylendi. Asistan canlı veritabanına yazmadı; kullanıcının şifresini görmedi ve girmedi.
+
+| Adım | Sonuç |
+| --- | --- |
+| Yüklenecek dosya | firebase/firestore.rules, son değişikliği c74c328; HEAD'deki, projedeki ve geçici kopyadaki dosya bayt bayt aynı |
+| `npm test` (firebase/, emülatör) | 211 test: 207 geçti, 4 bilerek atlandı, 0 hata |
+| `npx firebase deploy --only firestore:rules --project <proje-kimliği> --non-interactive` | "Deploy complete" (çıkış 0). Yalnız Firestore kuralları yüklendi; indeks, başka hizmet veya veri yüklenmedi |
+| Derleyici uyarısı | `[W] 91:26 Unused variable: userId`. Önceki yüklemelerde kaydedilen uyarıyla aynı (adminUpdate işlevi); satır numarası P08 eklemeleriyle değişti. Davranışı etkilemez |
+
+Yüklenen dosya P05 okuma, P06 bütçe, P07 davetli ve yanıt, P08 masa yazma kurallarını birlikte içerir.
+
+Kullanıcının kendi hesabıyla denemesi (masa ekleme, yerleştirme, taşıma veya çıkarma, masa silme) henüz yapılmadı.
