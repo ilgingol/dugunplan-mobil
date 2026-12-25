@@ -343,7 +343,10 @@ class PlanSectionCard extends StatelessWidget {
   }
 
   Widget _tables(SectionData data) {
-    final s = seatingOf(data.tableItems, data.guestItems, data.rsvpItems);
+    // P-8.12: bekleyen yazma varken metin son onaylı listelerden gelir.
+    final basis = data.seatingBasis;
+    final s = seatingOf(basis.tables, basis.guests, basis.rsvps);
+    final pending = data.seatingPending;
     final text = s.tableCount == 0
         ? PlanTexts.noTables
         : s.attending == 0
@@ -359,8 +362,8 @@ class PlanSectionCard extends StatelessWidget {
       title: title,
       subtitle: text,
       onTap: opener,
-      pending: s.hasPending,
-      label: _label('$title, $text', s.hasPending),
+      pending: pending,
+      label: _label('$title, $text', pending),
     );
   }
 

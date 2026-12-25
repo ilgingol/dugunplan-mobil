@@ -3,6 +3,7 @@ import 'package:dugunplan/features/account/domain/app_user.dart';
 import 'package:dugunplan/features/events/domain/event_repository.dart';
 import 'package:dugunplan/features/events/presentation/events_screen.dart';
 import 'package:dugunplan/features/events/presentation/organizer_panel_screen.dart';
+import 'package:dugunplan/features/guests/domain/guest.dart';
 import 'package:dugunplan/features/guests/domain/rsvp.dart';
 import 'package:dugunplan/features/seating/domain/seating_table.dart';
 import 'package:dugunplan/features/seating/presentation/seating_screen.dart';
@@ -676,6 +677,188 @@ void main() {
         );
       }
       semantics.dispose();
+    });
+  });
+
+  group('AC-8.12 bekleyen yazmada özet', () {
+    (int, int, int, int, bool) totals(WidgetTester tester) {
+      final t = tester
+          .widget<SeatingSummaryHero>(find.byType(SeatingSummaryHero))
+          .totals;
+      return (t.seats, t.occupied, t.seated, t.unseated, t.hasPending);
+    }
+
+    const opened = (16, 4, 4, 2, false);
+    const held = (16, 4, 4, 2, true);
+    const pendingText = 'Sunucuya gönderilmeyi bekliyor';
+
+    List<Synced<SeatingTable>> tablesWith(
+      Map<String, SeatingTable> pending, {
+      Set<String> removed = const {},
+    }) => [
+      for (final t in fullTables())
+        if (!removed.contains(t.id))
+          pending.containsKey(t.id) ? s(pending[t.id]!, pending: true) : s(t),
+    ];
+
+    List<Synced<Guest>> guestsWith(Map<String, Guest> pending) => [
+      for (final g in seatingGuests())
+        pending.containsKey(g.id) ? s(pending[g.id]!, pending: true) : s(g),
+    ];
+
+    testWidgets('bekleyen yerleştirmede sayılar son onaylı kalır; onayla '
+        'güncellenir', (tester) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      expect(totals(tester), opened);
+      final aile = masa('t1', 'Aile', capacity: 8, guests: ['k1', 'k2', 'k8']);
+      final deniz = konuk('k8', 'Deniz Su', side: GuestSide.both, table: 't1');
+      b.tables.tables.emit(slist(tablesWith({'t1': aile})));
+      b.guests.guests.emit(slist(guestsWith({'k8': deniz})));
+      await tester.pumpAndSettle();
+      expect(totals(tester), held);
+      expect(find.text(pendingText), findsWidgets);
+      // Masa kartı bekleyenler dahil güncel veriyi gösterir.
+      expect(find.text('3/8'), findsOneWidget);
+      b.tables.tables.emit(
+        values([for (final t in fullTables()) t.id == 't1' ? aile : t]),
+      );
+      b.guests.guests.emit(
+        values([for (final g in seatingGuests()) g.id == 'k8' ? deniz : g]),
+      );
+      await tester.pumpAndSettle();
+      expect(totals(tester), (16, 5, 5, 1, false));
+      expect(find.text(pendingText), findsNothing);
+    });
+
+    testWidgets('bekleyen taşımada sayılar değişmez', (tester) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      b.tables.tables.emit(
+        slist(
+          tablesWith({
+            't1': masa('t1', 'Aile', capacity: 8, guests: ['k2']),
+            't3': masa('t3', 'Masa 10', capacity: 6, guests: ['k1']),
+          }),
+        ),
+      );
+      b.guests.guests.emit(
+        slist(
+          guestsWith({
+            'k1': konuk(
+              'k1',
+              'Ayşe Yılmaz',
+              side: GuestSide.bride,
+              table: 't3',
+            ),
+          }),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(totals(tester), held);
+    });
+
+    testWidgets('oturanı olan masanın bekleyen silinmesinde sayılar değişmez', (
+      tester,
+    ) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      b.tables.tables.emit(slist(tablesWith(const {}, removed: {'t2'})));
+      b.guests.guests.emit(
+        slist(
+          guestsWith({
+            'k4': konuk('k4', 'Çağla Er'),
+            'k7': konuk('k7', 'Zehra Ak'),
+          }),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(totals(tester), held);
+      expect(find.byType(TableTile), findsNWidgets(2));
+    });
+
+    testWidgets('masa silinirken davetliler önce de gelse sonra da gelse ara '
+        'durum saklanmaz; onayla yeni sayılar', (tester) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      final freed = {
+        'k4': konuk('k4', 'Çağla Er'),
+        'k7': konuk('k7', 'Zehra Ak'),
+      };
+      // Önce masa listesi: t2 çıkmış, k4 ve k7 hâlâ t2'yi gösteriyor.
+      b.tables.tables.emit(slist(tablesWith(const {}, removed: {'t2'})));
+      await tester.pump();
+      expect(totals(tester), opened);
+      b.guests.guests.emit(slist(guestsWith(freed)));
+      await tester.pumpAndSettle();
+      expect(totals(tester), held);
+      b.guests.guests.emit(
+        values([for (final g in seatingGuests()) freed[g.id] ?? g]),
+      );
+      await tester.pumpAndSettle();
+      expect(totals(tester), (14, 2, 2, 4, false));
+    });
+
+    testWidgets('oturanı olmayan masanın silinmesi özeti hemen değiştirir', (
+      tester,
+    ) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      b.tables.tables.emit(slist(tablesWith(const {}, removed: {'t3'})));
+      await tester.pumpAndSettle();
+      expect(totals(tester), (10, 4, 4, 2, false));
+      expect(find.text(pendingText), findsNothing);
+    });
+
+    testWidgets('bekleyen veriyle açılan sayfada P-8.1 hesabı kullanılır', (
+      tester,
+    ) async {
+      await openSeatingPage(
+        tester,
+        prepare: (b) {
+          fillSeating(b);
+          b.tables.tables.initial = slist(
+            tablesWith({
+              't1': masa('t1', 'Aile', capacity: 8, guests: ['k1', 'k2', 'k8']),
+            }),
+          );
+        },
+      );
+      // t1 bekleyen: kapasitesi ve oturanları sayılmaz.
+      expect(totals(tester), (8, 2, 2, 4, true));
+    });
+
+    testWidgets('masalar önce gelir, davetliler bekleyenle sonra gelir: sıfır '
+        'saklanmaz', (tester) async {
+      final b = await openSeatingPage(
+        tester,
+        prepare: (b) {
+          b.tables.tables.initial = values(fullTables(), cache: true);
+          b.guests.guests.initial = null;
+          b.guests.rsvps.initial = null;
+        },
+      );
+      expect(find.byType(SeatingSummaryHero), findsOneWidget);
+      b.guests.guests.emit(
+        slist(guestsWith({'k9': konuk('k9', 'Ece Tan', table: 't3')})),
+      );
+      b.guests.rsvps.emit(values(seatingRsvps()));
+      await tester.pumpAndSettle();
+      // Saklanan değer yok: P-8.1 hesabı (bekleyen k9 gelecek sayılmaz).
+      // Sıfırlar (16, 4, 0, 0) gösterilmez.
+      expect(totals(tester), (16, 4, 4, 1, true));
+    });
+
+    testWidgets('Tekrar dene sonrası saklanan değer kullanılmaz', (
+      tester,
+    ) async {
+      final b = await openSeatingPage(tester, prepare: fillSeating);
+      expect(totals(tester), opened);
+      b.guests.rsvps.fail(DataFailure.network);
+      await tester.pumpAndSettle();
+      b.tables.tables.initial = slist(
+        tablesWith({
+          't1': masa('t1', 'Aile', capacity: 8, guests: ['k1', 'k2', 'k8']),
+        }),
+      );
+      await tester.tap(find.widgetWithText(OutlinedButton, 'Tekrar dene'));
+      await tester.pumpAndSettle();
+      expect(totals(tester), (8, 2, 2, 4, true));
     });
   });
 }

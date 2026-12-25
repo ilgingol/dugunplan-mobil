@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../../../core/model/confirmed_hold.dart';
 import '../../../core/model/synced.dart';
 import '../../budget/domain/budget.dart';
 import '../../budget/domain/budget_repository.dart';
@@ -31,7 +32,61 @@ class SectionData {
   List<Synced<Guest>> get guestItems => guests?.items ?? const [];
   List<Synced<Rsvp>> get rsvpItems => rsvps?.items ?? const [];
   List<Synced<SeatingTable>> get tableItems => tables?.items ?? const [];
+
+  final _seating = ConfirmedHold<SeatingLists>();
+
+  /// Masa, davetli veya yanıt listesinde bekleyen yazma var.
+  bool get seatingPending =>
+      tableItems.any((t) => t.hasPendingWrites) ||
+      guestItems.any((g) => g.hasPendingWrites) ||
+      rsvpItems.any((r) => r.hasPendingWrites);
+
+  /// Saklanan listelerdeki bir masa listeden çıkmış, ama onaylı bir davetli
+  /// hâlâ onu gösteriyor: masa silme yazmasının davetli kısmı henüz gelmedi
+  /// (masa ve davetli akışları ayrı görüntü verir). Silinen masa listede
+  /// bekleme işareti bırakmadığı için bu ara durum ayrıca tanınır.
+  bool get _tableLeftEarly {
+    final held = _seating.value;
+    if (held == null) return false;
+    final ids = {for (final t in tableItems) t.value.id};
+    final gone = {
+      for (final t in held.tables)
+        if (!ids.contains(t.value.id)) t.value.id,
+    };
+    if (gone.isEmpty) return false;
+    return guestItems.any(
+      (g) => !g.hasPendingWrites && gone.contains(g.value.tableId),
+    );
+  }
+
+  bool get _seatingUnsettled => seatingPending || _tableLeftEarly;
+
+  /// Masa özetlerinin hesaplandığı listeler (P-8.12): bekleyen yazma varken
+  /// son onaylı listeler, saklanan yoksa veya bekleyen yoksa güncel listeler.
+  SeatingLists get seatingBasis {
+    final held = _seating.value;
+    if (held != null && _seatingUnsettled) return held;
+    return (tables: tableItems, guests: guestItems, rsvps: rsvpItems);
+  }
+
+  /// Masa, davetli ve yanıt akışları birer görüntü verdiyse güncel listeleri
+  /// saklamayı dener; bekleyen yazma varsa saklanan değişmez.
+  void holdSeating() {
+    if (tables == null || guests == null || rsvps == null) return;
+    _seating.update((
+      tables: List.of(tableItems),
+      guests: List.of(guestItems),
+      rsvps: List.of(rsvpItems),
+    ), pending: _seatingUnsettled);
+  }
 }
+
+/// Masa özetlerinin girdisi.
+typedef SeatingLists = ({
+  List<Synced<SeatingTable>> tables,
+  List<Synced<Guest>> guests,
+  List<Synced<Rsvp>> rsvps,
+});
 
 class SectionState {
   const SectionState(this.phase, {this.failure, this.data});
@@ -226,6 +281,8 @@ class PlanViewModel extends ChangeNotifier {
 
   void _onValue(_Run run, _Feed feed, Object value) {
     feed.store(run.data, value);
+    // P-8.12: yalnız tables bölümünde üç akış da bulunur.
+    run.data.holdSeating();
     final cache = _fromCache(value);
     if (!cache) feed.server = true;
     if (run.phase != SectionPhase.shown) {

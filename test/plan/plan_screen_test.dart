@@ -700,4 +700,48 @@ void main() {
       expect(find.byType(SnackBar), findsNothing);
     });
   });
+
+  group('AC-8.12 S07 Masa düzeni kartında bekleyen yazma', () {
+    testWidgets('bekleyen yazmada metin son onaylı kalır, etiket görünür; '
+        'Katılım kartı P-5.3 gibi; onayla güncellenir', (tester) async {
+      final p = await openPlan(
+        tester,
+        size: const Size(412, 1400),
+        prepare: (p) {
+          p.tables.tables.initial = values([table('m1')]);
+          p.guests.guests.initial = values([
+            guest('g1', table: 'm1'),
+            guest('g2'),
+          ]);
+          p.guests.rsvps.initial = values([
+            rsvp('g1', RsvpStatus.attending),
+            rsvp('g2', RsvpStatus.attending),
+          ]);
+        },
+      );
+      expect(find.textContaining('2 kişiden 1'), findsOneWidget);
+      expect(find.text('2 geliyor'), findsOneWidget);
+      p.guests.rsvps.emit(
+        slist([
+          s(rsvp('g1', RsvpStatus.attending)),
+          s(rsvp('g2', RsvpStatus.declined), pending: true),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.textContaining('2 kişiden 1'), findsOneWidget);
+      expect(find.text('Sunucuya gönderilmeyi bekliyor'), findsWidgets);
+      // Katılım kartında bekleyen yanıt dışarıda kalır (yanıtsız: bekliyor).
+      expect(find.text('1 geliyor'), findsOneWidget);
+      expect(find.text('1 bekliyor'), findsOneWidget);
+      p.guests.rsvps.emit(
+        values([
+          rsvp('g1', RsvpStatus.attending),
+          rsvp('g2', RsvpStatus.declined),
+        ]),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text('1 kişinin hepsi masaya yerleşti'), findsOneWidget);
+      expect(find.text('Sunucuya gönderilmeyi bekliyor'), findsNothing);
+    });
+  });
 }

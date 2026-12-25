@@ -126,6 +126,20 @@ class _SeatingScreenState extends ConsumerState<SeatingScreen>
   );
 
   /// Pencerelerin anlık görüntüsü; içerik gösterilmiyorsa null.
+  /// Özet kartının sayıları (P-8.12): bekleyen yazma varken son onaylı
+  /// listelerden; bekleme etiketi güncel veriden.
+  static SeatingTotals _shownTotals(SectionData d) {
+    final basis = d.seatingBasis;
+    final t = seatingTotals(basis.tables, basis.guests, basis.rsvps);
+    return SeatingTotals(
+      seats: t.seats,
+      occupied: t.occupied,
+      seated: t.seated,
+      unseated: t.unseated,
+      hasPending: d.seatingPending,
+    );
+  }
+
   SeatingSnapshot? _snapshot() {
     if (_event.failure != null || _event.closed) return null;
     final item = _event.item;
@@ -276,12 +290,7 @@ class _SeatingScreenState extends ConsumerState<SeatingScreen>
     final unseated = unseatedRows(d.guestItems, d.rsvpItems, d.tableItems);
     final list = _choice.list;
     children.addAll([
-      EntrySlot(
-        slot: 1,
-        child: SeatingSummaryHero(
-          totals: seatingTotals(d.tableItems, d.guestItems, d.rsvpItems),
-        ),
-      ),
+      EntrySlot(slot: 1, child: SeatingSummaryHero(totals: _shownTotals(d))),
       const SizedBox(height: 14),
       EntrySlot(
         slot: 2,
