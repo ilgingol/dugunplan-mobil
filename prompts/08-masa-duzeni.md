@@ -367,6 +367,46 @@
 - Kullanıcı kendi hesabıyla bir masa ekler, bir kişi yerleştirir, onu taşır veya çıkarır ve masayı siler.
 ```
 
+<a id="p-812"></a>
+
+### P-8.12 — Düzeltme: bekleyen yazmada masa özetleri
+
+P08'in telefon denemesinde (P-8.10, senaryo 10) görüldü: bağlantı yokken bir masaya kişi yerleştirilince S12'nin özet kartı 7 koltuk yerine 3 koltuk gösterdi. Nedeni P-8.1'deki tanımdır: seatingTotals ve seatingOf bekleyen yazması olan masayı ve davetliyi tamamen dışarıda bırakır, ama Firestore bekleyen bir belgenin önceki, onaylı hâlini vermez. Var olan bir masaya yapılan her yerleştirme, taşıma ve çıkarma o masayı bekleyen yapar; bu yüzden masanın kapasitesi ve önceden oturanlar da özetten düşer ve P-8.10'daki "özet onaya kadar değişmez" beklentisi tutmaz. P06 ve P07'de de var olan bir kaydı bağlantısız düzenlemek onu onaya kadar özetten çıkarır (P-5.3); orada bu yalnız düzenlemede görülür. P08'de ise masa düzenindeki her işlem var olan bir belgeyi değiştirdiği için her seferinde görülür.
+
+Kaydedilmiş P-8.1, P-8.6 ve P-5.3'teki hesaplar değişmez. Düzeltme, gösterilen sayının hangi ana ait olduğunu belirler: bekleyen yazma varken son onaylı hesap gösterilir. Bekleyen yazma toplamlara yine katılmaz (O-4, docs/03). Bu yalnız S12 özet kartı ve S07 Masa düzeni kartı içindir; S07'nin Bütçe ve Katılım kartları ile S08 ve S10 P-5.3'teki gibi kalır (kullanıcının onayına sunulan fark).
+
+```text
+- lib/core/model/confirmed_hold.dart (yeni): ConfirmedHold<T> sınıfı; Firebase türü içermez.
+  - update(T current, {required bool pending}): pending false ise current saklanır; true ise saklanan değer değişmez.
+  - value: saklanan son değer veya null. reset() saklanan değeri siler.
+  Bu, P-3.5'teki kesinleşmiş profil davranışının genel hâlidir.
+- Saklama yeri ve anı (PlanViewModel, P-5.8): tables bölümünün çalışması (_Run) bir ConfirmedHold tutar. Saklanan değer masa, davetli ve yanıt listelerinin kopyasıdır (List.of; SectionData'ya referans saklanmaz). Güncelleme _onValue'da, tables bölümünün her görüntüsünden sonra yapılır; çizimde yapılmaz. Saklama koşulu:
+  - bölümün üç akışı (tables, guests, rsvps) en az birer görüntü vermiştir (önbellekten veya sunucudan; bunun için _Feed'e "görüntü geldi" bilgisi eklenir);
+  - üç listede de bekleyen yazması olan öğe yoktur.
+  Bölüm yeniden kurulunca (Tekrar dene, restart, bölüm hatası, yeni _Run) saklanan değer sıfırlanır. S12 de aynı PlanViewModel'i kullandığı için iki ekranın sıfırlama kuralı aynıdır.
+- SectionData'ya salt okunur seatingBasis eklenir: bölümde bekleyen yazma varsa ve saklanan değer varsa saklanan üç liste, yoksa güncel üç liste. PlanSectionCard ve S12 bunu SectionState.data üzerinden okur.
+- S07 Masa düzeni kartı: metin (P-5.9) seatingOf(seatingBasis) ile, bekleme etiketi güncel listelerle hesaplanan seatingOf(...).hasPending ile belirlenir.
+- S12 özet kartı: sayılar seatingTotals(seatingBasis) ile, hasPending güncel listelerle hesaplanır (bekleme etiketi P-8.6'daki gibi görünür ve onayla kalkar).
+- Değişmeyenler: masa kartları, liste satırları, masa penceresi, masasız şeridi ve kişi ekleme adayları bekleyenler dahil güncel veriyi gösterir (P-8.6, P-8.7).
+- Bilinen sınırlar (kayıtta ve docs/04'te yazılır):
+  - sayfa bekleyen yazma sürerken açılırsa (ör. uygulama bağlantısızken yeniden başlatıldıysa) saklanan değer yoktur; özet P-8.1 ve P-5.3'teki tanımla hesaplanır;
+  - bekleyen yazma sürerken başka bir kullanıcının onaylı değişikliği gelirse özet, bekleyen yazmalar onaylanana kadar bunu göstermez;
+  - oturanı olmayan masanın bağlantısız silinmesi yalnız masa belgesini siler; listede bekleyen öğe kalmadığı için özet hemen yeni sayıya geçer ve bekleme etiketi görünmez.
+- Testler:
+  - test/core/confirmed_hold_test.dart (yeni): başlangıçta value null; bekleyen update değeri saklamaz; onaylı update saklar; ardından bekleyen update saklananı değiştirmez; yeniden onaylı update yeni değeri saklar; reset siler.
+  - test/seating/seating_screen_test.dart (yeni testler; fullTables ile onaylı açılış, özet 16 koltuk):
+    - t1'e bekleyen yerleştirme (t1 bekleyen, guestIds'e bir kişi eklenmiş; davetlinin tableId'si bekleyen): özet sayıları açılıştakiyle aynı, bekleme etiketi görünür; Aile kartı yeni sayıyı ve bekleme etiketini gösterir; onaylı görüntü gelince özet yeni sayılara geçer ve etiket kalkar;
+    - bekleyen taşıma (iki masa ve davetli bekleyen) ve oturanı olan masanın bekleyen silinmesi (masa listeden çıkmış, oturanları bekleyen) sırasında özet sayıları değişmez;
+    - oturanı olmayan masanın silinmesi: özet hemen yeni sayıya geçer, bekleme etiketi yoktur;
+    - sayfa bekleyen veriyle açılır (üç akışın ilk görüntüsünde bekleyen öğe var): özet P-8.1'deki tanımla hesaplanır;
+    - masalar önbellekten önce gelir, davetliler ve yanıtlar sonra bekleyen bir öğeyle gelir: saklanan değer oluşmaz, özet P-8.1'deki tanımla hesaplanır (sıfırlar gösterilmez);
+    - bölüm hatası ve Tekrar dene sonrası saklanan değer kullanılmaz.
+  - test/plan/plan_screen_test.dart (yeni testler): S07 onaylı masa verisiyle açılır ("… kişiden …'ü masaya yerleşti"); bekleyen yerleştirme gelince metin aynı kalır ve bekleme etiketi görünür; onayla metin güncellenir. Aynı anda bekleyen bir yanıt değişikliğinde Katılım kartı P-5.3'teki gibi bekleyeni dışarıda bırakır.
+  - P05, P07 ve P08'in mevcut testleri değişmeden geçer. "özet yalnız onaylı veriyle; bekleme etiketi" testi onaylı açılıp yeni bir bekleyen masa eklediği için yine 16 koltuk görür (yeni masa saklanan değerde de yoktur).
+- Doğrulama: dart format, flutter analyze, flutter test. Telefonda P-8.10'un 10. senaryosu emülatörlerle yeniden yapılır: bağlantısız yerleştirmede S12 özeti ve S07 kartı değişmez, bekleme etiketi görünür; bağlantı gelince yeni sayılar görünür. Telefona kurulum, veri silme ve canlı sürüme dönüş ayrı onayla yapılır (O-9).
+- Kapsam dışı: P-8.10'da bir kez görülüp yeniden üretilemeyen yanlış kişi sayısı. Yeniden görülürse ayrı bir düzeltme olur.
+```
+
 ## Teknik gereksinimler ve iş kuralları
 
 - **Yetki:** Masayı ve yerleştirmeyi düğünün sahibi ve atanmış organizatörü yazar; başka kimse yazamaz. Arşivli düğünde bütün yazmalar kapalıdır.
@@ -391,6 +431,7 @@
 - **AC-8.9** (P-8.9 · flutter test ve npm test): Bütün testler geçer. Önceki testlerde yalnız P-8.9'da sayılan değişiklikler vardır ve kayıtta listelenmiştir.
 - **AC-8.10** (P-8.10 · Kaydı ve ekran görüntülerini incele): Analiz temiz; APK imzası projedeki anahtarla aynı; on iki senaryonun sonucu ayrı yazılmış; taslakla farklar listelenmiş; yapılmayanlar belirtilmiş; kayıtta proje kimliği yok.
 - **AC-8.11** (P-8.11 · Kaydı incele): Onay varsa yalnız Firestore kuralları yüklenmiş ve kullanıcı denemesi yazılmış; onay yoksa "yapılmadı" yazılmış.
+- **AC-8.12** (P-8.12 · confirmed_hold_test, seating_screen_test ve plan_screen_test'i çalıştır, telefonda senaryo 10'u yinele): Bekleyen yerleştirme, taşıma ve oturanı olan masanın silinmesi sırasında S12 özet kartının ve S07 Masa düzeni kartının sayıları son onaylı değerde kalır, bekleme etiketi görünür; onayla yeni sayılara geçilir. Değer yalnız üç akış birer görüntü verdikten sonra ve bekleyen öğe yokken saklanır; yeniden kurulan bölümde sıfırlanır. Bekleyen veriyle açılan sayfada ve oturansız masa silmede P-8.1'deki hesap kullanılır. Masa kartları, şerit ve S07'nin diğer kartları değişmez. Mevcut testler değişmeden geçer. Telefonda bağlantısız yerleştirmede özet değişmez.
 
 ## Kapsam Dışı
 

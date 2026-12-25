@@ -1221,3 +1221,22 @@ Kullanıcının onayıyla ("Evet, döndür") telefon canlı sürüme döndürül
 Asistanın başlattığı emülatör komutu durduruldu. Firestore emülatörünün Java süreci bununla kapanmadı (8085 ve 9150 açık kaldı); sürecin bu çalıştırmaya ait olduğu komut satırı ve başlama zamanıyla doğrulandıktan sonra o da durduruldu ve portların kapandığı denetlendi.
 
 Canlı kurallarda tables yazmaları ve P08'in guests kuralları henüz yok (P-8.11 onay bekliyor). Bu yüzden canlı uygulamada S12 açılır ve okur, ama masa eklemek ve yerleştirmek yetki hatası verir. Kullanıcının canlı hesabıyla deneme yapılmadı.
+
+<a id="p812-plan"></a>
+
+## 24.12.2026 · P-8.12 planı
+
+P08'in telefon denemesinde bulunan "bekleyen masa özetten tamamen düşer" sorunu için kullanıcı düzeltme planı istedi ("evet planı yaz"). Kaydedilmiş P-8.1, P-8.6, P-8.10 ve P-5.3 değiştirilmeden düzeltme [P-8.12](../prompts/08-masa-duzeni.md#p-812) ve AC-8.12 olarak koddan önce yazıldı; rehbere satırı ve docs/04'e kuralı eklendi.
+
+Kayıttan önce plan, konuşmayı görmeyen bağımsız bir ajana incelettirildi. Ajan yalnız AGENTS.md, ortak kurallar, docs/03, docs/04, P05 ve P08 promptları, plan farkı ve mevcut kodla çalıştı; dosya değiştirmedi. Engelleyici bulgu bildirmedi; 6 önemli ve 4 küçük bulgu bildirdi. Bulgular plan_view_model.dart, seating_screen.dart, session.dart ve guests_screen_test.dart okunarak doğrulandı ve plana işlendi:
+
+- **Önemli:**
+  - Bölüm, ana akış önbellekten belgeyle gelince gösterildiği için davetli ve yanıt akışları gelmeden sıfırlar saklanabilirdi. Saklama, üç akış birer görüntü verdikten sonraya bağlandı.
+  - Oturansız masanın silinmesinde bekleyen öğe kalmaz; bu durum bilinen sınır olarak yazıldı.
+  - Saklamanın kartın çiziminde yapılması, kart görünmezken bayatlamaya yol açabilirdi. Saklama, veri her geldiğinde PlanViewModel'de yapılır; S07 ve S12 aynı yeri kullanır.
+  - Düzeltme S07'nin Masa düzeni kartını Bütçe ve Katılım kartlarından farklı davrandırır; bu fark plana yazıldı ve kullanıcının onayına sunuldu.
+  - Saklamanın yeri ve anı belirsizdi; listelerin kopyası, _onValue'daki güncelleme ve SectionData üzerinden okuma yazıldı.
+  - Plandaki "P06 ve P07'de yeni kayıtlarda görülür" cümlesi yanlıştı; P-5.3'e göre düzenlenen kayıt da düşer. Cümle düzeltildi.
+- **Küçük:** iki ekranın sıfırlama kuralının aynı olması; "özet yalnız onaylı veriyle" testinin bekleyen veriyle açılmadığı (yeni test eklendi); önbellek sırası ve oturansız silme için test; rehber satırındaki eksik dosyalar.
+
+Uygulama kodu ve testler bu kayıtta değişmedi. Analiz, test, derleme ve cihaz kontrolü bu kayıtta çalıştırılmadı.
